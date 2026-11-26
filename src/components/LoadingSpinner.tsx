@@ -62,7 +62,7 @@ const RippleElement = styled.div<{ $delay: number }>`
 const LoadingText = styled.p<{ $variant?: 'default' | 'gradient' }>`
   font-size: var(--text-sm);
   font-weight: var(--font-normal);
-  color: ${props => props.$variant === 'gradient' ? 'var(--accent-primary)' : 'var(--dark-400)'};
+  color: ${props => props.$variant === 'gradient' ? 'var(--accent-text)' : 'var(--dark-400)'};
   opacity: 0.9;
 `;
 
@@ -96,7 +96,7 @@ const LoadingOverlay = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(9, 9, 11, 0.95);
+  background: rgba(7, 8, 9, 0.92);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;

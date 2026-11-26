@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { m } from 'framer-motion';
+import { Button } from '../components/layout/primitives';
 import SEO from '../components/SEO';
 
 
@@ -35,22 +36,11 @@ const Sub = styled(m.p)`
   margin-bottom: var(--spacing-8);
 `;
 
-const HomeLink = styled(m(Link))`
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  padding: var(--spacing-3) var(--spacing-8);
-  background: var(--accent-fill);
-  color: #ffffff;
-  font-weight: var(--font-semibold);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  transition: background var(--transition-normal);
-
-  &:hover {
-    background: var(--accent-fill-hover);
-    color: #ffffff;
-  }
+const Actions = styled(m.div)`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-3);
 `;
 
 const NotFound: React.FC = () => (
@@ -82,14 +72,21 @@ const NotFound: React.FC = () => (
       >
         Even the best explorers get lost. Let me help you find your way back.
       </Sub>
-      <HomeLink
-        to="/"
+      <Actions
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
       >
-        ← Back to Rolan's World
-      </HomeLink>
+        <Button as={Link} to="/" $variant="primary" $size="md">
+          ← Back Home
+        </Button>
+        <Button as={Link} to="/projects" $variant="outline" $size="md">
+          View Work
+        </Button>
+        <Button as={Link} to="/contact" $variant="outline" $size="md">
+          Contact
+        </Button>
+      </Actions>
     </Wrapper>
   </>
 );

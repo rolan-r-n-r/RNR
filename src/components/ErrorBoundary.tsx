@@ -1,6 +1,7 @@
 import React, { Component, ReactNode } from 'react';
 import styled from 'styled-components';
 import { glassSurface } from '../styles/surfaces';
+import { Button } from './layout/primitives';
 import { ShieldSVG } from './icons';
 
 interface Props {
@@ -47,31 +48,16 @@ const ErrorIcon = styled.div`
 `;
 
 const ErrorTitle = styled.h1`
-  font-size: 2rem;
+  font-size: var(--text-3xl);
   margin-bottom: var(--spacing-4);
   color: var(--dark-50);
 `;
 
 const ErrorMessage = styled.p`
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   margin-bottom: var(--spacing-8);
   color: var(--dark-400);
   line-height: var(--leading-relaxed);
-`;
-
-const ReloadButton = styled.button`
-  padding: var(--spacing-4) var(--spacing-10);
-  font-size: 1rem;
-  font-weight: var(--font-semibold);
-  color: #ffffff;
-  background: var(--accent-fill);
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-
-  &:hover { background: var(--accent-fill-hover); }
-  &:active { background: var(--accent-fill-press); }
 `;
 
 const PageErrorWrapper = styled.div`
@@ -80,32 +66,19 @@ const PageErrorWrapper = styled.div`
   align-items: center;
   justify-content: center;
   min-height: 60vh;
-  padding: 2rem;
+  padding: var(--spacing-8);
   text-align: center;
-  color: var(--text-secondary, #aaa);
+  color: var(--dark-400);
 
   h2 {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--text-primary, #fff);
+    font-size: var(--text-2xl);
+    margin-bottom: var(--spacing-3);
+    color: var(--dark-50);
   }
+`;
 
-  button {
-    margin-top: 1.25rem;
-    padding: 0.6rem 1.5rem;
-    border: 1px solid var(--accent-primary, #3b82f6);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--accent-primary, #3b82f6);
-    cursor: pointer;
-    font-size: 0.95rem;
-    transition: background 0.2s;
-
-    &:hover {
-      background: var(--accent-primary, #3b82f6);
-      color: #fff;
-    }
-  }
+const PageErrorAction = styled(Button)`
+  margin-top: var(--spacing-5);
 `;
 
 /* Inline fallback used by route-level boundaries so a single page can fail
@@ -115,7 +88,9 @@ export function PageError({ message }: { message: string }) {
         <PageErrorWrapper role="alert">
             <h2>{message}</h2>
             <p>Please try refreshing the page.</p>
-            <button onClick={() => window.location.reload()}>Reload</button>
+            <PageErrorAction $variant="outline" $size="md" onClick={() => window.location.reload()}>
+              Reload
+            </PageErrorAction>
         </PageErrorWrapper>
     );
 }
@@ -123,12 +98,13 @@ export function PageError({ message }: { message: string }) {
 const ErrorDetails = styled.details`
   margin-top: var(--spacing-8);
   text-align: left;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--dark-900);
+  border: 1px solid var(--hairline);
   padding: var(--spacing-4);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--dark-300);
   max-height: 200px;
   overflow-y: auto;
 
@@ -136,7 +112,7 @@ const ErrorDetails = styled.details`
     cursor: pointer;
     font-weight: var(--font-semibold);
     margin-bottom: var(--spacing-2);
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--dark-100);
   }
 
   pre {
@@ -192,9 +168,9 @@ class ErrorBoundary extends Component<Props, State> {
                             We're sorry for the inconvenience. An unexpected error occurred while rendering this page.
                             Please try reloading the page or contact support if the problem persists.
                         </ErrorMessage>
-                        <ReloadButton onClick={this.handleReload}>
+                        <Button $variant="primary" $size="md" onClick={this.handleReload}>
                             Reload Page
-                        </ReloadButton>
+                        </Button>
 
                         {import.meta.env.DEV && this.state.error && (
                             <ErrorDetails>

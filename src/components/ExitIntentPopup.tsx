@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import styled from 'styled-components';
 import { m, AnimatePresence } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { glassPanel, glassControl, glassControlHover } from '../styles/surfaces';
+import { glassPanel } from '../styles/surfaces';
+import { Button } from './layout/primitives';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useBackgroundInert } from '../hooks/useBackgroundInert';
@@ -70,15 +71,15 @@ const Modal = styled(m.div)`
 
 const CloseButton = styled.button`
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   z-index: 2;
   background: transparent;
   border: none;
-  color: var(--dark-600);
+  color: var(--dark-500);
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -87,7 +88,7 @@ const CloseButton = styled.button`
 
   &:hover {
     background: var(--hairline-strong);
-    color: var(--dark-300);
+    color: var(--dark-200);
   }
 
   svg { width: 16px; height: 16px; }
@@ -116,66 +117,39 @@ const Title = styled.h2`
 
 const Description = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-500);
-  line-height: 1.7;
+  color: var(--dark-400);
+  line-height: var(--leading-relaxed);
   max-width: 320px;
-  margin: 0 auto 28px;
+  margin: 0 auto var(--spacing-7);
 `;
 
 const ButtonGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--spacing-3);
   width: 100%;
 `;
 
-const PrimaryBtn = styled.button`
+const ModalButton = styled(Button)`
   width: 100%;
-  padding: 13px 24px;
-  background: var(--accent-fill);
-  color: #ffffff;
-  border: none;
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  transition: background 0.2s ease;
-
-  &:hover { background: var(--accent-fill-hover); }
-  &:active { background: var(--accent-fill-press); }
-`;
-
-const SecondaryBtn = styled.button`
-  ${glassControl};
-  ${glassControlHover};
-  width: 100%;
-  padding: 13px 24px;
-  color: var(--dark-300);
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-
-  &:hover {
-    color: var(--dark-100);
-  }
 `;
 
 const DismissLink = styled.button`
   background: none;
   border: none;
-  color: var(--dark-600);
+  color: var(--dark-500);
   font-size: var(--text-xs);
   cursor: pointer;
-  margin-top: 18px;
+  margin-top: var(--spacing-4);
+  min-height: 36px;
+  padding: var(--spacing-1) var(--spacing-2);
+  display: inline-flex;
+  align-items: center;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 
-  &:hover { color: var(--dark-400); }
+  &:hover { color: var(--dark-300); }
 `;
 
 const BriefcaseIcon = () => (
@@ -294,12 +268,12 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
             <Description id="exit-popup-desc">{description}</Description>
 
             <ButtonGroup>
-              <PrimaryBtn onClick={handlePrimaryClick} id="exit-popup-primary">
+              <ModalButton $variant="primary" $size="md" onClick={handlePrimaryClick} id="exit-popup-primary">
                 {primaryActionLabel}
-              </PrimaryBtn>
-              <SecondaryBtn onClick={handleSecondaryClick} id="exit-popup-secondary">
+              </ModalButton>
+              <ModalButton $variant="secondary" $size="md" onClick={handleSecondaryClick} id="exit-popup-secondary">
                 {secondaryActionLabel}
-              </SecondaryBtn>
+              </ModalButton>
             </ButtonGroup>
 
             <DismissLink onClick={handleClose} aria-label="Dismiss this popup">
