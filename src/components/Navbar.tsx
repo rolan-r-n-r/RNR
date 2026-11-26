@@ -85,9 +85,10 @@ const NavLinks = styled.div`
 const NavItem = styled(Link)<{ $active: boolean }>`
   position: relative;
   padding: var(--spacing-2) var(--spacing-4);
+  min-height: 40px;
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  color: ${props => props.$active ? 'var(--accent-primary)' : 'var(--dark-400)'};
+  color: ${props => props.$active ? 'var(--accent-text)' : 'var(--dark-400)'};
   text-decoration: none;
   transition: color 0.3s ease;
   z-index: 1;
@@ -115,12 +116,16 @@ const MobileToggle = styled.button`
   border: none;
   color: var(--dark-100);
   padding: var(--spacing-2);
+  min-width: 44px;
+  min-height: 44px;
   cursor: pointer;
   z-index: 20;
   font-size: var(--text-2xl);
+  align-items: center;
+  justify-content: center;
 
   @media (max-width: 768px) {
-    display: block;
+    display: inline-flex;
   }
 `;
 
@@ -192,6 +197,9 @@ const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
+  const isRouteActive = (path: string) =>
+    path === '/' ? location.pathname === '/' : location.pathname === path || location.pathname.startsWith(`${path}/`);
+
   const menu = (
     <AnimatePresence>
       {mobileMenuOpen && (
@@ -207,24 +215,31 @@ const Navbar: React.FC = () => {
           exit={{ opacity: 0, y: -20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
         >
-          {NAV.map((item, index) => (
-            <m.div
-              key={item.path}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.05 }}
-            >
-              <MobileLink to={item.path} onClick={() => setMobileMenuOpen(false)}>
-                {item.label}
-                {location.pathname === item.path && (
-                  <m.span
-                    layoutId="mobile-dot"
-                    style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-primary)' }}
-                  />
-                )}
-              </MobileLink>
-            </m.div>
-          ))}
+          {NAV.map((item, index) => {
+            const isActive = isRouteActive(item.path);
+            return (
+              <m.div
+                key={item.path}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <MobileLink
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                  {isActive && (
+                    <m.span
+                      layoutId="mobile-dot"
+                      style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-primary)' }}
+                    />
+                  )}
+                </MobileLink>
+              </m.div>
+            );
+          })}
 
           <m.div
             style={{ marginTop: 'auto', textAlign: 'center', color: 'var(--dark-500)', fontSize: '0.85rem' }}
@@ -254,10 +269,14 @@ const Navbar: React.FC = () => {
 
           <NavLinks>
             {NAV.map((item) => {
-              const isActive = location.pathname === item.path;
+              const isActive = isRouteActive(item.path);
               return (
                 <div key={item.path} style={{ position: 'relative' }}>
-                  <NavItem to={item.path} $active={isActive}>
+                  <NavItem
+                    to={item.path}
+                    $active={isActive}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
                     {item.label}
                     {isActive && (
                       <ActivePill

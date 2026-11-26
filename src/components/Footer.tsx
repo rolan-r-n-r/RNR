@@ -13,11 +13,12 @@ const FooterWrapper = styled.footer`
 `;
 
 const Inner = styled.div`
-  max-width: var(--breakpoint-xl);
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 0 var(--spacing-6);
+  padding: 0 var(--spacing-4);
 
-  @media (max-width: 480px) { padding: 0 var(--spacing-4); }
+  @media (min-width: 640px)  { padding: 0 var(--spacing-6); }
+  @media (min-width: 1024px) { padding: 0 var(--spacing-8); }
 `;
 
 const TopRow = styled.div`
@@ -92,9 +93,9 @@ const LinksBlock = styled.div`
 const LinkGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-3);
+  gap: var(--spacing-1);
 
-  @media (max-width: 640px) { gap: var(--spacing-2); }
+  @media (max-width: 640px) { gap: 2px; }
 `;
 
 const LinkGroupLabel = styled.span`
@@ -102,32 +103,44 @@ const LinkGroupLabel = styled.span`
   font-weight: var(--font-bold);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--dark-600);
-  margin-bottom: var(--spacing-1);
-
-  @media (max-width: 640px) { font-size: 0.6rem; }
+  color: var(--dark-500);
+  margin-bottom: var(--spacing-2);
 `;
 
 const NavLink = styled(Link)`
   font-size: var(--text-sm);
   color: var(--dark-400);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 0;
   transition: color var(--transition-fast);
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
 
-  @media (max-width: 640px) { font-size: var(--text-xs); }
+  @media (max-width: 640px) {
+    font-size: var(--text-xs);
+    min-height: 36px;
+  }
 `;
 
 const ExternalLink = styled.a`
   font-size: var(--text-sm);
   color: var(--dark-400);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 0;
   transition: color var(--transition-fast);
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
 
-  @media (max-width: 640px) { font-size: var(--text-xs); }
+  @media (max-width: 640px) {
+    font-size: var(--text-xs);
+    min-height: 36px;
+  }
 `;
 
 const BottomRow = styled.div`
@@ -145,25 +158,26 @@ const BottomRow = styled.div`
     padding-top: var(--spacing-4);
   }
 
-  @media (max-width: 380px) {
+  @media (max-width: 480px) {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--spacing-1);
+    gap: var(--spacing-2);
   }
 `;
 
 const Copyright = styled.span`
   font-size: var(--text-xs);
-  color: var(--dark-600);
+  color: var(--dark-500);
 `;
 
 const AvailabilityNote = styled(Link)`
   font-size: var(--text-xs);
-  color: var(--dark-600);
+  color: var(--dark-500);
   text-decoration: none;
   transition: color var(--transition-fast);
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  min-height: 28px;
   gap: 6px;
 
   &::before {
@@ -177,25 +191,33 @@ const AvailabilityNote = styled(Link)`
     flex-shrink: 0;
   }
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
 
-  @media (max-width: 380px) { display: none; }
+  @media (max-width: 640px) {
+    min-height: 36px;
+  }
 `;
 
 const CopyEmailButton = styled.button`
   background: none;
   border: none;
-  padding: 0;
+  padding: 2px 0;
   cursor: pointer;
   font-size: var(--text-sm);
   color: var(--dark-400);
   text-align: left;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   transition: color var(--transition-fast);
   font-family: inherit;
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
 
-  @media (max-width: 640px) { font-size: var(--text-xs); }
+  @media (max-width: 640px) {
+    font-size: var(--text-xs);
+    min-height: 36px;
+  }
 `;
 
 type CopyState = 'idle' | 'copied' | 'failed';

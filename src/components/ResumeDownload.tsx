@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { m, AnimatePresence } from 'framer-motion';
-import { Button } from '../styles/GlobalStyle';
+import { Button } from './layout/primitives';
 import { glassSurface, glassControl } from '../styles/surfaces';
 import { DownloadSVG } from './icons';
 
@@ -10,6 +10,7 @@ interface ResumeDownloadProps {
   size?: 'sm' | 'md' | 'lg';
   tooltipPosition?: 'top' | 'right' | 'bottom' | 'left';
   showTooltip?: boolean;
+  className?: string;
   /** Notified whenever the preview opens or closes (hover, focus or Escape). */
   onPreviewChange?: (previewing: boolean) => void;
 }
@@ -17,6 +18,14 @@ interface ResumeDownloadProps {
 const ResumeButtonWrapper = styled.div`
   position: relative;
   display: inline-block;
+
+  @media (max-width: 480px) {
+    width: 100%;
+    a {
+      width: 100%;
+      justify-content: center;
+    }
+  }
 `;
 
 const PreviewTooltip = styled(m.div) <{ $position: 'top' | 'right' | 'bottom' | 'left' }>`
@@ -28,24 +37,25 @@ const PreviewTooltip = styled(m.div) <{ $position: 'top' | 'right' | 'bottom' | 
     switch (props.$position) {
       case 'top':
         return `
-          bottom: calc(100% + 16px);
+          bottom: calc(100% + 12px);
           left: 50%;
           transform: translateX(-50%);
         `;
       case 'right':
         return `
-          left: calc(100% + 16px);
-          top: 0;
+          left: calc(100% + 12px);
+          top: 50%;
+          transform: translateY(-50%);
         `;
       case 'bottom':
         return `
-          top: calc(100% + 16px);
+          top: calc(100% + 12px);
           left: 50%;
           transform: translateX(-50%);
         `;
       case 'left':
         return `
-          right: calc(100% + 16px);
+          right: calc(100% + 12px);
           top: 50%;
           transform: translateY(-50%);
         `;
@@ -57,57 +67,10 @@ const PreviewTooltip = styled(m.div) <{ $position: 'top' | 'right' | 'bottom' | 
   }
 `;
 
-const PreviewCard = styled.div<{ $position: 'top' | 'right' | 'bottom' | 'left' }>`
+const PreviewCard = styled.div`
   ${glassSurface}
   padding: var(--spacing-4);
-  width: 320px;
-
-  &::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 0;
-
-    ${props => {
-      switch (props.$position) {
-        case 'top':
-          return `
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-left: 8px solid transparent;
-            border-right: 8px solid transparent;
-            border-top: 8px solid var(--bg-overlay);
-          `;
-        case 'right':
-          return `
-            left: -8px;
-            top: 24px;
-            border-top: 8px solid transparent;
-            border-bottom: 8px solid transparent;
-            border-right: 8px solid var(--bg-overlay);
-          `;
-        case 'bottom':
-          return `
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-left: 8px solid transparent;
-            border-right: 8px solid transparent;
-            border-bottom: 8px solid var(--bg-overlay);
-          `;
-        case 'left':
-          return `
-            right: -8px;
-            top: 50%;
-            transform: translateY(-50%);
-            border-top: 8px solid transparent;
-            border-bottom: 8px solid transparent;
-            border-left: 8px solid var(--bg-overlay);
-          `;
-      }
-    }}
-  }
+  width: 300px;
 `;
 
 const PreviewImageContainer = styled.div`
@@ -133,7 +96,7 @@ const HintText = styled.p`
   margin: 0;
 
   span {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: var(--font-medium);
   }
 `;
@@ -143,6 +106,7 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
   size = 'lg',
   tooltipPosition = 'top',
   showTooltip = true,
+  className,
   onPreviewChange,
 }) => {
   const [previewing, setPreviewing] = useState(false);
@@ -171,6 +135,7 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
   return (
     <ResumeButtonWrapper
       ref={wrapperRef}
+      className={className}
       onMouseEnter={() => setPreview(true)}
       onMouseLeave={() => setPreview(false)}
       onFocus={() => setPreview(true)}
@@ -199,7 +164,7 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.2 }}
           >
-            <PreviewCard $position={tooltipPosition}>
+            <PreviewCard>
               <PreviewImageContainer>
                 <img src="/Resume_preview.avif" alt="" loading="lazy" decoding="async" />
               </PreviewImageContainer>

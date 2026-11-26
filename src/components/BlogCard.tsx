@@ -44,7 +44,7 @@ const PostMeta = styled.div`
 const PostDate = styled.time`
   font-size: var(--text-2xs);
   font-family: var(--font-mono);
-  color: var(--dark-600);
+  color: var(--dark-500);
   letter-spacing: var(--tracking-wide);
 `;
 
@@ -52,21 +52,21 @@ const MetaDot = styled.span`
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: var(--dark-700);
+  background: var(--dark-600);
   flex-shrink: 0;
 `;
 
 const PostTag = styled.span`
   font-size: var(--text-2xs);
   font-weight: var(--font-medium);
-  color: var(--dark-600);
+  color: var(--dark-500);
   letter-spacing: var(--tracking-wide);
 `;
 
 const PostTitle = styled.h3`
   font-size: var(--text-lg);
   font-weight: var(--font-semibold);
-  color: var(--dark-200);
+  color: var(--dark-100);
   line-height: 1.35;
   letter-spacing: var(--tracking-tight);
   transition: color 0.18s ease;
@@ -76,7 +76,7 @@ const PostTitle = styled.h3`
 
 const PostExcerpt = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-600);
+  color: var(--dark-400);
   line-height: 1.65;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -111,7 +111,7 @@ const PostThumb = styled.div`
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: brightness(0.75);
+    filter: brightness(0.95);
     transition: filter 0.25s ease;
   }
 
@@ -120,20 +120,19 @@ const PostThumb = styled.div`
 
 const PostArrow = styled.span`
   font-size: var(--text-base);
-  color: var(--dark-700);
+  color: var(--dark-500);
   transition: color 0.18s ease, transform 0.18s ease;
   display: block;
-
-  @media (max-width: 640px) { display: none; }
 `;
 
 /* ─── Component ───────────────────────────────────────────────────────────── */
 
 interface BlogCardProps {
   post: BlogPost;
+  headingAs?: 'h2' | 'h3';
 }
 
-const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
+const BlogCard: React.FC<BlogCardProps> = ({ post, headingAs = 'h3' }) => {
   const formattedDate = formatPostDate(post.publishedAt);
   const primaryTag = post.tags?.[0];
 
@@ -153,7 +152,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           )}
         </PostMeta>
 
-        <PostTitle className="post-title">{post.title}</PostTitle>
+        <PostTitle as={headingAs} className="post-title">{post.title}</PostTitle>
 
         {post.brief && <PostExcerpt>{post.brief}</PostExcerpt>}
       </PostLeft>
