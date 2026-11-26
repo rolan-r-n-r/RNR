@@ -3,12 +3,11 @@ import styled, { keyframes } from 'styled-components';
 import { m, Variants } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Container, Button } from '../styles/GlobalStyle';
+import { Container, Button, SectionHeading, TechPill } from '../components/layout/primitives';
 import SEO from '../components/SEO';
 import { projectsData, PROJECT_CATEGORIES, projectPath } from '../data/projects';
 import type { Project } from '../data/projects';
 import { glassSurface } from '../styles/surfaces';
-import { SectionHeading, TechPill } from '../components/layout/primitives';
 import DecryptText from '../components/DecryptText';
 import { CategoryIcon, ArrowUpRightSVG } from '../components/icons';
 import { useDevtoPosts } from '../hooks/useDevtoPosts';
@@ -253,7 +252,7 @@ const ResumeHintText = styled.div`
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--accent-primary);
+  color: var(--accent-text);
   font-size: 12px;
   text-align: center;
   background: rgba(0, 0, 0, 0.8);
@@ -285,7 +284,7 @@ const RolePill = styled(m.div)`
 const RoleText = styled.span`
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
-  color: var(--accent-primary);
+  color: var(--accent-text);
   letter-spacing: 0.03em;
 `;
 
@@ -340,7 +339,7 @@ const Subheadline = styled(m.p)`
 
 const CTAContainer = styled(m.div)`
   display: flex;
-  gap: var(--spacing-3) var(--spacing-4);
+  gap: var(--spacing-3);
   align-items: center;
   flex-wrap: wrap;
   align-content: flex-start;
@@ -355,11 +354,10 @@ const CTAContainer = styled(m.div)`
     width: 100%;
     gap: var(--spacing-3);
 
-    > a, > button { width: 100%; text-align: center; }
-
-    > div {
+    > a, > button, > div {
       width: 100%;
-      > div { width: 100%; display: block; a { width: 100%; justify-content: center; } }
+      text-align: center;
+      justify-content: center;
     }
   }
 `;
@@ -506,9 +504,13 @@ const SectionLink = styled(Link)`
   font-size: var(--text-sm);
   color: var(--dark-400);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: var(--spacing-1) 0;
   transition: color var(--transition-fast);
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
 `;
 
 const FeaturedGrid = styled.div`
@@ -617,16 +619,10 @@ const BlogSubtitle = styled(m.p)`
   margin: 0 0 var(--spacing-10);
 `;
 
-const BlogGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: var(--spacing-8);
+const BlogList = styled.div`
+  display: flex;
+  flex-direction: column;
   margin-bottom: var(--spacing-10);
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-6);
-  }
 `;
 
 const ViewAllButton = styled(Button)`
@@ -657,9 +653,16 @@ const itemVariants: Variants = {
 
 const Home: React.FC = () => {
   const [showResumePreview, setShowResumePreview] = useState(false);
+  const [hasRequestedPreview, setHasRequestedPreview] = useState(false);
   const { posts: blogPosts, loading: loadingBlog, error: blogError } = useDevtoPosts(3);
 
-  const featuredProjects = projectsData.filter((p: Project) => p.featured);
+  const handlePreviewChange = (previewing: boolean) => {
+    setShowResumePreview(previewing);
+    if (previewing) setHasRequestedPreview(true);
+  };
+
+  /* Keep the Home showcase grid symmetrical (6 cards = 3x2); /projects displays all featured work. */
+  const featuredProjects = projectsData.filter((p: Project) => p.featured).slice(0, 6);
   const yearsBuilding = new Date().getFullYear() - CODING_START_YEAR;
   const platformCount = PROJECT_CATEGORIES.length - 1;
 
@@ -672,7 +675,7 @@ const Home: React.FC = () => {
         url={SITE_URL + '/'}
       />
 
-      {/* Preload the LCP hero image and resume preview on the home route. */}
+      {/* Preload the LCP hero image on the home route. */}
       <Helmet>
         <link
           rel="preload"
@@ -680,12 +683,6 @@ const Home: React.FC = () => {
           type="image/avif"
           href="/images/Home_dp_450.avif"
           fetchPriority="high"
-        />
-        <link
-          rel="prefetch"
-          as="image"
-          type="image/avif"
-          href="/Resume_preview.avif"
         />
       </Helmet>
 
@@ -713,19 +710,19 @@ const Home: React.FC = () => {
             </Subheadline>
 
             <CTAContainer variants={itemVariants}>
-              <Button as={Link} to="/projects" $variant="primary" $size="lg">
+              <Button as={Link} to="/projects" $variant="primary" $size="md">
                 Explore My Work
               </Button>
-              <Button as={Link} to="/contact" $variant="outline" $size="lg">
+              <Button as={Link} to="/contact" $variant="secondary" $size="md">
                 Start a Conversation
               </Button>
               {/* Preview reveals smoothly on hover (mouse) or when the download control
                   inside receives focus (keyboard). */}
               <ResumeDownload
                 variant="outline"
-                size="lg"
+                size="md"
                 showTooltip={false}
-                onPreviewChange={setShowResumePreview}
+                onPreviewChange={handlePreviewChange}
               />
             </CTAContainer>
 
@@ -754,7 +751,9 @@ const Home: React.FC = () => {
               </ProfileLayer>
               <ResumePreviewLayer $visible={showResumePreview} aria-hidden={!showResumePreview}>
                 <ResumePreviewContainer>
-                  <img src="/Resume_preview.avif" alt="Resume Preview" loading="eager" decoding="async" />
+                  {hasRequestedPreview && (
+                    <img src="/Resume_preview.avif" alt="Resume Preview" loading="lazy" decoding="async" />
+                  )}
                 </ResumePreviewContainer>
                 <ResumeHintText>Click button to download full resume</ResumeHintText>
               </ResumePreviewLayer>
@@ -846,7 +845,7 @@ const Home: React.FC = () => {
               {BLOG_INTRO}
             </BlogSubtitle>
 
-            <BlogGrid>
+            <BlogList>
               {blogPosts.map((post, index) => (
                 <m.div
                   key={post.id}
@@ -857,7 +856,7 @@ const Home: React.FC = () => {
                   <BlogCard post={post} />
                 </m.div>
               ))}
-            </BlogGrid>
+            </BlogList>
 
             <ViewAllButton as={Link} to="/blog" $variant="outline" $size="md">
               Read My Technical Writing →

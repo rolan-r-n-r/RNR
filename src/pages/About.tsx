@@ -1,11 +1,12 @@
 import React, { lazy, Suspense } from 'react';
 import styled from 'styled-components';
 import { m, Variants } from 'framer-motion';
-import { Container } from '../styles/GlobalStyle';
-import { glassSurface, glassSurfaceHover, glassControl } from '../styles/surfaces';
-import { SectionHeading } from '../components/layout/primitives';
+import { Container, SectionHeading } from '../components/layout/primitives';
+import { glassSurface, glassSurfaceHover, chipSurface } from '../styles/surfaces';
 import SEO from '../components/SEO';
 import aboutImage from '../assets/images/Aboutme.avif';
+import aboutImage400 from '../assets/images/Aboutme-400w.avif';
+import aboutImage800 from '../assets/images/Aboutme-800w.avif';
 import { OG_IMAGE, SITE_URL } from '../utils/site';
 
 const ResumeDownload = lazy(() => import('../components/ResumeDownload'));
@@ -247,7 +248,7 @@ const YearPill = styled.span`
   display: inline-block;
   font-size: var(--text-2xs);
   font-family: var(--font-mono);
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background: var(--accent-subtle);
   border: 1px solid var(--accent-border);
   padding: 3px 9px;
@@ -273,7 +274,7 @@ const TimelineTitle = styled.h3`
 
 const TimelineRole = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-600);
+  color: var(--dark-500);
   font-weight: var(--font-medium);
   margin-bottom: var(--spacing-4);
 `;
@@ -282,6 +283,7 @@ const TimelineDesc = styled.p`
   font-size: var(--text-sm);
   color: var(--dark-400);
   line-height: var(--leading-body);
+  max-width: 65ch;
   margin-bottom: var(--spacing-4);
 `;
 
@@ -292,10 +294,10 @@ const TimelineTags = styled.div`
 `;
 
 const TimelineTag = styled.span`
-  ${glassControl}
+  ${chipSurface}
   font-size: var(--text-2xs);
   font-family: var(--font-mono);
-  color: var(--dark-600);
+  color: var(--dark-400);
   padding: 2px 9px;
   border-radius: var(--radius-sm);
 `;
@@ -320,6 +322,12 @@ const SkillCard = styled(m.div)`
   ${glassSurfaceHover}
   padding: var(--spacing-8);
 
+  @media (min-width: 641px) {
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
   @media (max-width: 768px) { padding: var(--spacing-6); }
 `;
 
@@ -337,16 +345,16 @@ const SkillDot = styled.span`
   height: 6px;
   border-radius: 50%;
   background: var(--accent-primary);
-  opacity: 0.5;
+  opacity: 0.7;
   flex-shrink: 0;
 `;
 
 const SkillCategory = styled.h3`
-  font-size: var(--text-2xs);
-  font-weight: var(--font-bold);
-  letter-spacing: var(--tracking-wider);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--dark-500);
+  color: var(--dark-200);
 `;
 
 const SkillChips = styled.div`
@@ -356,7 +364,7 @@ const SkillChips = styled.div`
 `;
 
 const SkillChip = styled.span`
-  ${glassControl}
+  ${chipSurface}
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
   color: var(--dark-300);
@@ -368,7 +376,7 @@ const SkillChip = styled.span`
   white-space: nowrap;
 
   &:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     border-color: var(--accent-border);
     background: var(--accent-subtle);
   }
@@ -399,6 +407,12 @@ const FocusCard = styled(m.div)`
   position: relative;
   overflow: hidden;
 
+  @media (min-width: 641px) {
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
   /* Left accent line slides up on hover */
   &::before {
     content: '';
@@ -420,7 +434,7 @@ const FocusCard = styled(m.div)`
 const FocusNumber = styled.span`
   font-size: var(--text-2xs);
   font-family: var(--font-mono);
-  color: var(--dark-700);
+  color: var(--dark-500);
   letter-spacing: var(--tracking-wide);
 `;
 
@@ -434,8 +448,9 @@ const FocusTitle = styled.h3`
 
 const FocusBody = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-500);
+  color: var(--dark-400);
   line-height: var(--leading-body);
+  max-width: 65ch;
   flex: 1;
 `;
 
@@ -453,16 +468,16 @@ const FocusProjects = styled.div`
 `;
 
 const FocusProject = styled.span`
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   font-family: var(--font-mono);
-  color: var(--dark-600);
+  color: var(--dark-500);
   letter-spacing: var(--tracking-normal);
 
   /* Dot separator — added via CSS so we don't clutter JSX */
   &:not(:last-child)::after {
     content: '·';
     margin-left: var(--spacing-3);
-    color: var(--dark-800);
+    color: var(--dark-600);
   }
 `;
 
@@ -618,7 +633,7 @@ const About: React.FC = () => (
                 animate="visible"
               >
                 <Suspense fallback={null}>
-                  <ResumeDownload variant="primary" size="lg" tooltipPosition="right" />
+                  <ResumeDownload variant="primary" size="lg" tooltipPosition="top" />
                 </Suspense>
               </m.div>
             </HeroContent>
@@ -630,7 +645,9 @@ const About: React.FC = () => (
             >
               <ImageFrame>
                 <img
-                  src={aboutImage}
+                  src={aboutImage800}
+                  srcSet={`${aboutImage400} 400w, ${aboutImage800} 800w, ${aboutImage} 1463w`}
+                  sizes="(max-width: 640px) 240px, (max-width: 1024px) 220px, 280px"
                   alt="Rolan Lobo — Software Developer"
                   loading="eager"
                   fetchPriority="high"
