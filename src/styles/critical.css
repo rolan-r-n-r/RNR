@@ -304,6 +304,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.1;
   color: var(--dark-50);
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--text-6xl); font-weight: var(--font-extrabold); }
@@ -313,6 +314,7 @@ h3 { font-size: var(--text-2xl); font-weight: var(--font-semibold); color: var(-
 p {
   color: var(--dark-300);
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
 a {
@@ -379,6 +381,6 @@ img {
   *, *::before, *::after {
     animation-duration: 0.001s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
   }
 }

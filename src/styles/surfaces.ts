@@ -77,3 +77,11 @@ export const glassControlHover = css`
     border-color: var(--control-border-hover);
   }
 `;
+
+/* Lightweight surface for dense tags/chips — shares control borders and tint
+   without spinning up dozens of backdrop-filter compositor layers. */
+export const chipSurface = css`
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  box-shadow: var(--control-highlight);
+`;
