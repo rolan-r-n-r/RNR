@@ -2,10 +2,10 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import styled from 'styled-components';
-import { Container } from '../../styles/GlobalStyle';
-import { glassControl } from '../../styles/surfaces';
+import { Container } from '../../components/layout/primitives';
+import { chipSurface } from '../../styles/surfaces';
 import SEO from '../../components/SEO';
-import { PageWrapper, PageLabel, PageTitle, PageSubtitle } from './styled';
+import { PageWrapper, PageTitle, PageSubtitle } from './styled';
 import { projectsData, getProjectBySlug, projectPath } from '../../data/projects';
 import type { Project } from '../../data/projects';
 import { SITE_URL } from '../../utils/site';
@@ -18,10 +18,16 @@ const BackLink = styled(Link)`
   align-items: center;
   gap: var(--spacing-2);
   font-size: var(--text-sm);
-  color: var(--dark-500);
-  margin: var(--spacing-4) 0 var(--spacing-6);
+  color: var(--dark-400);
+  min-height: 36px;
+  padding: var(--spacing-1) 0;
+  margin: var(--spacing-3) 0 var(--spacing-5);
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
+
+  @media (max-width: 640px) {
+    min-height: 44px;
+  }
 `;
 
 const Hero = styled.header`
@@ -31,11 +37,11 @@ const Hero = styled.header`
 `;
 
 const Category = styled.p`
-  font-size: var(--text-2xs);
-  font-weight: var(--font-bold);
-  letter-spacing: var(--tracking-widest);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--accent-text);
   margin-bottom: var(--spacing-3);
 `;
 
@@ -44,25 +50,28 @@ const Title = styled(PageTitle)`
 `;
 
 const Lede = styled(PageSubtitle)`
-  max-width: 720px;
+  max-width: 65ch;
   font-size: var(--text-lg);
   color: var(--dark-400);
 `;
 
-const HeroImage = styled.figure`
+const HeroImage = styled.figure<{ $contain?: boolean }>`
   margin: 0 0 var(--spacing-10);
+  max-width: 820px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-xl);
   overflow: hidden;
   background: var(--dark-900);
+  padding: ${props => (props.$contain ? 'var(--spacing-6)' : '0')};
 
   img {
     width: 100%;
     height: auto;
-    max-height: 380px;
-    object-fit: cover;
+    max-height: 460px;
+    object-fit: contain;
     object-position: center;
     display: block;
+    margin: 0 auto;
   }
 `;
 
@@ -86,7 +95,7 @@ const Prose = styled.p`
   font-size: var(--text-base);
   line-height: 1.8;
   color: var(--dark-300);
-  max-width: 760px;
+  max-width: 58ch;
   white-space: pre-line;
 `;
 
@@ -100,7 +109,7 @@ const TechRow = styled.ul`
 `;
 
 const TechTag = styled.li`
-  ${glassControl}
+  ${chipSurface}
   border-radius: var(--radius-sm);
   padding: 3px 9px;
   font-size: var(--text-xs);
@@ -256,24 +265,22 @@ const ProjectPage: React.FC = () => {
           </BackLink>
 
           <Hero>
-            <PageLabel>Case study</PageLabel>
-            <Category>{project.category}</Category>
+            <Category>Case study · {project.category}</Category>
             <Title>{project.title}</Title>
             <Lede>{project.description}</Lede>
           </Hero>
 
           {project.image && (
-            <HeroImage>
+            <HeroImage $contain={project.imageFit === 'contain'}>
               <img
                 src={project.image}
                 srcSet={project.imageSrcSet}
-                sizes="(max-width: 768px) 100vw, 960px"
+                sizes="(max-width: 768px) 100vw, 820px"
                 alt={`${project.title} — ${project.category} by Rolan Lobo`}
                 width={1200}
                 height={630}
                 loading="eager"
                 decoding="async"
-                style={project.imageFit === 'contain' ? { objectFit: 'contain' } : undefined}
               />
             </HeroImage>
           )}

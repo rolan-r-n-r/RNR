@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { m } from 'framer-motion';
-import { glassControl } from '../../styles/surfaces';
+import { glassControl, chipSurface } from '../../styles/surfaces';
 
 /* Styled-components for the Projects page shell: hero, filter bar, the featured
    list, and the "more projects" table. Case-study pages style themselves. */
@@ -142,7 +142,8 @@ export const FilterTab = styled.button<{ $active: boolean }>`
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 16px;
+  padding: 9px 16px;
+  min-height: 40px;
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
@@ -152,13 +153,17 @@ export const FilterTab = styled.button<{ $active: boolean }>`
   border: none;
   position: relative;
 
+  @media (max-width: 640px) {
+    min-height: 44px;
+  }
+
   ${props => props.$active ? `
     background: var(--hairline-strong);
     color: var(--dark-100);
   ` : `
     background: transparent;
-    color: var(--dark-500);
-    &:hover { background: var(--hairline-faint); color: var(--dark-300); }
+    color: var(--dark-400);
+    &:hover { background: var(--hairline-faint); color: var(--dark-200); }
   `}
 `;
 
@@ -168,7 +173,7 @@ export const FilterCount = styled.span<{ $active: boolean }>`
   padding: 1px 6px;
   border-radius: 99px;
   background: ${props => props.$active ? 'var(--accent-subtle)' : 'var(--hairline)'};
-  color: ${props => props.$active ? 'var(--accent-text)' : 'var(--dark-600)'};
+  color: ${props => props.$active ? 'var(--accent-text)' : 'var(--dark-400)'};
   font-weight: var(--font-semibold);
   transition: background 0.18s ease, color 0.18s ease;
 `;
@@ -231,7 +236,7 @@ export const FeaturedCategoryTag = styled.span`
   color: var(--dark-500);
 `;
 
-export const FeaturedTitle = styled.h2`
+export const FeaturedTitle = styled.h3`
   font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: var(--font-bold);
   color: var(--dark-50);
@@ -252,14 +257,14 @@ export const FeaturedTitleButton = styled.button`
   text-decoration: none;
   transition: color 0.18s ease;
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
 `;
 
 export const FeaturedProblem = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-500);
+  color: var(--dark-400);
   line-height: 1.7;
-  max-width: 520px;
+  max-width: 62ch;
 `;
 
 export const FeaturedBottom = styled.div`
@@ -278,7 +283,8 @@ export const FeaturedTechRow = styled.div`
 
 export const FeaturedLinksRow = styled.div`
   display: flex;
-  gap: var(--spacing-3);
+  align-items: center;
+  gap: var(--spacing-2);
   flex-shrink: 0;
 `;
 
@@ -287,48 +293,68 @@ export const InlineLink = styled.a`
   font-weight: var(--font-medium);
   color: var(--dark-400);
   text-decoration: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  min-height: 36px;
+  padding: var(--spacing-1) var(--spacing-2);
+  margin: calc(var(--spacing-1) * -1) 0;
+  border-radius: var(--radius-sm);
   gap: 5px;
   transition: color 0.18s ease;
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
 
-  svg { width: 14px; height: 14px; opacity: 0.7; }
+  svg { width: 14px; height: 14px; opacity: 0.75; }
+
+  @media (max-width: 640px) {
+    min-height: 40px;
+  }
 `;
 
 export const ViewCaseStudyBtn = styled.button`
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  color: var(--dark-400);
+  color: var(--dark-300);
   background: none;
   border: none;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  min-height: 36px;
+  padding: var(--spacing-1) var(--spacing-2);
+  margin: calc(var(--spacing-1) * -1) 0;
+  border-radius: var(--radius-sm);
   gap: 5px;
-  padding: 0;
   text-decoration: none;
   transition: color 0.18s ease;
   font-family: inherit;
 
-  &:hover { color: var(--accent-primary); }
+  &:hover { color: var(--accent-text); }
+
+  @media (max-width: 640px) {
+    min-height: 40px;
+  }
 `;
 
-export const FeaturedImagePane = styled.div`
+export const FeaturedImagePane = styled.div<{ $contain?: boolean }>`
   position: relative;
   overflow: hidden;
-  background: var(--dark-900);
-  min-height: 260px;
+  background: ${props => (props.$contain ? 'var(--dark-950)' : 'var(--dark-900)')};
+  padding: ${props => (props.$contain ? 'var(--spacing-6)' : '0')};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  max-height: 280px;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: ${props => (props.$contain ? 'contain' : 'cover')};
     display: block;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     /* Keep thumbnails rich — slight contrast/saturation lift, near-full brightness. */
-    filter: contrast(1.05) saturate(1.06) brightness(0.98);
+    filter: contrast(1.04) saturate(1.04) brightness(0.98);
   }
 
   /* Edge vignette — melts bright/white thumbnails (e.g. Sortify) into the dark
@@ -339,12 +365,16 @@ export const FeaturedImagePane = styled.div`
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    box-shadow: inset 0 0 70px 12px rgba(0, 0, 0, 0.55);
+    box-shadow: ${props => (props.$contain ? 'none' : 'inset 0 0 70px 12px rgba(0, 0, 0, 0.55)')};
   }
 
-  &:hover img { transform: scale(1.04); filter: contrast(1.05) saturate(1.06) brightness(1.05); }
+  &:hover img { transform: scale(1.03); filter: contrast(1.04) saturate(1.05) brightness(1.03); }
 
-  @media (max-width: 960px) { min-height: 200px; }
+  @media (max-width: 960px) {
+    aspect-ratio: 16 / 10;
+    min-height: 180px;
+    max-height: 240px;
+  }
 `;
 
 export const ImagePlaceholder = styled.div`
@@ -406,18 +436,25 @@ export const TableBody = styled(m.div)`
 `;
 
 export const TableRow = styled(m.div)`
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 160px 180px 120px;
   gap: var(--spacing-4);
   align-items: center;
   padding: var(--spacing-5) var(--spacing-6);
   background: var(--dark-950);
+  cursor: pointer;
   transition: background 0.18s ease;
 
   &:hover {
     background: var(--bg-overlay);
 
-    .row-arrow { color: var(--accent-primary); transform: translateX(3px); }
+    .row-arrow { color: var(--accent-text); transform: translateX(3px); }
+  }
+
+  &:has(a:focus-visible) {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: -2px;
   }
 
   @media (max-width: 960px) {
@@ -449,7 +486,31 @@ export const RowTitleText = styled.div`
 `;
 
 export const RowName = styled.h3`
-  a { color: inherit; }
+  a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    @supports not selector(:has(*)) {
+      &:focus-visible {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 2px;
+        border-radius: var(--radius-sm);
+      }
+    }
+  }
   font-size: var(--text-base);
   font-weight: var(--font-semibold);
   color: var(--dark-100);
@@ -462,8 +523,9 @@ export const RowName = styled.h3`
 
 export const RowProblem = styled.p`
   font-size: var(--text-xs);
-  color: var(--dark-500);
+  color: var(--dark-400);
   margin-top: 2px;
+  max-width: 65ch;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
@@ -474,7 +536,7 @@ export const RowProblem = styled.p`
 
 export const RowCategory = styled.span`
   font-size: var(--text-xs);
-  color: var(--dark-500);
+  color: var(--dark-400);
   font-weight: var(--font-medium);
   white-space: nowrap;
 
@@ -490,11 +552,11 @@ export const RowTech = styled.div`
 `;
 
 export const SmallTechPill = styled.span`
-  ${glassControl}
+  ${chipSurface}
   border-radius: var(--radius-sm);
   font-size: var(--text-2xs);
   font-family: var(--font-mono);
-  color: var(--dark-600);
+  color: var(--dark-400);
   padding: 1px 6px;
 `;
 

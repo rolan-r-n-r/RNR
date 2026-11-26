@@ -1,11 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { m, AnimatePresence } from 'framer-motion';
-import { Container } from '../styles/GlobalStyle';
+import { Container, SectionHeading, TechPill } from '../components/layout/primitives';
 import SEO from '../components/SEO';
 import { projectsData, PROJECT_CATEGORIES, projectPath } from '../data/projects';
 import type { Project } from '../data/projects';
-import { SectionHeading, TechPill } from '../components/layout/primitives';
 import DecryptText from '../components/DecryptText';
 import { SITE_URL } from '../utils/site';
 import { CategoryIcon, GitHubSVG, ExternalSVG, DownloadSVG } from '../components/icons';
@@ -160,7 +159,6 @@ const Projects: React.FC = () => {
                               <FeaturedTitleButton
                                 as={Link}
                                 to={projectPath(project.slug)}
-                                aria-label={`Read the ${project.title} case study`}
                               >
                                 <DecryptText text={project.title} />
                               </FeaturedTitleButton>
@@ -216,7 +214,7 @@ const Projects: React.FC = () => {
                           </FeaturedBottom>
                         </FeaturedContent>
 
-                        <FeaturedImagePane>
+                        <FeaturedImagePane $contain={project.imageFit === 'contain'}>
                           {project.image ? (
                             <img
                               src={project.image}
@@ -226,7 +224,6 @@ const Projects: React.FC = () => {
                               loading={i === 0 ? 'eager' : 'lazy'}
                               fetchPriority={i === 0 ? 'high' : 'auto'}
                               decoding="async"
-                              style={project.imageFit === 'contain' ? { objectFit: 'contain' } : undefined}
                             />
                           ) : (
                             <ImagePlaceholder>
