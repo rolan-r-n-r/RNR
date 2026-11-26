@@ -12,6 +12,7 @@ import DecryptText from '../components/DecryptText';
 import { CategoryIcon, ArrowUpRightSVG } from '../components/icons';
 import { useDevtoPosts } from '../hooks/useDevtoPosts';
 import { BLOG_INTRO, CODING_START_YEAR, OG_IMAGE, SITE_URL } from '../utils/site';
+import { ROUTES } from '../utils/routes';
 import BlogCard from '../components/BlogCard';
 import ResumeDownload from '../components/ResumeDownload';
 
@@ -669,10 +670,10 @@ const Home: React.FC = () => {
   return (
     <>
       <SEO
-        title="Rolan Lobo — Software Developer"
-        description="Rolan Lobo builds privacy-first, systems, and AI-assisted planning software — AES-256 encryption tools, zero-knowledge sharing platforms, Rust desktop apps, and offline-first products. Karnataka, India."
+        title="Rolan Lobo — Software, Rust & Security Developer"
+        description="Portfolio of Rolan Lobo — software developer building Rust & Tauri desktop apps, AES-256 privacy tools, and AI-assisted planning systems. Open to remote roles."
         image={OG_IMAGE}
-        url={SITE_URL + '/'}
+        url={`${SITE_URL}/`}
       />
 
       {/* Preload the LCP hero image on the home route. */}
@@ -682,6 +683,8 @@ const Home: React.FC = () => {
           as="image"
           type="image/avif"
           href="/images/Home_dp_450.avif"
+          imageSrcSet={`${profileImage150} 150w, ${profileImage300} 300w, ${profileImage450} 450w, ${profileImage600} 600w, ${profileImage900} 900w, ${profileImage} 1673w`}
+          imageSizes="(max-width: 968px) 280px, 450px"
           fetchPriority="high"
         />
       </Helmet>
@@ -710,10 +713,10 @@ const Home: React.FC = () => {
             </Subheadline>
 
             <CTAContainer variants={itemVariants}>
-              <Button as={Link} to="/projects" $variant="primary" $size="md">
+              <Button as={Link} to={ROUTES.PROJECTS} $variant="primary" $size="md">
                 Explore My Work
               </Button>
-              <Button as={Link} to="/contact" $variant="secondary" $size="md">
+              <Button as={Link} to={ROUTES.CONTACT} $variant="secondary" $size="md">
                 Start a Conversation
               </Button>
               {/* Preview reveals smoothly on hover (mouse) or when the download control
@@ -790,7 +793,7 @@ const Home: React.FC = () => {
             <SectionHeading
               label="Featured Work"
               title="Selected Projects"
-              aside={<SectionLink to="/projects">View all →</SectionLink>}
+              aside={<SectionLink to={ROUTES.PROJECTS}>View all projects →</SectionLink>}
             />
 
             <FeaturedGrid>
@@ -858,7 +861,7 @@ const Home: React.FC = () => {
               ))}
             </BlogList>
 
-            <ViewAllButton as={Link} to="/blog" $variant="outline" $size="md">
+            <ViewAllButton as={Link} to={ROUTES.BLOG} $variant="outline" $size="md">
               Read My Technical Writing →
             </ViewAllButton>
           </Container>

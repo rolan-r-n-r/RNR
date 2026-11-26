@@ -1,13 +1,16 @@
 import React, { lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import styled from 'styled-components';
 import { m, Variants } from 'framer-motion';
 import { Container, SectionHeading } from '../components/layout/primitives';
 import { glassSurface, glassSurfaceHover, chipSurface } from '../styles/surfaces';
 import SEO from '../components/SEO';
-import aboutImage from '../assets/images/Aboutme.avif';
 import aboutImage400 from '../assets/images/Aboutme-400w.avif';
 import aboutImage800 from '../assets/images/Aboutme-800w.avif';
 import { OG_IMAGE, SITE_URL } from '../utils/site';
+import { ROUTES } from '../utils/routes';
+import { projectPath } from '../data/projects';
 
 const ResumeDownload = lazy(() => import('../components/ResumeDownload'));
 
@@ -467,11 +470,15 @@ const FocusProjects = styled.div`
   padding-top: var(--spacing-1);
 `;
 
-const FocusProject = styled.span`
+const FocusProject = styled(Link)`
   font-size: var(--text-xs);
   font-family: var(--font-mono);
   color: var(--dark-500);
   letter-spacing: var(--tracking-normal);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+
+  &:hover { color: var(--accent-text); }
 
   /* Dot separator — added via CSS so we don't clutter JSX */
   &:not(:last-child)::after {
@@ -546,47 +553,70 @@ const focusAreas = [
     number: '01',
     title: 'Privacy & Security Tools',
     body: 'Software where privacy is an architecture constraint, not a feature. AES-256, zero-knowledge design, steganography — built into products people actually use.',
-    projects: ['BAR', 'InvisioVault', 'LinkNest'],
+    projects: [
+      { name: 'BAR', slug: 'bar-web' },
+      { name: 'InvisioVault', slug: 'invisiovault-r' },
+      { name: 'LinkNest', slug: 'linknest' },
+    ],
   },
   {
     number: '02',
     title: 'Offline-First Software',
     body: 'Cloud dependency is a choice. Local-first architecture with optional sync — full user control, no account required to use the app.',
-    projects: ['BAR Desktop', 'LinkNest', 'Contact Manager'],
+    projects: [
+      { name: 'BAR Desktop', slug: 'bar-desktop' },
+      { name: 'LinkNest', slug: 'linknest' },
+      { name: 'Contact Manager', slug: 'contact-manager' },
+    ],
   },
   {
     number: '03',
-    title: 'Computer Vision',
-    body: 'Cameras as accessibility input devices. MediaPipe landmark detection mapped to screen coordinates at sub-50ms latency — no specialist hardware.',
-    projects: ['CursorCam'],
+    title: 'Cross-Platform Apps',
+    body: 'One problem, the right platform. Web, Windows, Android, iOS — choosing the best tool per target rather than forcing a single stack everywhere.',
+    projects: [
+      { name: 'YT-Downloader', slug: 'yt-downloader' },
+      { name: 'Contact Manager', slug: 'contact-manager' },
+      { name: 'Sortify', slug: 'sortify' },
+    ],
   },
   {
     number: '04',
-    title: 'Cross-Platform Apps',
-    body: 'One problem, the right platform. Web, Windows, Android, iOS — choosing the best tool per target rather than forcing a single stack everywhere.',
-    projects: ['YT-Downloader', 'Contact Manager', 'Sortify'],
-  },
-  {
-    number: '05',
     title: 'Systems & Applied AI',
     body: 'Rust and Tauri for local-first systems work, paired with AI where it earns its place: reasoning over deterministic results, never replacing them.',
-    projects: ['NetPlus', 'BuildWise AI', 'YT Downloader — Desktop'],
+    projects: [
+      { name: 'NetPlus', slug: 'netplus' },
+      { name: 'BuildWise AI', slug: 'buildwise-ai' },
+      { name: 'YT Downloader — Desktop', slug: 'yt-downloader-desktop' },
+    ],
   },
 ];
 
 const totalSkills = skillsData.reduce((n, g) => n + g.skills.length, 0);
+
+const PROFILE_PAGE_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'About Rolan Lobo — Systems, Web & Security Engineer',
+  url: `${SITE_URL}${ROUTES.ABOUT}`,
+  mainEntity: { '@id': `${SITE_URL}/#person` },
+});
 
 /* ─── Component ───────────────────────────────────────────────────────────── */
 
 const About: React.FC = () => (
   <>
     <SEO
-      title="About Rolan Lobo — Software Developer"
-      description="Rolan Lobo is a software developer from Karnataka, India, who crossed from precision manufacturing into software engineering. Specialising in privacy-focused tools, Rust and Tauri systems software, AES-256 encryption, zero-knowledge applications, and AI-assisted planning tools."
-      keywords="About Rolan Lobo, Rolan RNR, Software Developer India, Privacy Tools Developer, Security Software Engineer, Freelance Developer India, Karnataka Developer, Open Source Developer"
+      title="About Rolan Lobo — Systems, Web & Security Engineer"
+      description="From Tool & Die engineering to software development: Rolan Lobo's background, Rust/Python/React stack, and focus on offline-first privacy tools."
+      keywords="About Rolan Lobo, Rolan RNR, Software Developer India, Privacy Tools Developer, Security Software Engineer, Rust Developer, Freelance Developer India, Karnataka Developer"
       image={OG_IMAGE}
-      url={`${SITE_URL}/about`}
+      url={`${SITE_URL}${ROUTES.ABOUT}`}
+      type="profile"
     />
+
+    <Helmet>
+      <script type="application/ld+json">{PROFILE_PAGE_LD}</script>
+    </Helmet>
 
     <PageWrapper>
       <Container>
@@ -645,8 +675,8 @@ const About: React.FC = () => (
             >
               <ImageFrame>
                 <img
-                  src={aboutImage800}
-                  srcSet={`${aboutImage400} 400w, ${aboutImage800} 800w, ${aboutImage} 1463w`}
+                  src={aboutImage400}
+                  srcSet={`${aboutImage400} 400w, ${aboutImage800} 800w`}
                   sizes="(max-width: 640px) 240px, (max-width: 1024px) 220px, 280px"
                   alt="Rolan Lobo — Software Developer"
                   loading="eager"
@@ -747,7 +777,9 @@ const About: React.FC = () => (
                 <FocusDivider aria-hidden="true" />
                 <FocusProjects>
                   {area.projects.map(p => (
-                    <FocusProject key={p}>{p}</FocusProject>
+                    <FocusProject key={p.name} to={projectPath(p.slug)}>
+                      {p.name}
+                    </FocusProject>
                   ))}
                 </FocusProjects>
               </FocusCard>

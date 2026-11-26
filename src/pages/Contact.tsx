@@ -6,6 +6,7 @@ import FAQSchema from '../components/FAQSchema';
 import { glassSurface, glassControl } from '../styles/surfaces';
 import { DevToSVG, GitHubSVG, InstagramSVG, LinkedInSVG } from '../components/icons';
 import { AVAILABILITY, EMAIL, SITE_URL, SOCIALS } from '../utils/site';
+import { ROUTES } from '../utils/routes';
 import { FAQ_ITEMS } from '../data/faq';
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -652,10 +653,10 @@ const Contact: React.FC = () => {
   return (
     <>
       <SEO
-        title="Work With Me — Rolan Lobo"
-        description="Open to freelance, contract, and full-time roles. Privacy-first engineering, cross-platform development, and encryption tools. Reply within 24 hours."
+        title="Contact & Hire Rolan Lobo — Software Developer"
+        description="Available for freelance, contract, and remote engineering roles across web, desktop, and security tools. Direct contact, FAQs, and 24-hour response."
         keywords="Contact Rolan Lobo, Rolan RNR, Hire Software Developer, Freelance Developer India, Privacy Developer, Security Software Consultant"
-        url={`${SITE_URL}/contact`}
+        url={`${SITE_URL}${ROUTES.CONTACT}`}
       />
       <FAQSchema />
 

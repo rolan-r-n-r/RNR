@@ -2,13 +2,14 @@ import React, { useState, useEffect, useMemo } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { m } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Container, Button } from '../components/layout/primitives';
+import { Container } from '../components/layout/primitives';
 import { glassSurface, glassSurfaceHover, glassControl, chipSurface } from '../styles/surfaces';
 import SEO from '../components/SEO';
 import { formatPostDate, type BlogPost } from '../utils/devto';
 import { useDevtoPosts } from '../hooks/useDevtoPosts';
 import { ExternalSVG, ArrowUpRightSVG } from '../components/icons';
 import { BLOG_INTRO, SITE_URL } from '../utils/site';
+import { ROUTES } from '../utils/routes';
 import BlogCard from '../components/BlogCard';
 
 /* ─── Layout ──────────────────────────────────────────────────────────────── */
@@ -312,12 +313,6 @@ const FeaturedCover = styled.div`
   }
 `;
 
-const ShowMoreWrap = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: var(--spacing-8);
-`;
-
 /* ─── Post list ───────────────────────────────────────────────────────────── */
 
 const postListFadeIn = keyframes`
@@ -453,7 +448,6 @@ const FooterStripLink = styled.a`
 /* ─── Constants ───────────────────────────────────────────────────────────── */
 
 const SKELETON_COUNT = 6;
-const INITIAL_ARCHIVE_COUNT = 12;
 
 // Most frequently used tags across all posts (used for topic filtering)
 function collectTags(posts: BlogPost[]): string[] {
@@ -475,7 +469,6 @@ const Blog: React.FC = () => {
   const { posts, loading, error } = useDevtoPosts();
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [showAllPosts, setShowAllPosts] = useState(false);
 
   // If a re-fetch drops the tag the user had selected, clear the filter so the
   // list falls back to all posts instead of silently emptying.
@@ -504,18 +497,14 @@ const Blog: React.FC = () => {
 
   const featuredPost = !isFiltered && visiblePosts.length > 0 ? visiblePosts[0] : null;
   const archivePosts = featuredPost ? visiblePosts.slice(1) : visiblePosts;
-  const displayedArchive = !isFiltered && !showAllPosts
-    ? archivePosts.slice(0, INITIAL_ARCHIVE_COUNT)
-    : archivePosts;
-  const hasMoreArchive = !isFiltered && !showAllPosts && archivePosts.length > INITIAL_ARCHIVE_COUNT;
 
   return (
     <>
       <SEO
-        title="Technical Writing — Rolan Lobo"
-        description="Technical articles on encryption, React, Python, security engineering, and privacy-first software. Published on Dev.to."
-        keywords="Rolan Lobo blog, Dev.to articles, web development, React, Python, AES-256, security tools, steganography, software engineering"
-        url={`${SITE_URL}/blog`}
+        title="Technical Writing on Security, Rust & AI — Rolan Lobo"
+        description="30+ technical articles by Rolan Lobo covering cryptography, LSB steganography, polyglot files, Rust & Tauri engineering, Python concurrency, and React."
+        keywords="Rolan Lobo blog, Dev.to articles, Rust, Tauri, Python, AES-256, steganography, polyglot files, security engineering, React"
+        url={`${SITE_URL}${ROUTES.BLOG}`}
         type="website"
       />
 
@@ -525,22 +514,26 @@ const Blog: React.FC = () => {
           {JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
-            name: 'Technical Writing — Rolan Lobo',
+            name: 'Technical Writing on Security, Rust & AI — Rolan Lobo',
             description:
-              'Technical articles by Rolan Lobo published on Dev.to. Topics include encryption, React, Python, TypeScript, security tools, and software engineering.',
-            url: `${SITE_URL}/blog`,
+              'Technical articles by Rolan Lobo published on Dev.to covering cryptography, steganography, Rust, Tauri, Python, and web engineering.',
+            url: `${SITE_URL}${ROUTES.BLOG}`,
             inLanguage: 'en-US',
-            author: {
-              '@type': 'Person',
-              name: 'Rolan Lobo',
-              alternateName: 'Rolan RNR',
-              url: `${SITE_URL}/`,
-              sameAs: [
-                'https://dev.to/rolan_r_n_r',
-                'https://github.com/rolan-r-n-r',
-                'https://www.linkedin.com/in/rolan-lobo/',
-              ],
-            },
+            author: { '@id': `${SITE_URL}/#person` },
+            ...(posts.length > 0
+              ? {
+                  mainEntity: {
+                    '@type': 'ItemList',
+                    numberOfItems: posts.length,
+                    itemListElement: posts.map((post, index) => ({
+                      '@type': 'ListItem',
+                      position: index + 1,
+                      name: post.title,
+                      url: post.url,
+                    })),
+                  },
+                }
+              : {}),
           })}
         </script>
       </Helmet>
@@ -689,7 +682,7 @@ const Blog: React.FC = () => {
           {/* ── Featured lead article (unfiltered) ── */}
           {!loading && !error && featuredPost && (
             <FeaturedSection aria-label="Featured article">
-              <SectionLabelHeading as="p">Latest Article</SectionLabelHeading>
+              <SectionLabelHeading>Latest Article</SectionLabelHeading>
               <FeaturedArticleCard
                 href={featuredPost.url}
                 target="_blank"
@@ -704,7 +697,7 @@ const Blog: React.FC = () => {
                       <FeaturedTag key={tag.name}>#{tag.name}</FeaturedTag>
                     ))}
                   </FeaturedMeta>
-                  <FeaturedArticleTitle className="featured-title">
+                  <FeaturedArticleTitle as="h3" className="featured-title">
                     {featuredPost.title}
                   </FeaturedArticleTitle>
                   {featuredPost.brief && (
@@ -723,6 +716,8 @@ const Blog: React.FC = () => {
                     <img
                       src={featuredPost.coverImage.url}
                       alt=""
+                      width={1000}
+                      height={420}
                       loading="eager"
                       decoding="async"
                       crossOrigin="anonymous"
@@ -735,29 +730,16 @@ const Blog: React.FC = () => {
           )}
 
           {/* ── Post list ── */}
-          {!loading && !error && displayedArchive.length > 0 && (
+          {!loading && !error && archivePosts.length > 0 && (
             <section>
               <SectionLabelHeading>
                 {featuredPost ? 'More Articles' : activeTag ? `#${activeTag}` : 'Matching Articles'}
               </SectionLabelHeading>
               <PostList key={`${activeTag ?? 'all'}-${normalizedQuery}`}>
-                {displayedArchive.map((post) => (
+                {archivePosts.map((post) => (
                   <BlogCard key={post.id} post={post} headingAs="h3" />
                 ))}
               </PostList>
-
-              {hasMoreArchive && (
-                <ShowMoreWrap>
-                  <Button
-                    type="button"
-                    $variant="outline"
-                    $size="md"
-                    onClick={() => setShowAllPosts(true)}
-                  >
-                    Show all {archivePosts.length} articles
-                  </Button>
-                </ShowMoreWrap>
-              )}
             </section>
           )}
 
