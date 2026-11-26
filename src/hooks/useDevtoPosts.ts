@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getAllPosts, subscribePosts, type BlogPost } from '../utils/devto';
+import { getAllPosts, getInitialPosts, subscribePosts, type BlogPost } from '../utils/devto';
 
 interface DevtoPostsState {
   posts: BlogPost[];
@@ -11,8 +11,9 @@ interface DevtoPostsState {
    this, so a session makes a single request and a background revalidation
    updates every mounted list instead of only the cache object. */
 export function useDevtoPosts(limit?: number): DevtoPostsState {
-  const [all, setAll] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [initialPosts] = useState<BlogPost[]>(() => getInitialPosts());
+  const [all, setAll] = useState<BlogPost[]>(initialPosts);
+  const [loading, setLoading] = useState(initialPosts.length === 0);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export function useDevtoPosts(limit?: number): DevtoPostsState {
         setError(false);
       })
       .catch(() => {
-        if (!cancelled) setError(true);
+        if (!cancelled && initialPosts.length === 0) setError(true);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -41,7 +42,7 @@ export function useDevtoPosts(limit?: number): DevtoPostsState {
       cancelled = true;
       unsubscribe();
     };
-  }, []);
+  }, [initialPosts.length]);
 
   return {
     posts: limit === undefined ? all : all.slice(0, limit),

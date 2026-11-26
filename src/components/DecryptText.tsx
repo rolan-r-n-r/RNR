@@ -29,6 +29,7 @@ const DecryptText: React.FC<DecryptTextProps> = ({
   replayOnHover = true,
 }) => {
   const [display, setDisplay] = useState(text);
+  const [isScrambling, setIsScrambling] = useState(false);
   const ref = useRef<HTMLElement | null>(null);
   const rafRef = useRef<number | undefined>(undefined);
   const playedRef = useRef(false);
@@ -38,10 +39,12 @@ const DecryptText: React.FC<DecryptTextProps> = ({
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
+      setIsScrambling(false);
       setDisplay(text);
       return;
     }
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    setIsScrambling(true);
 
     let start = 0;
     const step = (t: number) => {
@@ -56,7 +59,10 @@ const DecryptText: React.FC<DecryptTextProps> = ({
       }
       setDisplay(out);
       if (p < 1) rafRef.current = requestAnimationFrame(step);
-      else setDisplay(text);
+      else {
+        setIsScrambling(false);
+        setDisplay(text);
+      }
     };
     rafRef.current = requestAnimationFrame(step);
   }, [text, duration]);
@@ -64,6 +70,7 @@ const DecryptText: React.FC<DecryptTextProps> = ({
   /* Reset when the label itself changes (e.g. filtered list re-renders). */
   useEffect(() => {
     playedRef.current = false;
+    setIsScrambling(false);
     setDisplay(text);
   }, [text]);
 
@@ -95,8 +102,14 @@ const DecryptText: React.FC<DecryptTextProps> = ({
 
   return (
     <Tag ref={ref} className={className} onMouseEnter={replayOnHover ? run : undefined}>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">{display}</span>
+      {isScrambling ? (
+        <>
+          <span className="sr-only">{text}</span>
+          <span aria-hidden="true">{display}</span>
+        </>
+      ) : (
+        text
+      )}
     </Tag>
   );
 };

@@ -11,6 +11,9 @@ export interface BlogPost {
 }
 
 import { DEVTO_USERNAME as DEFAULT_DEVTO_USERNAME } from './site';
+import fallbackPosts from '../data/devto-fallback.json';
+
+export const FALLBACK_POSTS: BlogPost[] = fallbackPosts as BlogPost[];
 
 const DEVTO_USERNAME = import.meta.env.VITE_DEVTO_USERNAME || DEFAULT_DEVTO_USERNAME;
 const DEVTO_API = 'https://dev.to/api';
@@ -175,6 +178,13 @@ async function getPosts(): Promise<BlogPost[]> {
 
     // 4. No cache at all — fetch and block
     return hydrateCache();
+}
+
+export function getInitialPosts(): BlogPost[] {
+    if (_memCache && _memCache.length > 0) return _memCache;
+    const stored = readLocalCache();
+    if (stored && stored.posts.length > 0) return stored.posts;
+    return FALLBACK_POSTS;
 }
 
 /**

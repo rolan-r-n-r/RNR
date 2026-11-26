@@ -6,19 +6,47 @@ import { FullScreenLoading } from './components/LoadingSpinner';
 import ScrollToTop from './components/ScrollToTop';
 import Breadcrumb from './components/Breadcrumb';
 import ErrorBoundary, { PageError } from './components/ErrorBoundary';
-import { ROUTES } from './utils/routes';
+import { ROUTES, normalizeRoutePath } from './utils/routes';
 
-const Navbar = lazy(() => import('./components/Navbar'));
-const Footer = lazy(() => import('./components/Footer'));
-const ExitIntentPopup = lazy(() => import('./components/ExitIntentPopup'));
+const loadNavbar = () => import('./components/Navbar');
+const loadFooter = () => import('./components/Footer');
+const loadExitIntentPopup = () => import('./components/ExitIntentPopup');
 
-const Home = lazy(() => import('./pages/Home'));
-const About = lazy(() => import('./pages/About'));
-const Projects = lazy(() => import('./pages/Projects'));
-const ProjectPage = lazy(() => import('./pages/projects/ProjectPage'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Blog = lazy(() => import('./pages/Blog'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const loadHome = () => import('./pages/Home');
+const loadAbout = () => import('./pages/About');
+const loadProjects = () => import('./pages/Projects');
+const loadProjectPage = () => import('./pages/projects/ProjectPage');
+const loadContact = () => import('./pages/Contact');
+const loadBlog = () => import('./pages/Blog');
+const loadNotFound = () => import('./pages/NotFound');
+
+const Navbar = lazy(loadNavbar);
+const Footer = lazy(loadFooter);
+const ExitIntentPopup = lazy(loadExitIntentPopup);
+
+const Home = lazy(loadHome);
+const About = lazy(loadAbout);
+const Projects = lazy(loadProjects);
+const ProjectPage = lazy(loadProjectPage);
+const Contact = lazy(loadContact);
+const Blog = lazy(loadBlog);
+const NotFound = lazy(loadNotFound);
+
+/** Preload shell and active route chunks before first React render so
+ *  prerendered HTML is never replaced by a loading spinner on arrival. */
+export async function preloadInitialRoute(pathname: string): Promise<void> {
+  const normalized = normalizeRoutePath(pathname);
+  let routeLoader: () => Promise<unknown> = loadNotFound;
+
+  if (normalized === ROUTES.HOME) routeLoader = loadHome;
+  else if (normalized === ROUTES.ABOUT) routeLoader = loadAbout;
+  else if (normalized === ROUTES.PROJECTS) routeLoader = loadProjects;
+  else if (normalized.startsWith(ROUTES.PROJECTS)) routeLoader = loadProjectPage;
+  else if (normalized === ROUTES.BLOG) routeLoader = loadBlog;
+  else if (normalized === ROUTES.CONTACT) routeLoader = loadContact;
+
+  await Promise.all([loadNavbar(), loadFooter(), routeLoader()]);
+}
 
 const SkipLink = styled.a`
   position: absolute;
@@ -55,7 +83,7 @@ function AppRoutes() {
             <Projects />
           </ErrorBoundary>
         } />
-        <Route path={`${ROUTES.PROJECTS}/:slug`} element={
+        <Route path={`${ROUTES.PROJECTS}:slug`} element={
           <ErrorBoundary fallback={<PageError message="Case study failed to load" />}>
             <ProjectPage />
           </ErrorBoundary>

@@ -1,0 +1,992 @@
+[
+  {
+    "id": "4999828",
+    "title": "Stop Writing 'pixel & ~1 | bit': Building a Matrix-Coset Feistel Steganography Engine in Python",
+    "brief": "If you’ve ever explored image processing or basic cybersecurity, you’ve probably written this line of...",
+    "slug": "stop-writing-pixel-1-bit-building-a-matrix-coset-feistel-steganography-engine-in-python-4n41",
+    "url": "https://dev.to/rolan_r_n_r/stop-writing-pixel-1-bit-building-a-matrix-coset-feistel-steganography-engine-in-python-4n41",
+    "publishedAt": "2026-11-08T18:28:53Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdh6k56942r6nkoscw6zc.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "algorithms",
+        "slug": "algorithms"
+      },
+      {
+        "name": "cryptography",
+        "slug": "cryptography"
+      },
+      {
+        "name": "steganography",
+        "slug": "steganography"
+      }
+    ]
+  },
+  {
+    "id": "4990084",
+    "title": "The Polyglot Paradox: How I Made a Normal Image Extract as a Secret ZIP Archive",
+    "brief": "A while back, I was staring at a hex dump in VS Code late at night trying to answer a ridiculous...",
+    "slug": "the-polyglot-paradox-how-i-made-a-normal-image-extract-as-a-secret-zip-archive-3kdf",
+    "url": "https://dev.to/rolan_r_n_r/the-polyglot-paradox-how-i-made-a-normal-image-extract-as-a-secret-zip-archive-3kdf",
+    "publishedAt": "2026-11-06T18:35:22Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsisb88i9n1wmmpwx54ys.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "showdev",
+        "slug": "showdev"
+      },
+      {
+        "name": "security",
+        "slug": "security"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      }
+    ]
+  },
+  {
+    "id": "4871246",
+    "title": "I Built an AI Architectural Blueprint & Civil Feasibility Engine with $0 Paid APIs (Here's How)",
+    "brief": "\"Hey ChatGPT, design me a house.\" ChatGPT: \"Sure! Here is a lovely 3-bedroom house where the only...",
+    "slug": "i-built-an-ai-architectural-blueprint-civil-feasibility-engine-with-0-paid-apis-heres-how-2gal",
+    "url": "https://dev.to/rolan_r_n_r/i-built-an-ai-architectural-blueprint-civil-feasibility-engine-with-0-paid-apis-heres-how-2gal",
+    "publishedAt": "2026-10-18T09:38:21Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj4ec11ldgj6vmrpdffk9.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "ai",
+        "slug": "ai"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "react",
+        "slug": "react"
+      }
+    ]
+  },
+  {
+    "id": "4687867",
+    "title": "The Spy in the Barcode: Engineering Stealth QR Code Steganography published",
+    "brief": "How I evolved ordinary QR codes into double agents: from fragile URL fragments to pure visual module...",
+    "slug": "the-spy-in-the-barcode-engineering-stealth-qr-code-steganographypublished-2pnc",
+    "url": "https://dev.to/rolan_r_n_r/the-spy-in-the-barcode-engineering-stealth-qr-code-steganographypublished-2pnc",
+    "publishedAt": "2026-09-18T19:25:40Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fe4jsy9t50txtayuoan0b.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "cybersecurity",
+        "slug": "cybersecurity"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "productivity",
+        "slug": "productivity"
+      }
+    ]
+  },
+  {
+    "id": "4361125",
+    "title": "I Built a Privacy-First, Human-Friendly Alternative to Wireshark in Rust & Tauri 🚀",
+    "brief": "Have you ever opened Wireshark to figure out why your app is failing to connect, only to be greeted...",
+    "slug": "i-built-a-privacy-first-human-friendly-alternative-to-wireshark-in-rust-tauri-4p6i",
+    "url": "https://dev.to/rolan_r_n_r/i-built-a-privacy-first-human-friendly-alternative-to-wireshark-in-rust-tauri-4p6i",
+    "publishedAt": "2026-08-10T13:04:36Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwex5n5sesnog2qj8hy28.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "rust",
+        "slug": "rust"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "networking",
+        "slug": "networking"
+      },
+      {
+        "name": "showdev",
+        "slug": "showdev"
+      }
+    ]
+  },
+  {
+    "id": "4005784",
+    "title": "Building a Native Desktop Video Downloader with Rust and Tauri — What I Learned the Hard Way",
+    "brief": "Every developer has a tool they wish existed. Mine was a video downloader that wasn't a bloated...",
+    "slug": "building-a-native-desktop-video-downloader-with-rust-and-tauri-what-i-learned-the-hard-way-5b07",
+    "url": "https://dev.to/rolan_r_n_r/building-a-native-desktop-video-downloader-with-rust-and-tauri-what-i-learned-the-hard-way-5b07",
+    "publishedAt": "2026-06-27T12:28:30Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffoprkb6vxnntk60ulrek.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "rust",
+        "slug": "rust"
+      },
+      {
+        "name": "tauri",
+        "slug": "tauri"
+      },
+      {
+        "name": "react",
+        "slug": "react"
+      },
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      }
+    ]
+  },
+  {
+    "id": "3784997",
+    "title": "I Built a Chat App That Deletes Itself (Because I Was Bored at 2am)",
+    "brief": "I'm going to be honest with you.  It started because I watched a spy movie, thought \"this message...",
+    "slug": "i-built-a-chat-app-that-deletes-itself-because-i-was-bored-at-2am-e9g",
+    "url": "https://dev.to/rolan_r_n_r/i-built-a-chat-app-that-deletes-itself-because-i-was-bored-at-2am-e9g",
+    "publishedAt": "2026-05-30T16:54:46Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F5yr8sfg2atfwb7nsqmj4.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "security",
+        "slug": "security"
+      },
+      {
+        "name": "javascript",
+        "slug": "javascript"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      }
+    ]
+  },
+  {
+    "id": "3516389",
+    "title": "Your Backend Is Leaking Secrets (Mine Was Too)",
+    "brief": "Ever had that feeling where your app works perfectly… but deep down you know it's kinda unsafe?  Yeah...",
+    "slug": "your-backend-is-leaking-secrets-mine-was-too-555m",
+    "url": "https://dev.to/rolan_r_n_r/your-backend-is-leaking-secrets-mine-was-too-555m",
+    "publishedAt": "2026-04-17T16:11:52Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F0rc65epepn06n6wejiby.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "security",
+        "slug": "security"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "backend",
+        "slug": "backend"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      }
+    ]
+  },
+  {
+    "id": "3441769",
+    "title": "🔐 AES-256 Finally Makes Sense (And It’s Way Simpler Than You Think)",
+    "brief": "Let’s be honest…  We’ve all heard this everywhere:   “Your data is secured with AES-256...",
+    "slug": "aes-256-finally-makes-sense-and-its-way-simpler-than-you-think-3kmc",
+    "url": "https://dev.to/rolan_r_n_r/aes-256-finally-makes-sense-and-its-way-simpler-than-you-think-3kmc",
+    "publishedAt": "2026-04-01T17:11:12Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fadphz9ec1vxvqgpu3ooh.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "security",
+        "slug": "security"
+      },
+      {
+        "name": "cryptography",
+        "slug": "cryptography"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      }
+    ]
+  },
+  {
+    "id": "3257917",
+    "title": "🧨 The Bugs That Almost Broke Sortify (And How I Crushed Them)",
+    "brief": "Let me tell you something.  Apps don’t usually break because of complex algorithms.  They break...",
+    "slug": "the-bugs-that-almost-broke-sortify-and-how-i-crushed-them-h3h",
+    "url": "https://dev.to/rolan_r_n_r/the-bugs-that-almost-broke-sortify-and-how-i-crushed-them-h3h",
+    "publishedAt": "2026-02-15T15:03:43Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fl9rvw3g4sa6xfv23uysw.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "discuss",
+        "slug": "discuss"
+      },
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      },
+      {
+        "name": "productivity",
+        "slug": "productivity"
+      }
+    ]
+  },
+  {
+    "id": "3226493",
+    "title": "Fixing a Frozen UI & a Sneaky Scheduler Crash — A Tale of Threads, Signals, and Defensive Code 🧵🔥",
+    "brief": "If your app looks alive but feels dead… congratulations 🎉 You’ve probably blocked the main...",
+    "slug": "fixing-a-frozen-ui-a-sneaky-scheduler-crash-a-tale-of-threads-signals-and-defensive-code-35gc",
+    "url": "https://dev.to/rolan_r_n_r/fixing-a-frozen-ui-a-sneaky-scheduler-crash-a-tale-of-threads-signals-and-defensive-code-35gc",
+    "publishedAt": "2026-02-03T14:43:07Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F93yregn2n4k8n0tu1be2.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      },
+      {
+        "name": "productivity",
+        "slug": "productivity"
+      },
+      {
+        "name": "performance",
+        "slug": "performance"
+      }
+    ]
+  },
+  {
+    "id": "3217165",
+    "title": "I Eliminated SQLite Race Conditions in a Multi-Threaded Python App 🚀",
+    "brief": "Random crashes. Database corruption. “database is locked” errors.    That’s how my app Sortify...",
+    "slug": "i-eliminated-sqlite-race-conditions-in-a-multi-threaded-python-app-4eod",
+    "url": "https://dev.to/rolan_r_n_r/i-eliminated-sqlite-race-conditions-in-a-multi-threaded-python-app-4eod",
+    "publishedAt": "2026-02-01T14:59:13Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ffqt87vmqpw0r019nncjd.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "sql",
+        "slug": "sql"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      },
+      {
+        "name": "database",
+        "slug": "database"
+      }
+    ]
+  },
+  {
+    "id": "3197374",
+    "title": "Introducing QR Code Steganography: Because Normal QR Codes Are Too Mainstream",
+    "brief": "The Problem Nobody Knew They Had   You know what's boring? Regular QR codes. You scan them,...",
+    "slug": "introducing-qr-code-steganography-because-normal-qr-codes-are-too-mainstream-1ipj",
+    "url": "https://dev.to/rolan_r_n_r/introducing-qr-code-steganography-because-normal-qr-codes-are-too-mainstream-1ipj",
+    "publishedAt": "2026-01-25T14:28:27Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fybd1jcggpk78q1ffkia8.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "react",
+        "slug": "react"
+      }
+    ]
+  },
+  {
+    "id": "3194003",
+    "title": "Stop Making Your Users Play 'Will It Fit?'",
+    "brief": "Stop Making Your Users Play 'Will It Fit?'            The Problem   My steganography app...",
+    "slug": "stop-making-your-users-play-will-it-fit-m8c",
+    "url": "https://dev.to/rolan_r_n_r/stop-making-your-users-play-will-it-fit-m8c",
+    "publishedAt": "2026-01-23T16:43:07Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fx3ct1ffy51lhcrtfxuaw.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "react",
+        "slug": "react"
+      },
+      {
+        "name": "ux",
+        "slug": "ux"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "javascript",
+        "slug": "javascript"
+      }
+    ]
+  },
+  {
+    "id": "3191469",
+    "title": "Stop Lying to Your Users With Spinning Circles",
+    "brief": "I Gave My Loading Screens a Glow-Up (And You Can Too!) 💅   You know that awkward moment when...",
+    "slug": "stop-lying-to-your-users-with-spinning-circles-16lb",
+    "url": "https://dev.to/rolan_r_n_r/stop-lying-to-your-users-with-spinning-circles-16lb",
+    "publishedAt": "2026-01-22T16:28:32Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fmonqq9x07um3u2zq67r6.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "frontend",
+        "slug": "frontend"
+      },
+      {
+        "name": "react",
+        "slug": "react"
+      },
+      {
+        "name": "ux",
+        "slug": "ux"
+      }
+    ]
+  },
+  {
+    "id": "3188554",
+    "title": "How I Stopped Worrying and Learned to Love Organization",
+    "brief": "The Before Times (aka The Dark Ages)   Picture this: You open your backend folder. It's like...",
+    "slug": "how-i-stopped-worrying-and-learned-to-love-organization-18el",
+    "url": "https://dev.to/rolan_r_n_r/how-i-stopped-worrying-and-learned-to-love-organization-18el",
+    "publishedAt": "2026-01-21T15:57:03Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fz95fk4tv29w5fu8qpysz.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "coding",
+        "slug": "coding"
+      },
+      {
+        "name": "backend",
+        "slug": "backend"
+      }
+    ]
+  },
+  {
+    "id": "3185884",
+    "title": "Why Let Users Choose Between Being Nice and Being Paranoid? 🔄",
+    "brief": "The Problem: My App Had Commitment Issues 💔   So I built this file-sharing web-app called...",
+    "slug": "why-let-users-choose-between-being-nice-and-being-paranoid-5c8n",
+    "url": "https://dev.to/rolan_r_n_r/why-let-users-choose-between-being-nice-and-being-paranoid-5c8n",
+    "publishedAt": "2026-01-20T18:17:41Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsuw9fpu7np1jo98m44x2.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "javascript",
+        "slug": "javascript"
+      },
+      {
+        "name": "react",
+        "slug": "react"
+      },
+      {
+        "name": "ux",
+        "slug": "ux"
+      }
+    ]
+  },
+  {
+    "id": "3180587",
+    "title": "How I Accidentally Became a Performance Guru",
+    "brief": "The Classic Beginner Move: Doing Everything Backwards   You know that feeling when you're...",
+    "slug": "how-i-accidentally-became-a-performance-guru-3lla",
+    "url": "https://dev.to/rolan_r_n_r/how-i-accidentally-became-a-performance-guru-3lla",
+    "publishedAt": "2026-01-18T15:51:58Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fv9pte0wlziy86zxwmuaj.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      },
+      {
+        "name": "performance",
+        "slug": "performance"
+      },
+      {
+        "name": "react",
+        "slug": "react"
+      }
+    ]
+  },
+  {
+    "id": "3109403",
+    "title": "This message will self-destruct in 5 seconds...",
+    "brief": "You know that scene in Mission Impossible where Ethan Hunt gets his briefing and then—poof—the...",
+    "slug": "this-message-will-self-destruct-in-5-seconds-505i",
+    "url": "https://dev.to/rolan_r_n_r/this-message-will-self-destruct-in-5-seconds-505i",
+    "publishedAt": "2025-12-16T17:44:01Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fg2ybgd45s92zwqd7xprh.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "security",
+        "slug": "security"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "showdev",
+        "slug": "showdev"
+      },
+      {
+        "name": "productivity",
+        "slug": "productivity"
+      }
+    ]
+  },
+  {
+    "id": "3100549",
+    "title": "I Built LinkNest Because My Brain Is Full and My Bookmarks Are a Disaster 📲",
+    "brief": "The Problem: Digital Hoarding, But Make It Chaotic   Let me paint you a picture. You're...",
+    "slug": "i-built-linknest-because-my-brain-is-full-and-my-bookmarks-are-a-disaster-1fl2",
+    "url": "https://dev.to/rolan_r_n_r/i-built-linknest-because-my-brain-is-full-and-my-bookmarks-are-a-disaster-1fl2",
+    "publishedAt": "2025-12-11T20:27:36Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fd5hp6s9ng9s54jffnmct.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "flutter",
+        "slug": "flutter"
+      },
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      },
+      {
+        "name": "privacy",
+        "slug": "privacy"
+      },
+      {
+        "name": "productivity",
+        "slug": "productivity"
+      }
+    ]
+  },
+  {
+    "id": "3037504",
+    "title": "I Made a File That's Also Another File (And Your Mind is About to Break) 🤯",
+    "brief": "Remember when you were a kid and thought spies were the coolest thing ever? Yeah, me too. Fast...",
+    "slug": "i-made-a-file-thats-also-another-file-and-your-mind-is-about-to-break-35ek",
+    "url": "https://dev.to/rolan_r_n_r/i-made-a-file-thats-also-another-file-and-your-mind-is-about-to-break-35ek",
+    "publishedAt": "2025-11-19T07:45:06Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fmoo5nvu8ewyfthmvw2zv.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "tutorial",
+        "slug": "tutorial"
+      },
+      {
+        "name": "security",
+        "slug": "security"
+      }
+    ]
+  },
+  {
+    "id": "3010317",
+    "title": "The Great Multimedia Steganography Debugging Saga: When Three Bugs Walk Into a Bar (And One Was Pretending to Be Lossless)",
+    "brief": "When Your \"Lossless\" Codec Isn't Actually Lossless (A Debugging Story)   So there I was,...",
+    "slug": "the-great-multimedia-steganography-debugging-saga-when-three-bugs-walk-into-a-bar-and-one-was-3kb9",
+    "url": "https://dev.to/rolan_r_n_r/the-great-multimedia-steganography-debugging-saga-when-three-bugs-walk-into-a-bar-and-one-was-3kb9",
+    "publishedAt": "2025-11-10T18:03:51Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fpaplijcze0xuex9lw33h.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "devchallenge",
+        "slug": "devchallenge"
+      },
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      },
+      {
+        "name": "productivity",
+        "slug": "productivity"
+      }
+    ]
+  },
+  {
+    "id": "2997020",
+    "title": "I Built a File-Hiding App Because I Didn't Know Any Better (And It Actually Works!)",
+    "brief": "Hiding Files in Images: A Love Story Between Caffeine and Chaos ☕️🔒   Hey DEV community!...",
+    "slug": "i-built-a-file-hiding-app-because-i-didnt-know-any-better-and-it-actually-works-1nkm",
+    "url": "https://dev.to/rolan_r_n_r/i-built-a-file-hiding-app-because-i-didnt-know-any-better-and-it-actually-works-1nkm",
+    "publishedAt": "2025-11-06T08:05:51Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9g1bmbvcbtvsciw9pc5g.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      }
+    ]
+  },
+  {
+    "id": "2991964",
+    "title": "InvisioVault: Because Sometimes You Just Want to Hide Stuff 🤫",
+    "brief": "You know that feeling when you’re learning to code and suddenly think,   “What if I could hide my...",
+    "slug": "invisiovault-because-sometimes-you-just-want-to-hide-stuff-5f15",
+    "url": "https://dev.to/rolan_r_n_r/invisiovault-because-sometimes-you-just-want-to-hide-stuff-5f15",
+    "publishedAt": "2025-11-04T18:45:35Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F6rgcbx3qrwjcb3jrv2i9.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "javascript",
+        "slug": "javascript"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "tutorial",
+        "slug": "tutorial"
+      }
+    ]
+  },
+  {
+    "id": "2956874",
+    "title": "🧙‍♂️ When I Tried to Make a PNG + EXE Polyglot (And Accidentally Summoned Chaos)",
+    "brief": "You ever wake up one fine morning and think —   “Hey, what if I could make one file that’s both a...",
+    "slug": "when-i-tried-to-make-a-png-exe-polyglot-and-accidentally-summoned-chaos-51cg",
+    "url": "https://dev.to/rolan_r_n_r/when-i-tried-to-make-a-png-exe-polyglot-and-accidentally-summoned-chaos-51cg",
+    "publishedAt": "2025-10-24T15:14:23Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fp61rdgzttzx9jp1mbdfr.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "security",
+        "slug": "security"
+      },
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      }
+    ]
+  },
+  {
+    "id": "2934306",
+    "title": "How I Lost Sleep, Sanity, and My Weekend Deploying a Project That “Worked on My PC” 😭💻",
+    "brief": "“It Works on My PC” — The Lie I Believed  So today… I finally learned the real difference between...",
+    "slug": "how-i-lost-sleep-sanity-and-my-weekend-deploying-a-project-that-worked-on-my-pc-i4l",
+    "url": "https://dev.to/rolan_r_n_r/how-i-lost-sleep-sanity-and-my-weekend-deploying-a-project-that-worked-on-my-pc-i4l",
+    "publishedAt": "2025-10-17T14:27:06Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fcwd2pwu4xr2scpmz9xcv.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      },
+      {
+        "name": "coding",
+        "slug": "coding"
+      },
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "programminghumor",
+        "slug": "programminghumor"
+      }
+    ]
+  },
+  {
+    "id": "2920506",
+    "title": "🔥 Burn After Reading — Because Sometimes, Files Shouldn’t Live Forever",
+    "brief": "So… I built an app that deletes your files. On purpose. 😅  It’s called BAR (Burn After Reading) — a...",
+    "slug": "burn-after-reading-because-sometimes-files-shouldnt-live-forever-581c",
+    "url": "https://dev.to/rolan_r_n_r/burn-after-reading-because-sometimes-files-shouldnt-live-forever-581c",
+    "publishedAt": "2025-10-13T15:11:13Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhorgpaspxi0p39eg9ppe.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "python",
+        "slug": "python"
+      },
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      },
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      },
+      {
+        "name": "privacy",
+        "slug": "privacy"
+      }
+    ]
+  },
+  {
+    "id": "2915326",
+    "title": "I Just Made My YouTube Downloader 2x Faster 🚀",
+    "brief": "Hey everyone, I just finished a big performance update for my YT-Downloader project, and it’s now way...",
+    "slug": "i-just-made-my-youtube-downloader-2x-faster-hki",
+    "url": "https://dev.to/rolan_r_n_r/i-just-made-my-youtube-downloader-2x-faster-hki",
+    "publishedAt": "2025-10-11T19:39:47Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frcgazqlcv3yic9bt3ut9.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "opensource",
+        "slug": "opensource"
+      },
+      {
+        "name": "backend",
+        "slug": "backend"
+      },
+      {
+        "name": "coding",
+        "slug": "coding"
+      },
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      }
+    ]
+  },
+  {
+    "id": "2905807",
+    "title": "How I Figured Out How YouTube Downloaders Actually Work",
+    "brief": "So recently, I was working on my own YouTube downloader project called YT-RNR...",
+    "slug": "how-i-figured-out-how-youtube-downloaders-actually-work-12j3",
+    "url": "https://dev.to/rolan_r_n_r/how-i-figured-out-how-youtube-downloaders-actually-work-12j3",
+    "publishedAt": "2025-10-08T17:43:55Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fng0kye6tfp3qf1paempo.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "webdev",
+        "slug": "webdev"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      },
+      {
+        "name": "beginners",
+        "slug": "beginners"
+      },
+      {
+        "name": "devops",
+        "slug": "devops"
+      }
+    ]
+  },
+  {
+    "id": "2901915",
+    "title": "Embracing the Journey: Why It's Okay to Still Be Figuring Things Out in Tech",
+    "brief": "When I started learning to code, I didn’t really have a plan. I just wanted to build stuff. Some days...",
+    "slug": "embracing-the-journey-why-its-okay-to-still-be-figuring-things-out-in-tech-1d22",
+    "url": "https://dev.to/rolan_r_n_r/embracing-the-journey-why-its-okay-to-still-be-figuring-things-out-in-tech-1d22",
+    "publishedAt": "2025-10-07T15:28:05Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ftthge8mr2imdjpq4qt66.png"
+    },
+    "author": {
+      "name": "Rolan Lobo",
+      "profilePicture": "https://media2.dev.to/dynamic/image/width=640,height=640,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3551696%2F5fb97d3c-ee7d-42c8-9da4-4122b6e46ab0.jpg"
+    },
+    "tags": [
+      {
+        "name": "devops",
+        "slug": "devops"
+      },
+      {
+        "name": "motivation",
+        "slug": "motivation"
+      },
+      {
+        "name": "coding",
+        "slug": "coding"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      }
+    ]
+  }
+]
