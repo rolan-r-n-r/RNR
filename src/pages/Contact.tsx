@@ -77,11 +77,11 @@ const IntroSection = styled.div`
 `;
 
 const PageLabel = styled.p`
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: var(--font-bold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-600);
+  color: var(--dark-500);
   margin: 0 0 var(--spacing-5);
 `;
 
@@ -144,18 +144,14 @@ const PulseDot = styled.span`
 
 /* ─── Details table ─────────────────────────────────────────────────────── */
 
-const DetailsSection = styled.div`
-  padding-bottom: var(--spacing-10);
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: var(--spacing-10);
-`;
+const DetailsSection = styled.div``;
 
 const BlockLabel = styled.p`
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: var(--font-bold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-600);
+  color: var(--dark-500);
   margin: 0 0 var(--spacing-5);
 `;
 
@@ -192,12 +188,21 @@ const DetailsVal = styled.dd`
 
 /* ─── Social links ──────────────────────────────────────────────────────── */
 
-const SocialsSection = styled.div``;
+const SocialsSection = styled.section`
+  margin-top: var(--spacing-14);
+  padding-top: var(--spacing-10);
+  border-top: 1px solid var(--hairline);
+
+  @media (max-width: 768px) {
+    margin-top: var(--spacing-10);
+    padding-top: var(--spacing-8);
+  }
+`;
 
 /* ─── FAQ ───────────────────────────────────────────────────────────────── */
 
 const FaqSection = styled.section`
-  margin-top: var(--spacing-16);
+  margin-top: var(--spacing-12);
   padding-top: var(--spacing-12);
   border-top: 1px solid var(--hairline);
 `;
@@ -215,6 +220,12 @@ const FaqList = styled.dl`
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-6) var(--spacing-8);
   margin: 0;
+
+  @media (min-width: 769px) {
+    > div:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
 
   @media (max-width: 768px) { grid-template-columns: 1fr; }
 `;
@@ -239,9 +250,17 @@ const FaqAnswer = styled.dd`
 `;
 
 const SocialList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-3);
+
+  @media (max-width: 1180px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 const SocialLink = styled.a`
@@ -249,16 +268,19 @@ const SocialLink = styled.a`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid transparent;
+  gap: var(--spacing-2);
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
   text-decoration: none;
   transition: background 0.18s ease, border-color 0.18s ease;
-  min-height: 44px; /* a11y touch target */
+  min-height: 52px;
+  min-width: 0;
 
   &:hover {
-    background: var(--hairline-faint);
-    border-color: var(--hairline-strong);
+    background: var(--surface-bg-hover);
+    border-color: var(--surface-border-hover);
   }
 
   &:focus-visible {
@@ -300,22 +322,25 @@ const SocialIconBox = styled.span`
 const SocialName = styled.span`
   font-size: 0.875rem;
   font-weight: var(--font-medium);
-  color: var(--dark-500);
+  color: var(--dark-400);
+  white-space: nowrap;
   transition: color 0.18s ease;
 
-  ${SocialLink}:hover & { color: var(--dark-400); }
+  ${SocialLink}:hover & { color: var(--dark-100); }
 `;
 
 const SocialRight = styled.div`
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 `;
 
 const SocialHandle = styled.span`
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-family: var(--font-mono);
-  color: var(--dark-700);
+  color: var(--dark-500);
+  white-space: nowrap;
 `;
 
 const ArrowSVG = () => (
@@ -410,13 +435,13 @@ const fieldBase = css`
   width: 100%;
   padding: 11px 14px;
   border-radius: var(--radius-md);
-  color: var(--dark-200);
+  color: var(--dark-100);
   font-size: 0.875rem;
   font-family: inherit;
   line-height: var(--leading-normal);
   transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 
-  &::placeholder { color: var(--dark-700); }
+  &::placeholder { color: var(--dark-500); }
 
   &:focus {
     outline: none;
@@ -427,24 +452,24 @@ const fieldBase = css`
 
 const FieldInput = styled.input<{ $err?: boolean }>`
   ${fieldBase}
-  border: 1px solid ${p => p.$err ? 'rgba(var(--error-rgb), 0.55)' : 'var(--control-border)'};
+  border: 1px solid ${p => p.$err ? 'rgba(var(--error-rgb), 0.65)' : 'var(--control-border)'};
   height: 44px; /* equal height across all inputs */
 
   &:focus {
-    border-color: ${p => p.$err ? 'rgba(var(--error-rgb), 0.8)' : 'rgba(255,255,255,0.22)'};
-    box-shadow: 0 0 0 3px ${p => p.$err ? 'rgba(var(--error-rgb), 0.07)' : 'var(--hairline-faint)'};
+    border-color: ${p => p.$err ? 'var(--error)' : 'var(--accent-primary)'};
+    box-shadow: 0 0 0 2px ${p => p.$err ? 'rgba(var(--error-rgb), 0.18)' : 'var(--accent-subtle)'};
   }
 `;
 
 const FieldTextarea = styled.textarea<{ $err?: boolean }>`
   ${fieldBase}
-  border: 1px solid ${p => p.$err ? 'rgba(var(--error-rgb), 0.55)' : 'var(--control-border)'};
+  border: 1px solid ${p => p.$err ? 'rgba(var(--error-rgb), 0.65)' : 'var(--control-border)'};
   min-height: 160px;
   resize: vertical;
 
   &:focus {
-    border-color: ${p => p.$err ? 'rgba(var(--error-rgb), 0.8)' : 'rgba(255,255,255,0.22)'};
-    box-shadow: 0 0 0 3px ${p => p.$err ? 'rgba(var(--error-rgb), 0.07)' : 'var(--hairline-faint)'};
+    border-color: ${p => p.$err ? 'var(--error)' : 'var(--accent-primary)'};
+    box-shadow: 0 0 0 2px ${p => p.$err ? 'rgba(var(--error-rgb), 0.18)' : 'var(--accent-subtle)'};
   }
 `;
 
@@ -498,14 +523,14 @@ const SubmitBtn = styled(m.button)`
 
 const DirectLink = styled.a`
   font-size: 0.85rem;
-  color: var(--dark-700);
+  color: var(--dark-500);
   text-decoration: none;
   transition: color 0.18s ease;
   min-height: 44px;
   display: flex;
   align-items: center;
 
-  &:hover { color: var(--dark-500); }
+  &:hover { color: var(--accent-text); }
   &:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; border-radius: 2px; }
 
   @media (max-width: 480px) { justify-content: center; }
@@ -565,14 +590,34 @@ const Contact: React.FC = () => {
     if (errs[name as keyof FE]) setErrs(p => ({ ...p, [name]: undefined }));
   };
 
+  const validateField = (field: keyof FD, value: string): string | undefined => {
+    const trimmed = value.trim();
+    if (field === 'name') return trimmed ? undefined : 'Name is required';
+    if (field === 'email') {
+      if (!trimmed) return 'Email is required';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed) ? undefined : 'Enter a valid email';
+    }
+    if (field === 'subject') return trimmed ? undefined : 'Subject is required';
+    if (field === 'message') {
+      if (!trimmed) return 'Message is required';
+      return trimmed.length < 10 ? 'At least 10 characters' : undefined;
+    }
+    return undefined;
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    if (!value.trim()) return;
+    const msg = validateField(name as keyof FD, value);
+    if (msg) setErrs(p => ({ ...p, [name]: msg }));
+  };
+
   const validate = (): FE => {
     const e: FE = {};
-    if (!form.name.trim())    e.name    = 'Name is required';
-    if (!form.email.trim())   e.email   = 'Email is required';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Enter a valid email';
-    if (!form.subject.trim()) e.subject = 'Subject is required';
-    if (!form.message.trim()) e.message = 'Message is required';
-    else if (form.message.length < 10) e.message = 'At least 10 characters';
+    (['name', 'email', 'subject', 'message'] as (keyof FD)[]).forEach(k => {
+      const msg = validateField(k, form[k]);
+      if (msg) e[k] = msg;
+    });
     setErrs(e);
     return e;
   };
@@ -690,7 +735,7 @@ const Contact: React.FC = () => {
                         type="text" id="c-name" name="name" required aria-required="true"
                         aria-invalid={!!errs.name}
                         aria-describedby={errs.name ? 'c-name-err' : undefined}
-                        placeholder="Your name" value={form.name} onChange={change} $err={!!errs.name} maxLength={100} autoComplete="name"
+                        placeholder="Your name" value={form.name} onChange={change} onBlur={handleBlur} $err={!!errs.name} maxLength={100} autoComplete="name"
                       />
                       <AnimatePresence>
                         {errs.name && <FieldError id="c-name-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.name}</FieldError>}
@@ -703,7 +748,7 @@ const Contact: React.FC = () => {
                         type="email" id="c-email" name="email" required aria-required="true"
                         aria-invalid={!!errs.email}
                         aria-describedby={errs.email ? 'c-email-err' : undefined}
-                        placeholder="you@example.com" value={form.email} onChange={change} $err={!!errs.email} maxLength={254} autoComplete="email"
+                        placeholder="you@example.com" value={form.email} onChange={change} onBlur={handleBlur} $err={!!errs.email} maxLength={254} autoComplete="email"
                       />
                       <AnimatePresence>
                         {errs.email && <FieldError id="c-email-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.email}</FieldError>}
@@ -718,7 +763,7 @@ const Contact: React.FC = () => {
                       type="text" id="c-subject" name="subject" required aria-required="true"
                       aria-invalid={!!errs.subject}
                       aria-describedby={errs.subject ? 'c-sub-err' : undefined}
-                      placeholder="What's on your mind?" value={form.subject} onChange={change} $err={!!errs.subject} maxLength={150}
+                      placeholder="What's on your mind?" value={form.subject} onChange={change} onBlur={handleBlur} $err={!!errs.subject} maxLength={150}
                     />
                     <AnimatePresence>
                       {errs.subject && <FieldError id="c-sub-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.subject}</FieldError>}
@@ -733,7 +778,7 @@ const Contact: React.FC = () => {
                       aria-invalid={!!errs.message}
                       aria-describedby={errs.message ? 'c-msg-err' : undefined}
                       placeholder="Tell me about the project, what you need, or just say hello…"
-                      value={form.message} onChange={change} $err={!!errs.message} maxLength={5000}
+                      value={form.message} onChange={change} onBlur={handleBlur} $err={!!errs.message} maxLength={5000}
                     />
                     <AnimatePresence>
                       {errs.message && <FieldError id="c-msg-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.message}</FieldError>}
@@ -768,28 +813,27 @@ const Contact: React.FC = () => {
                   </div>
                 </CardBody>
               </FormCard>
-
-              {/* Social links — grouped under the form to save left-col space */}
-              <SocialsSection style={{ marginTop: 16 }}>
-                <BlockLabel>Find me on</BlockLabel>
-                <SocialList>
-                  {socials.map(({ name, handle, href, Icon }) => (
-                    <SocialLink key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} — @${handle}`}>
-                      <SocialLeft>
-                        <SocialIconBox><Icon /></SocialIconBox>
-                        <SocialName>{name}</SocialName>
-                      </SocialLeft>
-                      <SocialRight>
-                        <SocialHandle>@{handle}</SocialHandle>
-                        <ArrowSVG />
-                      </SocialRight>
-                    </SocialLink>
-                  ))}
-                </SocialList>
-              </SocialsSection>
             </m.div>
 
           </Grid>
+
+          <SocialsSection aria-labelledby="contact-socials-title">
+            <BlockLabel id="contact-socials-title">Find me on</BlockLabel>
+            <SocialList>
+              {socials.map(({ name, handle, href, Icon }) => (
+                <SocialLink key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} — @${handle}`}>
+                  <SocialLeft>
+                    <SocialIconBox><Icon /></SocialIconBox>
+                    <SocialName>{name}</SocialName>
+                  </SocialLeft>
+                  <SocialRight>
+                    <SocialHandle>@{handle}</SocialHandle>
+                    <ArrowSVG />
+                  </SocialRight>
+                </SocialLink>
+              ))}
+            </SocialList>
+          </SocialsSection>
 
           <FaqSection aria-labelledby="contact-faq-title">
             <FaqTitle id="contact-faq-title">Common questions</FaqTitle>
