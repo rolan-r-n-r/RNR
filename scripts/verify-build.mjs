@@ -26,7 +26,6 @@ const PROJECT_SLUGS = [
   'sortify',
   'invisiovault-web',
   'yt-downloader',
-  'cursorcam',
   'rnr-portfolio',
   'contact-manager',
   'linknest',
@@ -38,14 +37,14 @@ const PROJECT_SLUGS = [
 /** route → [output file, expected canonical path] */
 const PAGES = [
   ['/', 'index.html', '/'],
-  ['/about', 'about/index.html', '/about'],
-  ['/projects', 'projects/index.html', '/projects'],
-  ['/blog', 'blog/index.html', '/blog'],
-  ['/contact', 'contact/index.html', '/contact'],
+  ['/about/', 'about/index.html', '/about/'],
+  ['/projects/', 'projects/index.html', '/projects/'],
+  ['/blog/', 'blog/index.html', '/blog/'],
+  ['/contact/', 'contact/index.html', '/contact/'],
   ...PROJECT_SLUGS.map((slug) => [
-    `/projects/${slug}`,
+    `/projects/${slug}/`,
     `projects/${slug}/index.html`,
-    `/projects/${slug}`,
+    `/projects/${slug}/`,
   ]),
 ];
 
@@ -74,6 +73,9 @@ for (const [route, file, canonicalPath] of PAGES) {
 
   const titles = count(html, /<title[^>]*>/g);
   if (titles !== 1) fail(`${where}: expected exactly 1 <title>, found ${titles}`);
+  if (count(html, /<title[^>]*data-rh="true"[^>]*>/g) !== 1) {
+    fail(`${where}: <title> must carry data-rh="true" so hydration removes the prerendered copy`);
+  }
   const title = attr(html, /<title[^>]*>([^<]*)<\/title>/);
   if (!title || !title.trim()) fail(`${where}: empty <title>`);
 
@@ -122,6 +124,12 @@ if (notFound) {
 
   if (count(notFound, /BreadcrumbList/g) !== 0) {
     fail('build/404.html: must not emit a BreadcrumbList');
+  }
+  if (count(notFound, /property="og:url"/g) !== 0 || count(notFound, /name="twitter:url"/g) !== 0) {
+    fail('build/404.html: must not emit og:url or twitter:url');
+  }
+  if (count(notFound, /type="application\/ld\+json"/g) !== 0) {
+    fail('build/404.html: must not emit entity JSON-LD');
   }
 }
 

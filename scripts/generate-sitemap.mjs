@@ -27,7 +27,6 @@ const PROJECT_SLUGS = [
   'sortify',
   'invisiovault-web',
   'yt-downloader',
-  'cursorcam',
   'rnr-portfolio',
   'contact-manager',
   'linknest',
@@ -37,13 +36,13 @@ const PROJECT_SLUGS = [
 ];
 
 const PAGES = [
-  { path: '/',        file: 'src/pages/Home.tsx',     changefreq: 'weekly',  priority: '1.0' },
-  { path: '/about',   file: 'src/pages/About.tsx',    changefreq: 'monthly', priority: '0.8' },
-  { path: '/projects', file: 'src/pages/Projects.tsx', changefreq: 'weekly',  priority: '0.9' },
-  { path: '/blog',    file: 'src/pages/Blog.tsx',     changefreq: 'weekly',  priority: '0.9' },
-  { path: '/contact', file: 'src/pages/Contact.tsx',  changefreq: 'monthly', priority: '0.7' },
+  { path: '/',         file: 'src/pages/Home.tsx',     changefreq: 'weekly',  priority: '1.0' },
+  { path: '/about/',   file: 'src/pages/About.tsx',    changefreq: 'monthly', priority: '0.8' },
+  { path: '/projects/', file: 'src/pages/Projects.tsx', changefreq: 'weekly',  priority: '0.9' },
+  { path: '/blog/',    file: 'src/pages/Blog.tsx',     changefreq: 'weekly',  priority: '0.9' },
+  { path: '/contact/', file: 'src/pages/Contact.tsx',  changefreq: 'monthly', priority: '0.7' },
   ...PROJECT_SLUGS.map((slug, index) => ({
-    path: `/projects/${slug}`,
+    path: `/projects/${slug}/`,
     file: 'src/data/projects.ts',
     changefreq: 'monthly',
     // The first slug is the flagship project, so it outranks the rest.

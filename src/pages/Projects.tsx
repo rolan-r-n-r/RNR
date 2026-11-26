@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { m, AnimatePresence } from 'framer-motion';
 import { Container, SectionHeading, TechPill } from '../components/layout/primitives';
 import SEO from '../components/SEO';
@@ -7,6 +8,7 @@ import { projectsData, PROJECT_CATEGORIES, projectPath } from '../data/projects'
 import type { Project } from '../data/projects';
 import DecryptText from '../components/DecryptText';
 import { SITE_URL } from '../utils/site';
+import { ROUTES } from '../utils/routes';
 import { CategoryIcon, GitHubSVG, ExternalSVG, DownloadSVG } from '../components/icons';
 import {
   PageWrapper, HeroRow, HeroLeft, PageLabel, PageTitle, PageSubtitle,
@@ -28,6 +30,26 @@ const CATEGORY_META: Record<string, { label: string; count: (p: Project[]) => nu
   'Web Application':     { label: 'Web',       count: (p) => p.filter(x => x.category === 'Web Application').length },
   'Android App':         { label: 'Mobile',    count: (p) => p.filter(x => x.category === 'Android App').length },
 };
+
+const PROJECTS_COLLECTION_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Software & Security Projects — Rolan Lobo',
+  description:
+    '12 shipped projects across web, desktop, and Android — featuring BuildWise AI, NetPlus in Rust/Tauri, InvisioVault steganography, and BAR encrypted sharing.',
+  url: `${SITE_URL}${ROUTES.PROJECTS}`,
+  author: { '@id': `${SITE_URL}/#person` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: projectsData.length,
+    itemListElement: projectsData.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: project.title,
+      url: `${SITE_URL}${projectPath(project.slug)}`,
+    })),
+  },
+});
 
 const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -58,11 +80,15 @@ const Projects: React.FC = () => {
   return (
     <>
       <SEO
-        title="My Work — Rolan Lobo"
-        description="Real problems, real solutions. AI-assisted construction planning, encryption tools, zero-knowledge platforms, local-first network observability, desktop media utilities, and mobile apps — with case studies for each."
+        title="Software & Security Projects — Rolan Lobo"
+        description="12 shipped projects across web, desktop, and Android — featuring BuildWise AI, NetPlus in Rust/Tauri, InvisioVault steganography, and BAR encrypted sharing."
         keywords="BuildWise AI, Site Feasibility, MapLibre, FastAPI, Steganography, AES-256 Encryption, NetPlus, NetPulse, YT Downloader, Rust, Tauri, InvisioVault, BAR, Sortify, React, Python, Privacy Software, Rolan Lobo"
-        url={`${SITE_URL}/projects`}
+        url={`${SITE_URL}${ROUTES.PROJECTS}`}
       />
+
+      <Helmet>
+        <script type="application/ld+json">{PROJECTS_COLLECTION_LD}</script>
+      </Helmet>
 
       <PageWrapper>
         <Container>
@@ -221,6 +247,8 @@ const Projects: React.FC = () => {
                               srcSet={project.imageSrcSet}
                               sizes="(max-width: 960px) 100vw, 360px"
                               alt={project.title}
+                              width={project.imageWidth}
+                              height={project.imageHeight}
                               loading={i === 0 ? 'eager' : 'lazy'}
                               fetchPriority={i === 0 ? 'high' : 'auto'}
                               decoding="async"

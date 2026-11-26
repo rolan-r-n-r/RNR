@@ -14,6 +14,17 @@
   to = "/Rolan_Lobo_Resume.pdf"
   status = 301
 
+# Retired project redirect
+[[redirects]]
+  from = "/projects/cursorcam"
+  to = "/projects/"
+  status = 301
+
+[[redirects]]
+  from = "/projects/cursorcam/"
+  to = "/projects/"
+  status = 301
+
 # Unknown paths get the prerendered 404 page with a real 404 status. Known
 # routes are served from their own static index.html files before this rule.
 [[redirects]]
@@ -39,7 +50,7 @@
 [[headers]]
   for = "/*.html"
   [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/assets/*"

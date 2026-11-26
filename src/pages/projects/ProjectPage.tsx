@@ -9,6 +9,7 @@ import { PageWrapper, PageTitle, PageSubtitle } from './styled';
 import { projectsData, getProjectBySlug, projectPath } from '../../data/projects';
 import type { Project } from '../../data/projects';
 import { SITE_URL } from '../../utils/site';
+import { ROUTES } from '../../utils/routes';
 import { GitHubSVG, ExternalSVG, DownloadSVG } from '../../components/icons';
 
 /* ─── Styling ─────────────────────────────────────────────────────────────── */
@@ -97,6 +98,20 @@ const Prose = styled.p`
   color: var(--dark-300);
   max-width: 58ch;
   white-space: pre-line;
+`;
+
+const ArticleLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  color: var(--accent-text);
+  text-decoration: none;
+  line-height: 1.5;
+
+  svg { width: 14px; height: 14px; flex-shrink: 0; }
+  &:hover { text-decoration: underline; text-underline-offset: 4px; }
 `;
 
 const TechRow = styled.ul`
@@ -211,10 +226,11 @@ const ProjectPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug);
 
-  if (!project) return <Navigate to="/projects" replace />;
+  if (!project) return <Navigate to={ROUTES.PROJECTS} replace />;
 
   const url = `${SITE_URL}${projectPath(project.slug)}`;
-  const description = clampDescription(project.description);
+  const title = project.seoTitle ?? `${project.title} — ${project.category} Case Study | Rolan Lobo`;
+  const description = project.seoDescription ?? clampDescription(project.description);
   const index = projectsData.findIndex(p => p.slug === project.slug);
   const previous = index > 0 ? projectsData[index - 1] : projectsData[projectsData.length - 1];
   const next = index < projectsData.length - 1 ? projectsData[index + 1] : projectsData[0];
@@ -228,9 +244,12 @@ const ProjectPage: React.FC = () => {
     operatingSystem: OPERATING_SYSTEM[project.category] ?? 'Any',
     url,
     image: `${SITE_URL}${project.image ?? '/Social_card.jpg'}`,
-    author: { '@type': 'Person', name: 'Rolan Lobo', url: `${SITE_URL}/about` },
+    author: { '@id': `${SITE_URL}/#person` },
     keywords: project.technologies.join(', '),
+    isAccessibleForFree: true,
     ...(project.github ? { codeRepository: project.github } : {}),
+    ...(project.download ? { downloadUrl: project.download } : {}),
+    ...(project.liveDemo ? { installUrl: project.liveDemo, sameAs: project.liveDemo } : {}),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 
@@ -239,7 +258,7 @@ const ProjectPage: React.FC = () => {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/projects` },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}${ROUTES.PROJECTS}` },
       { '@type': 'ListItem', position: 3, name: project.title, item: url },
     ],
   };
@@ -247,7 +266,7 @@ const ProjectPage: React.FC = () => {
   return (
     <>
       <SEO
-        title={`${project.title} — ${project.category} Case Study | Rolan Lobo`}
+        title={title}
         description={description}
         keywords={`${project.title}, ${project.technologies.join(', ')}, Rolan Lobo, ${project.category}`}
         url={url}
@@ -260,7 +279,7 @@ const ProjectPage: React.FC = () => {
 
       <PageWrapper>
         <Container>
-          <BackLink to="/projects">
+          <BackLink to={ROUTES.PROJECTS}>
             <span aria-hidden="true">←</span> All work
           </BackLink>
 
@@ -277,13 +296,18 @@ const ProjectPage: React.FC = () => {
                 srcSet={project.imageSrcSet}
                 sizes="(max-width: 768px) 100vw, 820px"
                 alt={`${project.title} — ${project.category} by Rolan Lobo`}
-                width={1200}
-                height={630}
+                width={project.imageWidth ?? 960}
+                height={project.imageHeight ?? 630}
                 loading="eager"
                 decoding="async"
               />
             </HeroImage>
           )}
+
+          <Section>
+            <SectionTitle>Overview</SectionTitle>
+            <Prose>{project.longDescription}</Prose>
+          </Section>
 
           {CASE_STUDY_SECTIONS.map(({ key, label }) => (
             <Section key={key}>
@@ -291,6 +315,20 @@ const ProjectPage: React.FC = () => {
               <Prose>{project.caseStudy[key]}</Prose>
             </Section>
           ))}
+
+          {project.articleUrl && (
+            <Section>
+              <SectionTitle>Engineering Write-Up</SectionTitle>
+              <ArticleLink
+                href={project.articleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {project.articleTitle ?? `Read the ${project.title} article on Dev.to`}
+                <ExternalSVG />
+              </ArticleLink>
+            </Section>
+          )}
 
           <Section>
             <SectionTitle>Stack</SectionTitle>

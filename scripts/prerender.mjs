@@ -48,7 +48,6 @@ const PROJECT_SLUGS = [
   'sortify',
   'invisiovault-web',
   'yt-downloader',
-  'cursorcam',
   'rnr-portfolio',
   'contact-manager',
   'linknest',
@@ -59,11 +58,11 @@ const PROJECT_SLUGS = [
 
 const ROUTES = [
   '/',
-  '/about',
-  '/projects',
-  '/blog',
-  '/contact',
-  ...PROJECT_SLUGS.map((slug) => `/projects/${slug}`),
+  '/about/',
+  '/projects/',
+  '/blog/',
+  '/contact/',
+  ...PROJECT_SLUGS.map((slug) => `/projects/${slug}/`),
   '/404',
 ];
 
@@ -237,11 +236,12 @@ function markHelmetTags(html) {
   });
 
   const head = headWithoutStrayTitles
+    .replace(/<title([^>]*)>/, '<title data-rh="true"$1>')
     .replace(/<meta (name|property)="([^"]+)"/g, (match, attr, key) => {
       const managed = key.startsWith('og:') || key.startsWith('article:') || HELMET_META_NAMES.has(key);
       return managed ? `<meta data-rh="true" ${attr}="${key}"` : match;
     })
-    .replace(/<link (rel="(?:canonical|alternate)")/g, '<link data-rh="true" $1')
+    .replace(/<link (rel="(?:canonical|alternate|preload)")/g, '<link data-rh="true" $1')
     .replace(/<script (type="application\/ld\+json")/g, '<script data-rh="true" $1');
 
   return html.slice(0, headStart) + head + html.slice(headEnd);
@@ -271,7 +271,7 @@ async function renderRoute(browser, route) {
 
     // The blog resolves asynchronously; wait for a settled state so a snapshot
     // never contains skeletons. The error state is deliberate and allowed.
-    if (route === '/blog') {
+    if (route === '/blog/') {
       await page.waitForSelector('[data-blog-state="ready"], [data-blog-state="error"]', {
         timeout: 15_000,
       });
@@ -334,7 +334,7 @@ async function main() {
       if (route === '/404') {
         outFile = join(BUILD_DIR, '404.html');
       } else {
-        const relRoute = route === '/' ? '' : route.replace(/^\//, '');
+        const relRoute = route === '/' ? '' : route.replace(/^\/|\/$/g, '');
         const outDir = join(BUILD_DIR, relRoute);
         mkdirSync(outDir, { recursive: true });
         outFile = join(outDir, 'index.html');

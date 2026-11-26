@@ -38,7 +38,7 @@ describe('projectsData', () => {
 
     expect(getProjectBySlug('buildwise-ai')?.title).toBe('BuildWise AI');
     expect(getProjectBySlug('does-not-exist')).toBeNull();
-    expect(projectPath('buildwise-ai')).toBe('/projects/buildwise-ai');
+    expect(projectPath('buildwise-ai')).toBe('/projects/buildwise-ai/');
   });
 
   it('keeps the prerender and sitemap slug lists in sync with the data', () => {
