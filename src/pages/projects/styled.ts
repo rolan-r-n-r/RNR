@@ -339,20 +339,23 @@ export const ViewCaseStudyBtn = styled.button`
 export const FeaturedImagePane = styled.div<{ $contain?: boolean }>`
   position: relative;
   overflow: hidden;
-  background: ${props => (props.$contain ? 'var(--dark-950)' : 'var(--dark-900)')};
-  padding: ${props => (props.$contain ? 'var(--spacing-6)' : '0')};
+  background: ${props => (props.$contain ? 'transparent' : 'var(--dark-900)')};
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 220px;
-  max-height: 280px;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
 
   img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: ${props => (props.$contain ? 'var(--spacing-6)' : '0')};
+    width: ${props => (props.$contain ? 'calc(100% - var(--spacing-6) * 2)' : '100%')};
+    height: ${props => (props.$contain ? 'calc(100% - var(--spacing-6) * 2)' : '100%')};
+    max-width: none;
     object-fit: ${props => (props.$contain ? 'contain' : 'cover')};
     display: block;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease;
     /* Keep thumbnails rich — slight contrast/saturation lift, near-full brightness. */
     filter: contrast(1.04) saturate(1.04) brightness(0.98);
   }
@@ -368,9 +371,13 @@ export const FeaturedImagePane = styled.div<{ $contain?: boolean }>`
     box-shadow: ${props => (props.$contain ? 'none' : 'inset 0 0 70px 12px rgba(0, 0, 0, 0.55)')};
   }
 
-  &:hover img { transform: scale(1.03); filter: contrast(1.04) saturate(1.05) brightness(1.03); }
+  ${FeaturedItem}:hover & img {
+    transform: scale(1.03);
+    filter: contrast(1.04) saturate(1.05) brightness(1.03);
+  }
 
   @media (max-width: 960px) {
+    height: auto;
     aspect-ratio: 16 / 10;
     min-height: 180px;
     max-height: 240px;
