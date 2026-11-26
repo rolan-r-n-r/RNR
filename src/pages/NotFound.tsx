@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { m } from 'framer-motion';
 import { Button } from '../components/layout/primitives';
 import SEO from '../components/SEO';
+import { ROUTES } from '../utils/routes';
 
 
 const Wrapper = styled.div`
@@ -77,13 +78,13 @@ const NotFound: React.FC = () => (
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
       >
-        <Button as={Link} to="/" $variant="primary" $size="md">
+        <Button as={Link} to={ROUTES.HOME} $variant="primary" $size="md">
           ← Back Home
         </Button>
-        <Button as={Link} to="/projects" $variant="outline" $size="md">
+        <Button as={Link} to={ROUTES.PROJECTS} $variant="outline" $size="md">
           View Work
         </Button>
-        <Button as={Link} to="/contact" $variant="outline" $size="md">
+        <Button as={Link} to={ROUTES.CONTACT} $variant="outline" $size="md">
           Contact
         </Button>
       </Actions>

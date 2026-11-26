@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { EMAIL, NAV, SOCIALS } from '../utils/site';
+import { ROUTES } from '../utils/routes';
 
 const FooterWrapper = styled.footer`
   border-top: 1px solid var(--hairline);
@@ -331,7 +332,7 @@ const Footer: React.FC = () => {
 
         <BottomRow>
           <Copyright>© {year} Rolan Lobo. All rights reserved.</Copyright>
-          <AvailabilityNote to="/contact">Open to new projects</AvailabilityNote>
+          <AvailabilityNote to={ROUTES.CONTACT}>Open to new projects</AvailabilityNote>
         </BottomRow>
       </Inner>
     </FooterWrapper>

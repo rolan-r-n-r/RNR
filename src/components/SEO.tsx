@@ -16,13 +16,17 @@ import {
 
 /* Site-constant structured data. These blocks are identical on every route, so
    they're serialized once at module load rather than on each render. */
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
 const PERSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': PERSON_ID,
   name: SITE_NAME,
   alternateName: ['Rolan RNR', 'RNR', 'Rolan rnr'],
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/logo512.png`,
+  image: `${SITE_URL}/images/Home_dp_600.avif`,
   sameAs: SOCIAL_PROFILE_URLS,
   jobTitle: 'Software Developer',
   worksFor: { '@type': 'Organization', name: 'Freelance' },
@@ -48,7 +52,6 @@ const PERSON_LD = JSON.stringify({
     'Web Development',
     'Android Development',
     'Flutter',
-    'Computer Vision',
     'Software Engineering',
     'Cybersecurity',
     'Data Encryption',
@@ -64,50 +67,12 @@ const PERSON_LD = JSON.stringify({
 const WEBSITE_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': WEBSITE_ID,
   name: 'Rolan Lobo — Developer & Builder',
   alternateName: ['Rolan RNR', SITE_NAME, 'RNR'],
   url: `${SITE_URL}/`,
-  author: {
-    '@type': 'Person',
-    name: SITE_NAME,
-    alternateName: 'Rolan RNR',
-  },
-});
-
-const ORGANIZATION_LD = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${SITE_URL}/#organization`,
-  name: 'Rolan Lobo — Developer & Builder',
-  alternateName: ['RNR', 'Rolan RNR', SITE_NAME],
-  url: `${SITE_URL}/`,
-  logo: {
-    '@type': 'ImageObject',
-    url: `${SITE_URL}/logo512.png`,
-    width: 512,
-    height: 512,
-  },
-  description:
-    'Software developer building privacy-first tools, systems software, and AI-assisted planning applications.',
-  brand: { '@type': 'Brand', name: SITE_NAME },
-  foundingDate: '2019',
-  founder: {
-    '@type': 'Person',
-    name: SITE_NAME,
-    alternateName: 'Rolan RNR',
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressRegion: 'Karnataka',
-    addressCountry: 'IN',
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    email: EMAIL,
-    contactType: 'Customer Service',
-    availableLanguage: ['English', 'Hindi', 'Kannada'],
-  },
-  sameAs: SOCIAL_PROFILE_URLS,
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
 });
 
 interface SEOProps {
@@ -124,7 +89,7 @@ interface SEOProps {
 }
 
 const DEFAULT_KEYWORDS =
-  'Rolan Lobo, Rolan RNR, Software Developer, Security Engineer, Freelance Developer, React Developer, Python Developer, Rust Developer, Flask Developer, AES-256 Encryption, Steganography, InvisioVault, BAR, CursorCam, BuildWise AI, Karnataka, India';
+  'Rolan Lobo, Rolan RNR, Software Developer, Security Engineer, Freelance Developer, React Developer, Python Developer, Rust Developer, FastAPI Developer, AES-256 Encryption, Steganography, InvisioVault, BAR, NetPlus, BuildWise AI, Karnataka, India';
 
 const SEO: React.FC<SEOProps> = ({
   title = SITE_TITLE,
@@ -147,12 +112,12 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="keywords" content={keywords} />
       <meta name="author" content="Rolan Lobo (Rolan RNR)" />
 
-      {/* Only indexable pages get a canonical. noIndex routes (e.g. 404) would
-          otherwise be canonicalised to the page passed in `url`. */}
+      {/* Only indexable pages get a canonical and share URLs. noIndex routes
+          (e.g. 404) would otherwise advertise the fallback URL. */}
       {!noIndex && <link rel="canonical" href={url} />}
 
       <meta property="og:type" content={type} />
-      <meta property="og:url" content={url} />
+      {!noIndex && <meta property="og:url" content={url} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
@@ -166,7 +131,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content={TWITTER_HANDLE} />
       <meta name="twitter:creator" content={TWITTER_HANDLE} />
-      <meta name="twitter:url" content={url} />
+      {!noIndex && <meta name="twitter:url" content={url} />}
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
@@ -201,12 +166,8 @@ const SEO: React.FC<SEOProps> = ({
         />
       )}
 
-      {!noIndex && <link rel="alternate" hrefLang="en" href={url} />}
-      {!noIndex && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
-
-      <script type="application/ld+json">{PERSON_LD}</script>
-      <script type="application/ld+json">{WEBSITE_LD}</script>
-      <script type="application/ld+json">{ORGANIZATION_LD}</script>
+      {!noIndex && <script type="application/ld+json">{PERSON_LD}</script>}
+      {!noIndex && <script type="application/ld+json">{WEBSITE_LD}</script>}
     </Helmet>
   );
 };

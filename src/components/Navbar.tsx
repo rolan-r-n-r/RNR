@@ -8,6 +8,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useBackgroundInert } from '../hooks/useBackgroundInert';
 import { NAV } from '../utils/site';
+import { normalizeRoutePath } from '../utils/routes';
 
 const FixedContainer = styled.div`
   position: fixed;
@@ -197,8 +198,9 @@ const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
+  const currentPath = normalizeRoutePath(location.pathname);
   const isRouteActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : location.pathname === path || location.pathname.startsWith(`${path}/`);
+    path === '/' ? currentPath === '/' : currentPath === path || currentPath.startsWith(path);
 
   const menu = (
     <AnimatePresence>

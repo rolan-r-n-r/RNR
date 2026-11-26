@@ -8,7 +8,7 @@ import { Button } from './layout/primitives';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useBackgroundInert } from '../hooks/useBackgroundInert';
-import { ROUTES } from '../utils/routes';
+import { ROUTES, normalizeRoutePath } from '../utils/routes';
 
 interface ExitIntentPopupProps {
   headline?: string;
@@ -192,7 +192,7 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
     if (!isActive || readSeen()) return;
 
     // No exit pitch on the page it points at, or on top of another dialog.
-    if (pathname === ROUTES.CONTACT) return;
+    if (normalizeRoutePath(pathname) === ROUTES.CONTACT) return;
     if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
