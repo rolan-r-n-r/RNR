@@ -163,3 +163,85 @@ export const CategoryIcon = ({ category, size = 16 }: IconProps & { category: st
   if (category === 'Android App') return <MobileAppSVG size={size} />;
   return <GenericAppSVG size={size} />;
 };
+
+const strokeIconProps = (size: number) => ({
+  ...baseProps(size),
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: '1.5',
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+});
+
+export const LayersSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 12 12 17 22 12" />
+    <polyline points="2 17 12 22 22 17" />
+  </svg>
+);
+
+export const FileTextSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+    <line x1="8" y1="13" x2="16" y2="13" />
+    <line x1="8" y1="17" x2="13" y2="17" />
+  </svg>
+);
+
+export const TerminalSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <polyline points="4 17 10 11 4 5" />
+    <line x1="12" y1="19" x2="20" y2="19" />
+  </svg>
+);
+
+export const SearchSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <circle cx="11" cy="11" r="7" />
+    <line x1="20" y1="20" x2="16" y2="16" />
+  </svg>
+);
+
+export const ZapSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </svg>
+);
+
+export const GlobeSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <circle cx="12" cy="12" r="9" />
+    <line x1="3" y1="12" x2="21" y2="12" />
+    <path d="M12 3a13.5 13.5 0 0 1 3.6 9A13.5 13.5 0 0 1 12 21a13.5 13.5 0 0 1-3.6-9A13.5 13.5 0 0 1 12 3Z" />
+  </svg>
+);
+
+export const CheckCircleSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <circle cx="12" cy="12" r="9" />
+    <polyline points="8.5 12.5 11 15 15.5 9.5" />
+  </svg>
+);
+
+export const SmartphoneSVG = ({ size = 18 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <rect x="6" y="2" width="12" height="20" rx="2" />
+    <line x1="12" y1="18" x2="12.01" y2="18" />
+  </svg>
+);
+
+export const ArrowLeftSVG = ({ size = 16 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <line x1="19" y1="12" x2="5" y2="12" />
+    <polyline points="11 6 5 12 11 18" />
+  </svg>
+);
+
+export const ArrowRightSVG = ({ size = 16 }: IconProps) => (
+  <svg {...strokeIconProps(size)}>
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="13 6 19 12 13 18" />
+  </svg>
+);

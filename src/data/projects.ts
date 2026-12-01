@@ -42,6 +42,41 @@ const contactManager = projectImage('Contact_Manager.avif');
 const netPlus = projectImage('NetPlus.avif');
 const ytDownloaderDesktop = projectImage('YT_Downloader.avif');
 
+export type HighlightIconKey =
+  | 'shield'
+  | 'layers'
+  | 'file'
+  | 'terminal'
+  | 'search'
+  | 'zap'
+  | 'globe'
+  | 'check'
+  | 'smartphone';
+
+export interface ProjectHighlight {
+  title: string;
+  description: string;
+  icon: HighlightIconKey;
+}
+
+export interface ProjectOutcomeMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectCaseStudyMeta {
+  role: string;
+  platform: string;
+  delivery: string;
+}
+
+export interface ProjectOverviewBreakdown {
+  whatItDoes: string;
+  primaryFunctionality: string;
+  targetUsers: string;
+  differentiator: string;
+}
+
 export interface Project {
   /* Stable key for React and links — not an ordering hint. */
   id: number;
@@ -61,6 +96,11 @@ export interface Project {
     impact: string;
     learnings: string;
   };
+  meta?: ProjectCaseStudyMeta;
+  overview?: ProjectOverviewBreakdown;
+  highlights?: ProjectHighlight[];
+  outcomes?: ProjectOutcomeMetric[];
+  learningsList?: string[];
   technologies: string[];
   github: string;
   download?: string;
@@ -86,17 +126,62 @@ export const projectsData: Project[] = [
     title: 'BuildWise AI',
     category: 'Web Application',
     seoTitle: 'BuildWise AI Case Study — AI Site Planning | Rolan Lobo',
-    seoDescription: 'Geo-based site feasibility platform built with React, FastAPI, and MapLibre GL: MCDA scoring, IS 1893 stress, CPWD cost benchmarks, and vector PDF blueprints.',
+    seoDescription: 'Live geo-based site feasibility web app built with React, FastAPI, and MapLibre GL: MCDA scoring, IS 1893 stress, CPWD costs, and vector PDF blueprints.',
     description: 'Drop a pin anywhere and get a full civil-engineering feasibility report in seconds — MCDA land suitability, IS 1893 seismic and flood stress, CPWD cost benchmarks, Vastu orientation, and a generated architectural blueprint, compiled into a print-grade PDF dossier.',
     longDescription: 'BuildWise AI turns a single map pin into a complete construction plan. Pick any plot via MapLibre click, address geosearch, or WGS84 coordinates, and the FastAPI backend runs a deterministic civil core against CPWD DSR benchmarks, IS 1893 seismic zoning, and NBC 2016 rules — then layers Groq/Gemini reasoning on top, with a zero-key offline fallback when no model is configured.\n\nA dissection-based spatial CSP solver generates floor plans from an architect placement knowledge base and non-negotiable topological invariants, rendered as an interactive SVG blueprint. Every analysis compiles into a ReportLab vector PDF dossier with an executive scorecard, a 174mm blueprint, and a room schedule.\n\nBuilt entirely on open infrastructure — OpenFreeMap, Esri World Imagery, OpenTopoMap, USGS, Open-Meteo, and Copernicus Sentinel-2 — so there are no paid API keys anywhere in the stack.',
     caseStudy: {
       problem: 'Site feasibility is slow, expensive, and fragmented. Before buying land, a builder has to commission separate surveys for land suitability, flood risk, seismic zoning, budget, and orientation — each with its own consultant, timeline, and invoice. Small developers and self-builders usually skip the analysis entirely and discover the problems after purchase.',
       solution: 'Built a geo-based planning platform that runs the whole feasibility stack from one map pin: MCDA land-suitability scoring, IS 1893 seismic and flood stress, CPWD cost estimation, Vastu orientation, and a CSP-solved generative floor plan. A deterministic civil core keeps the maths auditable, while Groq/Gemini adapters add reasoning with a zero-key offline fallback.',
-      impact: 'Produces a print-grade PDF dossier — executive scorecard, vector blueprint, and room schedule — in seconds. Runs entirely on open data (OpenFreeMap, Esri, USGS, Open-Meteo, Sentinel-2), so there are zero paid APIs. Validated by a 236-test backend suite, a 145-test placement regression suite, and a 9-viewport Puppeteer UI audit.',
+      impact: 'Live at buildwise-studio.vercel.app. Produces a print-grade PDF dossier — executive scorecard, vector blueprint, and room schedule — in seconds. Runs entirely on open data (OpenFreeMap, Esri, USGS, Open-Meteo, Sentinel-2), so there are zero paid APIs. Validated by a 236-test backend suite, a 145-test placement regression suite, and a 9-viewport Puppeteer UI audit.',
       learnings: 'Constraint solving is where architectural plausibility lives or dies — early layouts were geometrically valid but unlivable until topological invariants (door adjacency, wet-zone grouping, daylight access) became hard constraints rather than heuristics. Also learned to keep the deterministic civil core strictly separate from the LLM layer: numbers must never come from a model. Would add per-region building-code profiles next so the engine is not tied to Indian standards.',
     },
+    meta: {
+      role: 'Creator & Full-Stack Engineer',
+      platform: 'Web Application',
+      delivery: 'Live on Vercel · Open Source',
+    },
+    overview: {
+      whatItDoes: 'Turns a single map pin into a civil-engineering site feasibility report and generated architectural floor plan.',
+      primaryFunctionality: 'MCDA suitability scoring, IS 1893 seismic/flood stress, CPWD cost benchmarks, Vastu orientation, CSP blueprint solver, and ReportLab PDF export.',
+      targetUsers: 'Self-builders, small developers, and property buyers evaluating plots prior to purchase.',
+      differentiator: 'Auditable deterministic civil core paired with Groq/Gemini reasoning, a zero-key offline fallback, and zero paid APIs.',
+    },
+    highlights: [
+      {
+        title: 'Deterministic Civil Core',
+        description: 'Computes CPWD DSR benchmarks, IS 1893 seismic zoning, and NBC 2016 checks independently of the LLM layer.',
+        icon: 'layers',
+      },
+      {
+        title: 'Spatial CSP Blueprint Solver',
+        description: 'Dissection-based solver enforces door adjacency, wet-zone grouping, and daylight invariants into an interactive SVG plan.',
+        icon: 'zap',
+      },
+      {
+        title: 'Open Geospatial Pipeline',
+        description: 'Supports MapLibre click, geosearch, or WGS84 coordinates using OpenFreeMap, Esri, USGS, Open-Meteo, and Sentinel-2.',
+        icon: 'search',
+      },
+      {
+        title: 'Vector PDF Dossier Export',
+        description: 'Compiles an executive scorecard, 174mm vector blueprint, and room schedule into a print-grade ReportLab PDF.',
+        icon: 'file',
+      },
+    ],
+    outcomes: [
+      { value: '236', label: 'Backend suite tests' },
+      { value: '145', label: 'Placement regression tests' },
+      { value: '9 viewports', label: 'Puppeteer UI audit' },
+      { value: '$0', label: 'Paid APIs required' },
+    ],
+    learningsList: [
+      'Topological invariants (door adjacency, wet-zone grouping, daylight access) must be hard constraints rather than heuristics for livable layouts.',
+      'Keeping the deterministic civil core strictly isolated from LLMs ensures engineering figures never originate from a language model.',
+      'Next step: add per-region building-code profiles beyond Indian standards.',
+    ],
     technologies: ['React 19', 'TypeScript', 'FastAPI', 'Python', 'MapLibre GL', 'Groq', 'Gemini', 'ReportLab'],
     github: 'https://github.com/rolan-r-n-r/BuildWise_AI',
+    liveDemo: 'https://buildwise-studio.vercel.app/',
     articleUrl: 'https://dev.to/rolan_r_n_r/i-built-an-ai-architectural-blueprint-civil-feasibility-engine-with-0-paid-apis-heres-how-2gal',
     articleTitle: "I Built an AI Architectural Blueprint & Civil Feasibility Engine with $0 Paid APIs (Here's How)",
     featured: true,
@@ -121,6 +206,48 @@ export const projectsData: Project[] = [
       impact: 'Available on GitHub Releases. Zero reported security vulnerabilities since launch. Maintains zero cloud dependency — all operations are fully offline.',
       learnings: 'Alpha versions used simple XOR — the jump to AES-256 revealed how much key-derivation matters. Would add PBKDF2 stretching from day one next time, and include automated integration tests for the steganography pipeline.',
     },
+    meta: {
+      role: 'Creator & Engineer',
+      platform: 'Windows Desktop',
+      delivery: 'MIT Open Source · GitHub Releases',
+    },
+    overview: {
+      whatItDoes: 'Hides documents, videos, and entire folders inside ordinary PNG, JPG, or BMP images.',
+      primaryFunctionality: 'AES-256 encryption, LSB image steganography, batch file embedding, and password-protected extraction.',
+      targetUsers: 'Users seeking plausible deniability when storing or sharing sensitive files without technical complexity.',
+      differentiator: 'Zero detectable metadata change and 100% offline execution with no cloud uploads or accounts.',
+    },
+    highlights: [
+      {
+        title: 'AES-256 + LSB Embedding',
+        description: 'Encrypts payloads with Python Cryptography AES-256 before embedding bits across carrier image pixels.',
+        icon: 'shield',
+      },
+      {
+        title: 'Any File or Folder Payload',
+        description: 'Hides documents, videos, or entire directories inside PNG, JPG, or BMP images without visible distortion.',
+        icon: 'file',
+      },
+      {
+        title: 'Batch GUI Workflow',
+        description: 'Provides batch processing and password-protected extraction accessible to non-technical desktop users.',
+        icon: 'zap',
+      },
+      {
+        title: 'Zero Cloud Dependency',
+        description: 'Performs all encoding and decoding locally with no accounts, servers, or detectable metadata trace.',
+        icon: 'check',
+      },
+    ],
+    outcomes: [
+      { value: 'AES-256', label: 'Payload encryption' },
+      { value: '0', label: 'Reported vulnerabilities' },
+      { value: '100% Offline', label: 'Local-only execution' },
+    ],
+    learningsList: [
+      'Moving from alpha XOR obfuscation to AES-256 underscored the importance of proper key derivation.',
+      'Would adopt PBKDF2 key stretching from day one and add automated integration tests across the steganography pipeline.',
+    ],
     technologies: ['Python', 'Pillow (PIL)', 'AES-256', 'Cryptography', 'Steganography'],
     github: 'https://github.com/rolan-r-n-r/InvisioVault_R',
     download: 'https://github.com/rolan-r-n-r/InvisioVault_R/releases/',
@@ -147,6 +274,48 @@ export const projectsData: Project[] = [
       impact: 'Available as a standalone .exe requiring no installation. Achieves a fully zero-cloud architecture — data never leaves the local machine at any point in its lifecycle.',
       learnings: 'Secure deletion on SSDs is harder than HDDs due to wear-levelling. Future version would overwrite file contents multiple times before unlinking. Also learned the value of threat-modelling before writing a single line of crypto code.',
     },
+    meta: {
+      role: 'Creator & Engineer',
+      platform: 'Windows Desktop',
+      delivery: 'Standalone .exe · Open Source',
+    },
+    overview: {
+      whatItDoes: 'Encrypts time-sensitive confidential files locally and destroys them automatically after a timer expires.',
+      primaryFunctionality: 'AES-256-GCM authenticated encryption, PBKDF2 key derivation, and timed overwrite-and-delete execution.',
+      targetUsers: 'Journalists, legal professionals, and anyone sharing expiring confidential documents offline.',
+      differentiator: 'Ships as a standalone zero-install Windows executable with zero network calls or cloud footprint.',
+    },
+    highlights: [
+      {
+        title: 'AES-256-GCM & PBKDF2',
+        description: 'Uses authenticated AES-256-GCM encryption paired with PBKDF2-derived keys directly on local disk.',
+        icon: 'shield',
+      },
+      {
+        title: 'Timed Self-Destruct',
+        description: 'Configurable expiration overwrites and deletes protected contents once the reading window closes.',
+        icon: 'zap',
+      },
+      {
+        title: 'Standalone Portable .exe',
+        description: 'Built with Python and PyQt5 and distributed as a single executable with no installer required.',
+        icon: 'file',
+      },
+      {
+        title: 'Zero Network Footprint',
+        description: 'Runs every cryptographic step offline so sensitive documents never leave the local machine.',
+        icon: 'terminal',
+      },
+    ],
+    outcomes: [
+      { value: 'AES-256-GCM', label: 'Authenticated crypto' },
+      { value: 'Portable .exe', label: 'Zero installation' },
+      { value: 'Zero-Cloud', label: 'No network calls' },
+    ],
+    learningsList: [
+      'SSD wear-levelling makes secure deletion subtler than on HDDs; multi-pass content overwrites before unlinking help mitigate remnants.',
+      'Threat-modelling up front prevents costly cryptographic design mistakes.',
+    ],
     technologies: ['Python', 'PyQt5', 'AES-256-GCM', 'PBKDF2', 'Cryptography'],
     github: 'https://github.com/rolan-r-n-r/BAR',
     download: 'https://github.com/rolan-r-n-r/BAR/releases/download/v1.0/BAR.exe',
@@ -173,6 +342,48 @@ export const projectsData: Project[] = [
       impact: 'Released as a Windows Installer (.exe). Sorts 1,000+ files in under 3 seconds in benchmarks. Actively downloaded by students and freelancers managing large asset libraries.',
       learnings: 'Edge cases (files with no extension, locked files, symlinks) caused early-version crashes. Learned to wrap all I/O in try/except and to validate paths before any operation. Would add a dry-run preview mode in v2.',
     },
+    meta: {
+      role: 'Creator & Engineer',
+      platform: 'Windows Desktop',
+      delivery: 'Windows Installer (.exe)',
+    },
+    overview: {
+      whatItDoes: 'Automatically sorts cluttered Windows directories into structured subfolders in one click.',
+      primaryFunctionality: 'Rule-based organization by type, date, and size, batch processing, duplicate detection, and undo support.',
+      targetUsers: 'Students, freelancers, and professionals managing messy downloads, photos, or asset libraries.',
+      differentiator: 'Benchmarked sorting 1,000+ files in under 3 seconds with duplicate detection and safe one-click undo.',
+    },
+    highlights: [
+      {
+        title: 'High-Speed Sorting Engine',
+        description: 'Organizes documents, images, videos, and music into clear subfolders using Python os and shutil.',
+        icon: 'zap',
+      },
+      {
+        title: 'Custom Rules & Batch Runs',
+        description: 'Supports sorting by extension, date, size, and user-defined categories across large directories.',
+        icon: 'layers',
+      },
+      {
+        title: 'Duplicate File Detection',
+        description: 'Identifies duplicate files during cleanup to keep asset folders tidy without manual inspection.',
+        icon: 'search',
+      },
+      {
+        title: 'Safe Handling & Undo',
+        description: 'Validates paths, guards I/O operations, and provides one-click undo to reverse moves safely.',
+        icon: 'check',
+      },
+    ],
+    outcomes: [
+      { value: '1,000+ files', label: 'Sorted in under 3s' },
+      { value: 'Windows .exe', label: 'Packaged installer' },
+      { value: '1-Click Undo', label: 'Reversible file moves' },
+    ],
+    learningsList: [
+      'Filesystem edge cases (extensionless files, locked handles, symlinks) require wrapping I/O in try/except and validating paths upfront.',
+      'A dry-run preview mode is planned for v2 so users can inspect changes before moving files.',
+    ],
     technologies: ['Python', 'File Management', 'OS', 'shutil', 'Automation'],
     github: 'https://github.com/rolan-r-n-r/Sortify',
     download: 'https://github.com/rolan-r-n-r/Sortify/releases/download/v1.0/Sortify_Setup.exe',
@@ -199,6 +410,48 @@ export const projectsData: Project[] = [
       impact: 'Live at invisio-vault.vercel.app — accessible from any browser, no installation needed. Serves users across multiple countries. Demonstrates both steganography and polyglot file generation in a single interface.',
       learnings: 'Handling binary Blob uploads through a REST API was trickier than expected — learned to use multipart/form-data correctly. Would add end-to-end encryption in the browser (Web Crypto API) so the server never sees plaintext files.',
     },
+    meta: {
+      role: 'Creator & Full-Stack Engineer',
+      platform: 'Web Application',
+      delivery: 'Live on Vercel · Open Source',
+    },
+    overview: {
+      whatItDoes: 'Brings LSB image steganography and dual-format polyglot file creation to any web browser.',
+      primaryFunctionality: 'Server-side PNG/JPG LSB embedding alongside binary-header concatenation for valid dual-format PNG/ZIP files.',
+      targetUsers: 'Cross-platform users needing steganography or polyglot files without installing Windows desktop software.',
+      differentiator: 'Combines both LSB steganography and polyglot file generation in a single zero-install React + Flask interface.',
+    },
+    highlights: [
+      {
+        title: 'Dual-Format Polyglot Engine',
+        description: 'Concatenates binary file headers so a single file validates as both an ordinary PNG and a ZIP archive.',
+        icon: 'layers',
+      },
+      {
+        title: 'Server-Side LSB Embedding',
+        description: 'Flask backend handles pixel-level payload embedding inside PNG and JPG carrier images.',
+        icon: 'shield',
+      },
+      {
+        title: 'Zero-Install Browser Access',
+        description: 'Deployed on Vercel with a React frontend so any device with a browser can run it immediately.',
+        icon: 'globe',
+      },
+      {
+        title: 'Binary Blob REST Pipeline',
+        description: 'Streams binary file uploads and generated outputs reliably over multipart/form-data.',
+        icon: 'terminal',
+      },
+    ],
+    outcomes: [
+      { value: '2 Engines', label: 'LSB + Polyglot in one UI' },
+      { value: 'Zero Install', label: 'Works on any browser' },
+      { value: 'Live App', label: 'invisio-vault.vercel.app' },
+    ],
+    learningsList: [
+      'Transferring binary Blob payloads cleanly through a REST API required disciplined multipart/form-data handling.',
+      'Adding browser-side Web Crypto API encryption next would prevent the server from ever seeing plaintext files.',
+    ],
     technologies: ['React', 'Flask', 'Python', 'Steganography', 'AES-256', 'Polyglot Files'],
     github: 'https://github.com/rolan-r-n-r/InvisioVault',
     liveDemo: 'https://invisio-vault.vercel.app/',
@@ -225,6 +478,48 @@ export const projectsData: Project[] = [
       impact: 'Handles 1080p, 720p, 480p video and MP3 audio extraction. Zero data stored server-side. Download times average under 10 seconds for standard-length videos. Hosted on Render.',
       learnings: 'Render free tier cold-start delays required a health-check ping on page load. Concurrent download requests can saturate a single-process Node server — would implement a Bull/Redis job queue for production-scale concurrency.',
     },
+    meta: {
+      role: 'Creator & Full-Stack Engineer',
+      platform: 'Web Application',
+      delivery: 'Live on Render · Open Source',
+    },
+    overview: {
+      whatItDoes: 'Streams video and MP3 audio downloads through an Express API without storing files on the server.',
+      primaryFunctionality: 'Format conversion and quality selection (1080p, 720p, 480p, MP3) powered by yt-dlp and direct HTTP stream piping.',
+      targetUsers: 'Users seeking direct browser media downloads and developers exploring binary Node.js stream piping.',
+      differentiator: 'Single-pass binary stream piping to the HTTP response with zero server-side storage or memory buffering.',
+    },
+    highlights: [
+      {
+        title: 'Direct Binary Stream Piping',
+        description: 'Pipes yt-dlp output straight through the Node.js/Express HTTP response without buffering files on disk.',
+        icon: 'terminal',
+      },
+      {
+        title: 'Multi-Quality Media Conversion',
+        description: 'Supports 1080p, 720p, and 480p video alongside MP3 audio extraction in a single pass.',
+        icon: 'file',
+      },
+      {
+        title: 'Cold-Start Health Check',
+        description: 'React and Material-UI frontend runs an automatic health-check ping on load for Render hosting.',
+        icon: 'zap',
+      },
+      {
+        title: 'Zero Server-Side Storage',
+        description: 'No user downloads or media files are persisted on the backend at any stage.',
+        icon: 'shield',
+      },
+    ],
+    outcomes: [
+      { value: '1080p / MP3', label: 'Video & audio formats' },
+      { value: '< 10s', label: 'Avg standard download' },
+      { value: '0 bytes', label: 'Stored server-side' },
+    ],
+    learningsList: [
+      'Render free-tier cold-start delays required an initial health-check ping on page load.',
+      'Concurrent downloads can saturate a single-process Node server; a Bull/Redis job queue would scale concurrency cleanly.',
+    ],
     technologies: ['React', 'Node.js', 'Express', 'yt-dlp', 'Material-UI'],
     github: 'https://github.com/rolan-r-n-r/YT-Downloader',
     liveDemo: 'https://yt-rnr.onrender.com/',
@@ -251,6 +546,48 @@ export const projectsData: Project[] = [
       impact: 'Ships static pre-rendered HTML for every route with strict CSP headers, WCAG AA contrast, automated build verification, and Netlify CI/CD on every commit.',
       learnings: 'Animation and accessibility are often in tension — prefers-reduced-motion support is non-negotiable. Also discovered that styled-components adds non-trivial runtime overhead; would evaluate CSS Modules next time.',
     },
+    meta: {
+      role: 'Designer & Engineer',
+      platform: 'Web Application',
+      delivery: 'Prerendered SPA · Netlify CI/CD',
+    },
+    overview: {
+      whatItDoes: 'Presents shipped software case studies, technical writing, and engineering profile in a custom React + TypeScript site.',
+      primaryFunctionality: 'Code-split lazy routes, Puppeteer static prerendering, AVIF image pipelines, structured JSON-LD, and accessibility primitives.',
+      targetUsers: 'Recruiters, hiring managers, and prospective engineering clients reviewing shipped work.',
+      differentiator: 'Zero-template custom build combining per-route static prerendering, strict CSP headers, WCAG AA contrast, and automated verification.',
+    },
+    highlights: [
+      {
+        title: 'Puppeteer Static Prerendering',
+        description: 'Renders every route into static HTML with inlined styles and verified head metadata at build time.',
+        icon: 'zap',
+      },
+      {
+        title: 'Accessibility-First UI',
+        description: 'Enforces WCAG AA contrast, semantic landmarks, focus trapping, and prefers-reduced-motion support.',
+        icon: 'check',
+      },
+      {
+        title: 'Performance Budgets & AVIF',
+        description: 'Pairs lazy-loaded route chunks with responsive AVIF srcSet assets and Vite bundle analysis.',
+        icon: 'layers',
+      },
+      {
+        title: 'Strict CSP & CI Verification',
+        description: 'Validates canonical tags, headings, and sitemap integrity automatically on every Netlify deploy.',
+        icon: 'shield',
+      },
+    ],
+    outcomes: [
+      { value: '100% Routes', label: 'Statically prerendered' },
+      { value: 'WCAG AA', label: 'Contrast verified' },
+      { value: 'Strict CSP', label: 'Automated CI checks' },
+    ],
+    learningsList: [
+      'Motion and accessibility sit in natural tension — honoring prefers-reduced-motion is non-negotiable.',
+      'Runtime CSS-in-JS (styled-components) carries measurable runtime overhead; CSS Modules would be evaluated next time.',
+    ],
     technologies: ['React', 'TypeScript', 'Styled-Components', 'Framer Motion', 'Vite', 'Netlify'],
     github: 'https://github.com/rolan-r-n-r/RNR',
     featured: false,
@@ -270,6 +607,48 @@ export const projectsData: Project[] = [
       impact: 'Available as a web app (contact-manager-rnr.vercel.app) and an installable Android APK. Features advanced search, tag filtering, file attachments, and dark mode. Used by early testers across Android and desktop browsers.',
       learnings: 'PWA caching strategies are nuanced — a bad service worker can serve stale data indefinitely. Learned to implement a network-first cache strategy for dynamic content. Would add end-to-end encrypted cloud sync as an opt-in feature in v2.',
     },
+    meta: {
+      role: 'Creator & Engineer',
+      platform: 'Android APK & Web PWA',
+      delivery: 'Live Web App + Android APK',
+    },
+    overview: {
+      whatItDoes: 'Organizes personal and professional contacts with attached files, rich text notes, links, and tags.',
+      primaryFunctionality: 'Contact CRUD, advanced search and tag filtering, multi-file attachments, favorites, dark mode, and JSON export/import.',
+      targetUsers: 'Professionals, entrepreneurs, and Android or web users wanting portable, user-owned contact records.',
+      differentiator: 'Ships simultaneously as a browser PWA and Capacitor Android APK with local-first storage and full JSON portability.',
+    },
+    highlights: [
+      {
+        title: 'Rich Contact Context',
+        description: 'Attaches multiple files and documents, saves useful links, and stores rich text notes per contact.',
+        icon: 'file',
+      },
+      {
+        title: 'Search, Tags & Favorites',
+        description: 'Fast filtering by categories, custom tags, and favorites in a clean dark-mode Tailwind CSS UI.',
+        icon: 'search',
+      },
+      {
+        title: 'Android APK + Web PWA',
+        description: 'Built once in React and TypeScript and delivered both online and as a Capacitor Android package.',
+        icon: 'smartphone',
+      },
+      {
+        title: 'Portable JSON Backups',
+        description: 'Stores records locally with full JSON export and import so users never lose ownership of data.',
+        icon: 'shield',
+      },
+    ],
+    outcomes: [
+      { value: 'PWA + APK', label: 'Web & Android delivery' },
+      { value: 'JSON', label: 'Full export & import' },
+      { value: 'Local-First', label: 'User-controlled storage' },
+    ],
+    learningsList: [
+      'Service worker caching requires care so stale data is not served indefinitely — switched to a network-first strategy for dynamic content.',
+      'Opt-in end-to-end encrypted cloud sync is planned for a future v2 release.',
+    ],
     technologies: ['TypeScript', 'React', 'Tailwind CSS', 'Progressive Web App', 'Android'],
     github: 'https://github.com/rolan-r-n-r/Contact-manager',
     liveDemo: 'https://contact-manager-rnr.vercel.app/',
@@ -295,6 +674,48 @@ export const projectsData: Project[] = [
       impact: 'Released as LinkNest v2.0 APK. Supports Android and iOS. Handles thousands of links and documents with instant full-text search. Zero internet permission declared — verifiable privacy by design.',
       learnings: 'Flutter cross-platform support is mostly true, but platform-specific file picker behaviour required separate Android and iOS implementations. Would prioritise a unified abstraction layer earlier to avoid late-stage rewrites.',
     },
+    meta: {
+      role: 'Creator & Mobile Engineer',
+      platform: 'Android & iOS (Flutter)',
+      delivery: 'v2.0 APK Release · Open Source',
+    },
+    overview: {
+      whatItDoes: 'Organizes bookmarks, documents, and notes completely offline on mobile as a private alternative to Pocket and Raindrop.io.',
+      primaryFunctionality: 'Local SQLite storage, instant full-text search, category and tag taxonomy, and document attachments.',
+      targetUsers: 'Android and iOS users wanting an account-free, genuinely private mobile knowledge base.',
+      differentiator: 'Declares zero internet permission in the app manifest — privacy is structurally verifiable by design.',
+    },
+    highlights: [
+      {
+        title: 'Zero Internet Permission',
+        description: 'Manifest declares no network access at all, guaranteeing saved links and notes never leave the device.',
+        icon: 'shield',
+      },
+      {
+        title: 'Local SQLite Full-Text Search',
+        description: 'Queries thousands of saved bookmarks, notes, and attached documents instantaneously offline.',
+        icon: 'search',
+      },
+      {
+        title: 'Categories, Tags & Files',
+        description: 'Pairs structured bookmark tagging with local document attachment support.',
+        icon: 'layers',
+      },
+      {
+        title: 'Cross-Platform Flutter',
+        description: 'Engineered in Dart and Flutter for both Android and iOS, shipped as LinkNest v2.0 APK.',
+        icon: 'smartphone',
+      },
+    ],
+    outcomes: [
+      { value: 'v2.0 APK', label: 'Shipped release' },
+      { value: '0 Network', label: 'Permissions declared' },
+      { value: 'SQLite FTS', label: 'Instant local search' },
+    ],
+    learningsList: [
+      'Platform-specific file picker behavior required separate Android and iOS handling despite Flutter cross-platform code.',
+      'Designing a unified platform abstraction layer early avoids late-stage rewrites.',
+    ],
     technologies: ['Flutter', 'Dart', 'SQLite', 'Android', 'iOS'],
     github: 'https://github.com/rolan-r-n-r/LinkNest',
     download: 'https://github.com/rolan-r-n-r/LinkNest/releases/download/v2.0/LinkNest-v2.0.apk',
@@ -321,6 +742,48 @@ export const projectsData: Project[] = [
       impact: 'Demonstrates practical application of modern cryptography in a user-facing product. Implements AES-256 encryption, ECDH key exchange, OTP verification, secure session handling, webhook support, and automated content destruction — while keeping the UI approachable for non-technical users.',
       learnings: "Zero-knowledge architecture forces you to think differently about state. The server can't help you debug what it can't read. Learned to design thorough client-side logging and error boundaries early. ECDH key exchange for browser-based E2E encryption was the most technically demanding piece — the Web Crypto API is powerful but unforgiving. Would add per-file key rotation in the next iteration.",
     },
+    meta: {
+      role: 'Creator & Full-Stack Engineer',
+      platform: 'Web Application',
+      delivery: 'Live on Vercel · Open Source',
+    },
+    overview: {
+      whatItDoes: 'Delivers zero-knowledge self-destructing file sharing and end-to-end encrypted ephemeral chat in the browser.',
+      primaryFunctionality: 'Client-side AES-256 file encryption with TTL or view-count expiry, plus WebSocket Burn Chat via ECDH and AES-GCM.',
+      targetUsers: 'People sharing passwords, contracts, or private conversations without leaving a permanent server footprint.',
+      differentiator: 'True zero-knowledge architecture where the server acts strictly as a blind relay and never holds readable content.',
+    },
+    highlights: [
+      {
+        title: 'Client-Side AES-256 & ECDH',
+        description: 'Encrypts files before upload and negotiates Burn Chat session keys in-browser via ECDH and AES-GCM.',
+        icon: 'shield',
+      },
+      {
+        title: 'TTL & View-Count Expiry',
+        description: 'Permanently destroys shared files automatically once a timer or configured view limit is reached.',
+        icon: 'zap',
+      },
+      {
+        title: 'WebSocket Ephemeral Relay',
+        description: 'Streams real-time encrypted chat messages through a server relay that never sees plaintext.',
+        icon: 'terminal',
+      },
+      {
+        title: 'OTP, Webhooks & Hardened Auth',
+        description: 'Integrates OTP verification, brute-force protection, webhook notifications, and secure session handling.',
+        icon: 'check',
+      },
+    ],
+    outcomes: [
+      { value: 'Zero-Knowledge', label: 'Client-side encryption' },
+      { value: 'ECDH + AES-GCM', label: 'E2E WebSocket chat' },
+      { value: 'Live App', label: 'bar-rnr.vercel.app' },
+    ],
+    learningsList: [
+      'Zero-knowledge servers cannot help debug unreadable state — thorough client-side logging and error boundaries must be designed early.',
+      'Browser-based ECDH via the Web Crypto API is unforgiving; per-file key rotation is planned next.',
+    ],
     technologies: ['React', 'Python', 'WebSockets', 'AES-256', 'ECDH', 'Zero-Knowledge', 'OTP', 'Webhooks'],
     github: 'https://github.com/rolan-r-n-r/BAR_RYY',
     liveDemo: 'https://bar-rnr.vercel.app/',
@@ -347,6 +810,48 @@ export const projectsData: Project[] = [
       impact: 'Established a multi-crate Rust workspace spanning packet capture, decoding, flow reconstruction, storage, intelligence, API contracts, and a React/Tauri desktop interface, with strong local-first privacy boundaries and deterministic test/replay infrastructure.',
       learnings: 'Designing process-isolated multi-crate Rust architectures with Tauri v2 IPC required enforcing strict API boundaries. Balancing real-time packet processing throughput against UI re-render frequency highlighted the importance of batched state updates and IPC backpressure.',
     },
+    meta: {
+      role: 'Creator & Systems Engineer',
+      platform: 'Desktop (Rust + Tauri)',
+      delivery: 'Open Source · Multi-Crate Workspace',
+    },
+    overview: {
+      whatItDoes: 'Reconstructs and visualizes network traffic, protocols, and security events locally as readable flow narratives.',
+      primaryFunctionality: 'Packet capture and decoding, PCAP/PCAPNG processing, flow reconstruction, calibrated confidence scoring, and deep inspection.',
+      targetUsers: 'Engineers and newcomers seeking a privacy-first, human-friendly alternative to Wireshark without cloud telemetry.',
+      differentiator: 'Multi-crate Rust core (engine, decode, flow, storage) paired with a Tauri v2 + React UI and deterministic replay testing.',
+    },
+    highlights: [
+      {
+        title: 'Multi-Crate Rust Workspace',
+        description: 'Modular architecture across netpulse-engine, netpulse-decode, netpulse-flow, and netpulse-storage.',
+        icon: 'layers',
+      },
+      {
+        title: 'Flow Narratives & PCAPNG',
+        description: 'Surfaces structured flow narratives and calibrated confidence scoring while keeping raw packet inspection one click away.',
+        icon: 'search',
+      },
+      {
+        title: 'Local-First Privacy Boundaries',
+        description: 'Runs packet capture, SQLite storage, and security analysis strictly on-device with zero third-party telemetry.',
+        icon: 'shield',
+      },
+      {
+        title: 'Tauri v2 IPC & Deterministic Replay',
+        description: 'Enforces clean API contracts between Rust and React alongside deterministic test and replay tooling.',
+        icon: 'terminal',
+      },
+    ],
+    outcomes: [
+      { value: 'Multi-Crate', label: 'Modular Rust engine' },
+      { value: 'PCAP / PCAPNG', label: 'Local flow analysis' },
+      { value: 'Zero Telemetry', label: '100% local-first' },
+    ],
+    learningsList: [
+      'Process-isolated multi-crate Rust with Tauri v2 IPC requires strict API boundary contracts.',
+      'Real-time packet throughput demands batched UI state updates and IPC backpressure to prevent render bottlenecks.',
+    ],
     technologies: ['Rust', 'Tauri', 'React', 'TypeScript', 'SQLite', 'PCAP'],
     github: 'https://github.com/rolan-r-n-r/NetPlus',
     articleUrl: 'https://dev.to/rolan_r_n_r/i-built-a-privacy-first-human-friendly-alternative-to-wireshark-in-rust-tauri-4p6i',
@@ -372,6 +877,48 @@ export const projectsData: Project[] = [
       impact: 'Released a packaged Windows installer featuring automated prerequisite setup, multi-format conversion, concurrent download queueing, and SponsorBlock integration.',
       learnings: 'Managing asynchronous child process execution for yt-dlp and FFmpeg in Rust required implementing strict process lifecycle cleanup. Implementing async IPC progress events prevented UI locking during long FFmpeg file-stitching operations.',
     },
+    meta: {
+      role: 'Creator & Systems Engineer',
+      platform: 'Windows Desktop (Rust + Tauri)',
+      delivery: 'Windows Installer (.exe) · Open Source',
+    },
+    overview: {
+      whatItDoes: 'Downloads up to 8K video, playlists, subtitles, and lossless audio natively on Windows without ads or URL tracking.',
+      primaryFunctionality: 'H.264/VP9/AV1 video, MP3/FLAC/WAV/Opus extraction, playlist batching, thumbnail embedding, cookie borrowing, and SponsorBlock.',
+      targetUsers: 'Desktop users seeking fast, ad-free, high-resolution local media archiving across YouTube, Vimeo, and SoundCloud.',
+      differentiator: 'Native Rust + Tauri v2 orchestrator with concurrent queueing, SponsorBlock filtering, and automated yt-dlp/FFmpeg setup.',
+    },
+    highlights: [
+      {
+        title: '8K Video & Lossless Audio',
+        description: 'Supports H.264, VP9, and AV1 video up to 8K plus MP3, FLAC, WAV, and Opus audio extraction.',
+        icon: 'zap',
+      },
+      {
+        title: 'Concurrent Queue & Playlists',
+        description: 'Runs concurrent downloads with per-job quality, codec, subtitle, and thumbnail metadata embedding.',
+        icon: 'layers',
+      },
+      {
+        title: 'Async Rust Process Control',
+        description: 'Orchestrates yt-dlp and FFmpeg child processes with clean lifecycle teardown and non-blocking IPC progress.',
+        icon: 'terminal',
+      },
+      {
+        title: 'SponsorBlock & Auto-Setup',
+        description: 'Filters SponsorBlock segments, supports cookie borrowing, and auto-provisions dependencies in a standalone .exe.',
+        icon: 'check',
+      },
+    ],
+    outcomes: [
+      { value: 'Up to 8K', label: 'H.264 / VP9 / AV1' },
+      { value: '4 Audio Formats', label: 'MP3 / FLAC / WAV / Opus' },
+      { value: 'Standalone .exe', label: 'Auto yt-dlp & FFmpeg' },
+    ],
+    learningsList: [
+      'Managing async yt-dlp and FFmpeg child processes in Rust requires strict lifecycle cleanup to prevent orphaned tasks.',
+      'Streaming async IPC progress events eliminated UI freezing during intensive FFmpeg file-stitching runs.',
+    ],
     technologies: ['Rust', 'Tauri', 'React', 'TypeScript', 'yt-dlp', 'FFmpeg'],
     github: 'https://github.com/rolan-r-n-r/YT_Download',
     download: 'https://github.com/rolan-r-n-r/YT_Download/releases/',

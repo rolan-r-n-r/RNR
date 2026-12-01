@@ -20,12 +20,18 @@ describe('projectsData', () => {
 
     for (const project of projectsData) {
       expect(project.github).toMatch(/^https:\/\//);
+      if (project.liveDemo) expect(project.liveDemo).toMatch(/^https:\/\//);
+      if (project.download) expect(project.download).toMatch(/^https:\/\//);
+      if (project.seoTitle) expect(project.seoTitle.length).toBeLessThanOrEqual(60);
+      if (project.seoDescription) expect(project.seoDescription.length).toBeLessThanOrEqual(160);
       expect(project.technologies.length).toBeGreaterThan(0);
       expect(project.caseStudy.problem.length).toBeGreaterThan(0);
       expect(project.caseStudy.solution.length).toBeGreaterThan(0);
       expect(project.caseStudy.impact.length).toBeGreaterThan(0);
       expect(project.caseStudy.learnings.length).toBeGreaterThan(0);
     }
+
+    expect(getProjectBySlug('buildwise-ai')?.liveDemo).toBe('https://buildwise-studio.vercel.app/');
   });
 
   it('gives every project a unique, URL-safe slug', () => {
