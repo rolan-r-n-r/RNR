@@ -1,101 +1,138 @@
-:root {
-  /* ── Single brand accent — electric blue. Used for ~5% of pixels only:
-     CTAs, links, focus rings, active states. No gradients, no glow. ── */
-  --accent-primary: #3b82f6;
-  --accent-subtle: rgba(59, 130, 246, 0.10);
-  --accent-border: rgba(59, 130, 246, 0.30);
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  /* Two accent steps for the two jobs white-on-blue can't share. Filled
-     buttons carry white text, so the fill steps down: #3b82f6 gives white only
-     3.7:1, #2563eb gives 5.2:1. Small accent text steps up instead: #3b82f6 is
-     3.1:1 on --bg-base and 3.4:1 on a raised surface, #7ab0fd clears 4.5:1 on
-     both. Accent borders and decorative fills keep --accent-primary. */
-  --accent-fill: #2563eb;
-  --accent-fill-hover: #1d4ed8;
-  --accent-fill-press: #1e40af;
-  --accent-text: #7ab0fd;
+  /* ── Palette Primitives: Industrial Editorial (Light) ─────────────────── */
+  --palette-arch-grey:       #E9EAE6;
+  --palette-porcelain:       #F4F4F0;
+  --palette-stone-recessed:  #DFE1DC;
+  --palette-deep-ink:        #171B20;
+  --palette-ink-secondary:   #3F4852;
+  /* Accessible muted ink (#525E69 gives ~5.4:1 on #E9EAE6 and ~4.9:1 on #DFE1DC) */
+  --palette-steel-ink:       #525E69;
+  --palette-signal-orange:   #D65A35;
+  /* Accessible orange ink (#A33B1C gives ~5.43:1 on #E9EAE6, ~4.98:1 on #DFE1DC, ~5.10:1 on #DCE4E8) */
+  --palette-signal-text:     #A33B1C;
+  --palette-signal-hover:    #BA4A28;
+  --palette-pale-blue:       #B8C6CD;
+  --palette-pale-blue-tint:  #DCE4E8;
+  --palette-graphite-border: #C8CBC6;
+  --palette-graphite-strong: #9FA5A0;
+  --palette-white:           #FFFFFF;
 
-  /* ── Cool-grey neutral ramp with a faint blue undertone (not pure zinc).
-     Names preserved (--dark-*) so no component needs renaming. ── */
-  --dark-50: #f7f8f8;
-  --dark-100: #eceef0;
-  --dark-200: #d3d6da;
-  --dark-300: #b3b7bd;
-  /* 400–700 are used for real text, so every step clears WCAG AA (4.5:1)
-     against --bg-base. Do not darken these without re-checking contrast. */
-  --dark-400: #9ba1aa;
-  --dark-500: #8f959e;
-  --dark-600: #858b95;
-  --dark-700: #7c828c;
-  --dark-800: #22252b;
-  --dark-900: #131519;
-  --dark-950: #0a0b0d;
+  /* ── Semantic Surfaces & Backgrounds ─────────────────────────────────── */
+  --bg-base:               var(--palette-arch-grey);
+  --bg-secondary:          var(--palette-stone-recessed);
+  --bg-raised:             var(--palette-porcelain);
+  --bg-overlay:            var(--palette-white);
+  --surface-elevated:      var(--palette-porcelain);
+  --surface-elevated-high: var(--palette-white);
+  --bg-blueprint:          var(--palette-pale-blue-tint);
+  --accent-surface:        #F1E3DE;
+  --bg-dark:               var(--palette-deep-ink);
+  --input-bg:              var(--palette-white);
+  --input-border:          #78807A;
+  --media-plate-bg:        var(--palette-white);
+  --nav-bg:                var(--palette-arch-grey);
+  --nav-scrolled-bg:       rgba(233, 234, 230, 0.94);
 
-  /* Semantic surface aliases for new work */
-  --bg-base: #0a0b0d;
-  --bg-raised: #101216;
-  --bg-overlay: #16181d;
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.12);
-  --scrim: rgba(0, 0, 0, 0.6); /* modal/overlay backdrop dim */
+  /* ── Semantic Text ───────────────────────────────────────────────────── */
+  --text-primary:       var(--palette-deep-ink);
+  --text-secondary:     var(--palette-ink-secondary);
+  --text-muted:         var(--palette-steel-ink);
+  --text-on-dark:       var(--palette-arch-grey);
+  --text-on-dark-muted: var(--palette-pale-blue);
 
-  /* ── Hairline ramp — the ONE source for every white-alpha divider/border
-     that used to be hand-written as rgba(255,255,255,0.0x) across pages.
-     Compose these instead of inlining an alpha. ── */
-  --hairline-faint:  rgba(255, 255, 255, 0.04);
-  --hairline:        rgba(255, 255, 255, 0.06);
-  --hairline-strong: rgba(255, 255, 255, 0.09);
-  --hairline-bright: rgba(255, 255, 255, 0.14);
-  --divider:         rgba(255, 255, 255, 0.05);
+  /* ── Semantic Accents (Signal Orange + Pale Blue Blueprint) ──────────── */
+  --accent-primary:       var(--palette-signal-orange);
+  --accent-text:          var(--palette-signal-text);
+  --accent-secondary:     var(--palette-pale-blue);
+  --accent-foreground:    var(--palette-white);
+  --accent-subtle:        rgba(214, 90, 53, 0.08);
+  --accent-subtle-strong: rgba(214, 90, 53, 0.14);
+  --accent-border:        rgba(214, 90, 53, 0.36);
 
-  --success: #3fb950;
-  --warning: #d29922;
-  --error: #f85149;
+  /* Primary CTA fill (Deep Ink button with Porcelain text) */
+  --cta-primary-bg:       var(--palette-deep-ink);
+  --cta-primary-hover:    #262D36;
+  --cta-primary-press:    #0E1115;
+  --cta-primary-fg:       var(--palette-porcelain);
 
-  /* Channel triplets — compose translucent semantic fills inline as
-     rgba(var(--error-rgb), <alpha>) instead of scattering raw rgba(). */
-  --success-rgb: 63, 185, 80;
-  --error-rgb:   248, 81, 73;
+  --accent-fill:          var(--cta-primary-bg);
+  --accent-fill-hover:    var(--cta-primary-hover);
+  --accent-fill-press:    var(--cta-primary-press);
 
-  --font-sans: 'Inter', 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  /* ── Borders & Drafting Rules ────────────────────────────────────────── */
+  --border-default:  var(--palette-graphite-border);
+  --border-subtle:   #D7DAD5;
+  --border-strong:   var(--palette-graphite-strong);
+  --hairline-faint:  #DCDED9;
+  --hairline:        #D2D5D0;
+  --hairline-strong: var(--palette-graphite-border);
+  --hairline-bright: var(--palette-graphite-strong);
+  --divider:         var(--palette-graphite-border);
+  --footer-border:   var(--palette-deep-ink);
+  --footer-divider:  rgba(233, 234, 230, 0.16);
 
-  --text-2xs:  0.6875rem;
-  --text-xs:   0.75rem;
-  --text-sm:   0.875rem;
-  --text-base: 1rem;
-  --text-lg:   1.125rem;
-  --text-xl:   1.25rem;
-  --text-2xl:  1.5rem;
-  --text-3xl:  1.875rem;
-  --text-4xl:  2.25rem;
-  --text-6xl:  3.75rem;
+  /* ── Interactive & Selection States ──────────────────────────────────── */
+  --hover-bg:     #E1E3DF;
+  --focus-ring:   var(--palette-signal-orange);
+  --scrim:        rgba(23, 27, 32, 0.56);
+  --selection-bg: var(--palette-signal-orange);
+  --selection-fg: var(--palette-white);
 
-  /* Letter-spacing scale — kills scattered raw em values. Tight for large
-     display headings, wide for uppercase micro-labels/eyebrows. */
+  /* ── Status Tokens (WCAG AA on #E9EAE6 & #F4F4F0) ────────────────────── */
+  --success:     #215E46;
+  --warning:     #8F5612;
+  --error:       #A62B2B;
+  --success-rgb: 33, 94, 70;
+  --warning-rgb: 143, 86, 18;
+  --error-rgb:   166, 43, 43;
+
+  /* ── Typography System ───────────────────────────────────────────────── */
+  --font-display: 'Anybody', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'Spline Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:    var(--font-body);
+  --font-mono:    'Recursive Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* Fluid Type Scale (max <= 2.5x min for WCAG 1.4.4 Resize Text) */
+  --text-2xs:     0.6875rem;
+  --text-xs:      0.75rem;
+  --text-sm:      0.875rem;
+  --text-base:    clamp(0.95rem, 0.92rem + 0.14vw, 1.02rem);
+  --text-lg:      clamp(1.0625rem, 1.01rem + 0.22vw, 1.1875rem);
+  --text-xl:      clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+  --text-2xl:     clamp(1.425rem, 1.2rem + 0.8vw, 1.85rem);
+  --text-3xl:     clamp(1.75rem, 1.35rem + 1.35vw, 2.45rem);
+  --text-4xl:     clamp(2.05rem, 1.45rem + 2vw, 3.1rem);
+  --text-6xl:     clamp(2.4rem, 1.35rem + 3.8vw, 4.95rem);
+  --text-display: var(--text-6xl);
+
+  /* Tracking Scale */
   --tracking-tighter: -0.03em;
   --tracking-tight:   -0.02em;
   --tracking-normal:  0;
-  --tracking-wide:    0.06em;
-  --tracking-wider:   0.1em;
-  --tracking-widest:  0.14em;
+  --tracking-wide:    0.04em;
+  --tracking-wider:   0.08em;
+  --tracking-widest:  0.12em;
 
-  /* Line-height scale — pairs with the tracking scale so no component hardcodes
-     a raw line-height. Tight for display headings, loose for body prose. */
-  --leading-none:    1.1;
-  --leading-tight:   1.25;
-  --leading-snug:    1.4;
+  /* Line-Height Scale */
+  --leading-none:    0.98;
+  --leading-tight:   1.14;
+  --leading-snug:    1.36;
   --leading-normal:  1.5;
-  --leading-relaxed: 1.6;
-  --leading-body:    1.75;
+  --leading-relaxed: 1.62;
+  --leading-body:    1.7;
   --leading-loose:   1.8;
 
+  /* Font Weights */
   --font-normal:    400;
   --font-medium:    500;
   --font-semibold:  600;
-  --font-bold:      700;
-  --font-extrabold: 800;
+  --font-bold:      600;
+  --font-extrabold: 700;
 
+  /* ── Spacing Scale ───────────────────────────────────────────────────── */
   --spacing-px: 1px;
   --spacing-1:  0.25rem;
   --spacing-2:  0.5rem;
@@ -113,119 +150,151 @@
   --spacing-24: 6rem;
   --spacing-32: 8rem;
 
-  /* ── Breakpoint convention ─────────────────────────────────────────────
-     New/redesigned code uses exactly THREE stops. Everything migrates onto
-     these; the fragmented 380/400/480/560/580/900/960/968 stops are retired.
-       640px  → phone ⇄ small tablet
-       768px  → tablet ⇄ small laptop (also nav desktop⇄mobile cutover)
-       1024px → laptop ⇄ desktop
-     ────────────────────────────────────────────────────────────────────── */
-  --breakpoint-xl:  1280px;
-
-  /* Shared content width — Navbar island, page Container, and Contact wrap
-     all resolve to the same measure so gutters line up across routes. */
-  --content-max: 1200px;
-
-  /* Section vertical rhythm — one value drives every Section's top/bottom
-     padding so page-to-page cadence is identical. */
+  /* ── Layout & Breakpoint Tokens ──────────────────────────────────────── */
+  --content-max:  1220px;
   --section-y:    var(--spacing-20);
   --section-y-sm: var(--spacing-12);
 
-  --shadow-sm:     0 1px 2px 0 rgba(0, 0, 0, 0.40);
-  --shadow-md:     0 4px 12px -2px rgba(0, 0, 0, 0.35);
-  --shadow-lg:     0 12px 32px -6px rgba(0, 0, 0, 0.45);
+  /* ── Industrial Precision Radii & Restrained Shadows ─────────────────── */
+  --shadow-sm: none;
+  --shadow-md: 0 2px 8px rgba(23, 27, 32, 0.05);
+  --shadow-lg: 0 12px 28px -8px rgba(23, 27, 32, 0.14);
 
-  --radius-sm:   0.25rem;
-  --radius-md:   0.5rem;
-  --radius-lg:   0.75rem;
-  --radius-xl:   1rem;
-  --radius-2xl:  1.5rem;
+  --radius-xs:  1px;
+  --radius-sm:  2px;
+  --radius-md:  3px;
+  --radius-lg:  4px;
+  --radius-xl:  4px;
+  --radius-2xl: 4px;
 
-  /* Blog post-row thumbnail — shared by BlogCard <img> and Blog skeleton so
-     the two can't drift out of sync. */
-  --blog-thumb-w: 100px;
-  --blog-thumb-h: 68px;
+  --blog-thumb-w: 144px;
+  --blog-thumb-h: 60px;
 
-  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* ── Motion Tokens ───────────────────────────────────────────────────── */
+  --transition-fast:   140ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* ── Surface recipe tokens ─────────────────────────────────────────────
-     Composite so an entire visual language swaps at the token layer, not
-     per component. Three elevation tiers, each consumed via the mixins in
-     styles/surfaces.ts:
-       surface  → cards / boxes
-       panel    → navbar, modals, large containers
-       control  → buttons, inputs, chips
-     Base values below = the current monochrome look. [data-theme="glass"]
-     redefines them further down. --*-highlight is an inset box-shadow that
-     composes after the drop shadow to add a top light-catch. ── */
-  --surface-bg:            var(--bg-raised);
-  --surface-bg-hover:      var(--bg-overlay);
-  --surface-border:        var(--border-subtle);
+  /* ── Composite Surface Recipes ───────────────────────────────────────── */
+  --surface-bg:            var(--palette-porcelain);
+  --surface-bg-hover:      var(--palette-white);
+  --surface-border:        var(--border-default);
   --surface-border-hover:  var(--border-strong);
-  --surface-shadow:        var(--shadow-md);
-  --surface-blur:          none;
+  --surface-shadow:        none;
   --surface-highlight:     inset 0 0 0 transparent;
 
-  --panel-bg:              var(--bg-overlay);
-  --panel-bg-hover:        var(--bg-overlay);
-  --panel-border:          var(--border-strong);
+  --panel-bg:              var(--palette-porcelain);
+  --panel-bg-hover:        var(--palette-white);
+  --panel-border:          var(--border-default);
   --panel-shadow:          var(--shadow-lg);
-  --panel-blur:            none;
   --panel-highlight:       inset 0 0 0 transparent;
 
-  --control-bg:            var(--dark-800);
-  --control-bg-hover:      var(--dark-700);
-  --control-border:        var(--border-subtle);
+  --control-bg:            var(--palette-porcelain);
+  --control-bg-hover:      var(--palette-pale-blue-tint);
+  --control-border:        var(--border-default);
   --control-border-hover:  var(--border-strong);
-  --control-shadow:        var(--shadow-sm);
-  --control-blur:          none;
+  --control-shadow:        none;
   --control-highlight:     inset 0 0 0 transparent;
 }
 
-/* ── Glassmorphism theme ──────────────────────────────────────────────────
-   Translucent fills + backdrop blur + hairline borders + top light-catch.
-   Background is nudged darker so the glass fills read against it. Blur
-   strength decreases down the tiers to bound GPU cost (no strong blur
-   nested inside strong blur). ── */
-[data-theme="glass"] {
-  --bg-base:   #070809;
+/* ══════════════════════════════════════════════════════════════════════════ */
+/* MIDNIGHT INDUSTRIAL DARK THEME                                             */
+/* Graphite layered surfaces + Warm Ivory ink + Muted Signal Orange           */
+/* ══════════════════════════════════════════════════════════════════════════ */
 
-  --surface-bg:            rgba(255, 255, 255, 0.045);
-  --surface-bg-hover:      rgba(255, 255, 255, 0.075);
-  --surface-border:        rgba(255, 255, 255, 0.09);
-  --surface-border-hover:  rgba(255, 255, 255, 0.16);
-  --surface-shadow:        0 8px 32px rgba(0, 0, 0, 0.36);
-  --surface-blur:          blur(20px) saturate(140%);
-  --surface-highlight:     inset 0 1px 0 rgba(255, 255, 255, 0.10);
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-  --panel-bg:              rgba(16, 18, 22, 0.55);
-  --panel-bg-hover:        rgba(16, 18, 22, 0.70);
-  --panel-border:          rgba(255, 255, 255, 0.10);
-  --panel-shadow:          0 12px 40px rgba(0, 0, 0, 0.45);
-  --panel-blur:            blur(28px) saturate(150%);
-  --panel-highlight:       inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  /* ── Semantic Surfaces & Tonal Depth ─────────────────────────────────── */
+  --bg-base:               #15191B;
+  --bg-secondary:          #1B2124;
+  --bg-raised:             #22292C;
+  --bg-overlay:            #293135;
+  --surface-elevated:      #22292C;
+  --surface-elevated-high: #293135;
+  --bg-blueprint:          #263137;
+  --accent-surface:        #302522;
+  --bg-dark:               #101315;
+  --input-bg:              #1C2326;
+  --input-border:          #68777C;
+  --media-plate-bg:        #E2E2DC;
+  --nav-bg:                #15191B;
+  --nav-scrolled-bg:       rgba(21, 25, 27, 0.94);
 
-  --control-bg:            rgba(255, 255, 255, 0.06);
-  --control-bg-hover:      rgba(255, 255, 255, 0.10);
-  --control-border:        rgba(255, 255, 255, 0.10);
-  --control-border-hover:  rgba(255, 255, 255, 0.20);
-  --control-shadow:        0 2px 10px rgba(0, 0, 0, 0.28);
-  --control-blur:          blur(12px) saturate(130%);
-  --control-highlight:     inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
+  /* ── Semantic Text (WCAG AA across #15191B – #293135) ─────────────────── */
+  --text-primary:       #E9E8E2;
+  --text-secondary:     #A1AAA9;
+  /* #8E9A9B preserves slate #788384 hue while staying >= 4.7:1 even on #293135 */
+  --text-muted:         #8E9A9B;
+  --text-on-dark:       #E9E8E2;
+  --text-on-dark-muted: #91A1A8;
 
-/* Accessibility: users who ask for less transparency get opaque surfaces
-   and no blur, while keeping the same borders/shadows/layout. */
-@media (prefers-reduced-transparency: reduce) {
-  [data-theme="glass"] {
-    --surface-bg:  var(--bg-raised);
-    --panel-bg:    var(--bg-overlay);
-    --control-bg:  var(--dark-800);
-    --surface-blur: none;
-    --panel-blur:   none;
-    --control-blur: none;
-  }
+  /* ── Semantic Accents (Restrained Signal Orange + Slate Blue) ────────── */
+  --accent-primary:       #E17A55;
+  /* #E5835F gives > 4.8:1 even on #293135 hover surface */
+  --accent-text:          #E5835F;
+  --accent-secondary:     #91A1A8;
+  --accent-foreground:    #15191B;
+  --accent-subtle:        #302522;
+  --accent-subtle-strong: rgba(225, 122, 85, 0.24);
+  --accent-border:        rgba(225, 122, 85, 0.42);
+
+  /* Primary CTA fill (Warm Ivory button with Deep Ink text) */
+  --cta-primary-bg:       #E9E8E2;
+  --cta-primary-hover:    #FFFFFF;
+  --cta-primary-press:    #D2D1CA;
+  --cta-primary-fg:       #171B20;
+
+  --accent-fill:          var(--cta-primary-bg);
+  --accent-fill-hover:    var(--cta-primary-hover);
+  --accent-fill-press:    var(--cta-primary-press);
+
+  /* ── Borders & Drafting Rules ────────────────────────────────────────── */
+  --border-default:  #343D40;
+  --border-subtle:   #293134;
+  --border-strong:   #4B575B;
+  --hairline-faint:  #232A2D;
+  --hairline:        #293134;
+  --hairline-strong: #343D40;
+  --hairline-bright: #4B575B;
+  --divider:         #343D40;
+  --footer-border:   #343D40;
+  --footer-divider:  rgba(233, 232, 226, 0.14);
+
+  /* ── Interactive & Selection States ──────────────────────────────────── */
+  --hover-bg:     #293135;
+  --focus-ring:   #E17A55;
+  --scrim:        rgba(10, 12, 14, 0.72);
+  --selection-bg: #E17A55;
+  --selection-fg: #15191B;
+
+  /* ── Status Tokens (WCAG AA on #15191B – #293135) ────────────────────── */
+  --success:     #5CC298;
+  --warning:     #E5A93B;
+  --error:       #F28B82;
+  --success-rgb: 92, 194, 152;
+  --warning-rgb: 229, 169, 59;
+  --error-rgb:   242, 139, 130;
+
+  /* ── Restrained Shadows ──────────────────────────────────────────────── */
+  --shadow-sm: none;
+  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 14px 32px -8px rgba(0, 0, 0, 0.50);
+
+  /* ── Composite Surface Recipes ───────────────────────────────────────── */
+  --surface-bg:            #22292C;
+  --surface-bg-hover:      #293135;
+  --surface-border:        var(--border-default);
+  --surface-border-hover:  var(--border-strong);
+
+  --panel-bg:              #22292C;
+  --panel-bg-hover:        #293135;
+  --panel-border:          var(--border-default);
+  --panel-shadow:          var(--shadow-lg);
+
+  --control-bg:            #22292C;
+  --control-bg-hover:      #293135;
+  --control-border:        var(--border-default);
+  --control-border-hover:  var(--border-strong);
 }
 
 *, *::before, *::after {
@@ -236,62 +305,79 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Smooth scoped transition applied only briefly during active theme toggling */
+html.theme-switching body,
+html.theme-switching header,
+html.theme-switching footer,
+html.theme-switching main,
+html.theme-switching section,
+html.theme-switching article,
+html.theme-switching aside,
+html.theme-switching nav,
+html.theme-switching button,
+html.theme-switching a,
+html.theme-switching input,
+html.theme-switching textarea,
+html.theme-switching figure,
+html.theme-switching dl,
+html.theme-switching div {
+  transition-property: background-color, color, border-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --nav-height: 62px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-height: 66px;
+  }
+}
+
 html {
-  /* No global `scroll-behavior: smooth`: it also animates wheel and keyboard
-     scrolling, which makes the page feel stuck under main-thread work. Route
-     changes ask for smooth scrolling explicitly instead. */
   font-size: 16px;
-  /* `clip` trims horizontal bleed without turning the root into a scroll
-     container — `hidden` here can swallow wheel/touch scrolling. */
   overflow-x: clip;
-  scroll-padding-top: 80px;
+  scroll-padding-top: calc(var(--nav-height) + var(--spacing-5));
   scrollbar-gutter: stable;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-size-adjust: from-font;
   background: var(--bg-base);
-  color: var(--dark-100);
-  line-height: 1.6;
+  color: var(--text-primary);
+  line-height: var(--leading-relaxed);
   overflow-x: clip;
   min-height: 100vh;
   position: relative;
   -webkit-overflow-scrolling: touch;
+  caret-color: var(--accent-primary);
 }
 
 #root {
-  /* `100%`, not `100vw`: viewport units include the scrollbar, which used to
-     push the page ~15px wider than the window on desktop. */
   max-width: 100%;
 }
 
-/* Flat base — no ambient colored glow. A near-invisible top vignette adds
-   depth without the "AI portfolio" wash. */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.015) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-
+/* Custom scrollbar themed to active background & Signal Orange */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--dark-900); }
-::-webkit-scrollbar-thumb { background: var(--dark-600); border-radius: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-xs);
+  border: 2px solid var(--bg-base);
+}
 ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.28);
-  color: var(--dark-50);
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -300,37 +386,40 @@ body::before {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-weight: var(--font-bold);
-  line-height: 1.1;
-  color: var(--dark-50);
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-weight: var(--font-semibold);
+  font-stretch: 102%;
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
-h1 { font-size: var(--text-6xl); font-weight: var(--font-extrabold); }
-h2 { font-size: var(--text-4xl); font-weight: var(--font-bold); color: var(--dark-100); }
-h3 { font-size: var(--text-2xl); font-weight: var(--font-semibold); color: var(--dark-200); }
+h1 { font-size: var(--text-display); line-height: var(--leading-none); }
+h2 { font-size: var(--text-4xl); }
+h3 { font-size: var(--text-2xl); }
 
 p {
-  color: var(--dark-300);
-  line-height: 1.7;
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
   text-wrap: pretty;
 }
 
 a {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   text-decoration: none;
-  transition: var(--transition-fast);
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
 }
 
-a:hover { color: var(--dark-200); }
+a:hover { color: var(--text-primary); }
 
 button {
   cursor: pointer;
   border: none;
   background: transparent;
   font-family: inherit;
-  transition: var(--transition-normal);
+  transition: var(--transition-fast);
 }
 
 button:disabled {
@@ -340,23 +429,17 @@ button:disabled {
 
 input, textarea {
   font-family: inherit;
-  border: 1px solid var(--control-border);
-  background: var(--control-bg);
-  color: var(--dark-100);
-  border-radius: var(--radius-md);
+  font-size: max(1rem, 1em);
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
   padding: var(--spacing-3) var(--spacing-4);
-  transition: var(--transition-normal);
-  backdrop-filter: var(--control-blur);
-  -webkit-backdrop-filter: var(--control-blur);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  input, textarea { background: var(--dark-900); }
+  transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 input:focus, textarea:focus {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 1px var(--accent-primary);
 }
 
 img {
@@ -381,6 +464,7 @@ img {
   *, *::before, *::after {
     animation-duration: 0.001s !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
     scroll-behavior: auto !important;
   }
 }

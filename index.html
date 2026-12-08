@@ -1,41 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="glass">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#070809" />
+    <meta name="theme-color" content="#E9EAE6" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Rolan Lobo" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <meta name="google-site-verification" content="BMHKQxsBW7s7l3Gt1ZZQVThuHZXcOylqxF3ktxdaMh4" />
     <meta name="msvalidate.01" content="F4905437E7C6EE0E43C7F93C18D926FC" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://dev.to" />
     <link rel="dns-prefetch" href="https://media.dev.to" />
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    />
 
     <style>
       *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
       body {
-        font-family: 'Inter', 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        background-color: #070809;
-        color: #eceef0;
+        font-family: 'Spline Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #E9EAE6;
+        color: #171B20;
+      }
+      html[data-theme="dark"] body {
+        background-color: #15191B;
+        color: #E9E8E2;
       }
       html, body { overflow-x: clip; }
       #root { min-height: 100vh; max-width: 100%; }
     </style>
+
+    <script src="/theme-init.js"></script>
 
     <!-- No static title element here: the page component owns the document
          title (see components/SEO.tsx). A placeholder would survive as a
