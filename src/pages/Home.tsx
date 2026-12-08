@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 import { m, Variants } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Container, Button, SectionHeading, TechPill } from '../components/layout/primitives';
+import { Container, Button, SectionHeading, RegisterRow } from '../components/layout/primitives';
 import SEO from '../components/SEO';
 import { projectsData, PROJECT_CATEGORIES, projectPath } from '../data/projects';
 import type { Project } from '../data/projects';
-import { glassSurface } from '../styles/surfaces';
-import DecryptText from '../components/DecryptText';
-import { CategoryIcon, ArrowUpRightSVG } from '../components/icons';
+import { ArrowRightSVG } from '../components/icons';
 import { useDevtoPosts } from '../hooks/useDevtoPosts';
 import { BLOG_INTRO, CODING_START_YEAR, OG_IMAGE, SITE_URL } from '../utils/site';
 import { ROUTES } from '../utils/routes';
@@ -23,612 +21,673 @@ const profileImage450 = '/images/Home_dp_450.avif';
 const profileImage300 = '/images/Home_dp_300.avif';
 const profileImage150 = '/images/Home_dp_150.avif';
 
-/* ─── Hero ────────────────────────────────────────────────────────────────── */
-
-/* Navbar-clearance offset for the hero top padding (fixed header height). */
-const HERO_TOP = 'calc(var(--spacing-32) + var(--spacing-px) * 2)'; /* 130px */
+/* ─── Hero: Swiss Architectural Grid ──────────────────────────────────────── */
 
 const HeroSection = styled.section`
-  min-height: 100svh;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  padding-top: ${HERO_TOP};
-  padding-bottom: ${HERO_TOP};
+  padding-top: calc(var(--nav-height) + var(--spacing-8));
+  padding-bottom: var(--spacing-14);
 
-  @media (min-width: 1024px) and (max-width: 1280px) {
+  @media (max-width: 768px) {
+    padding-top: calc(var(--nav-height) + var(--spacing-6));
     padding-bottom: var(--spacing-10);
-  }
-
-  @media (max-width: 1024px) {
-    display: block;
-    min-height: 0;
-    min-height: unset;
-    max-height: none;
-    height: auto;
-    padding-top: calc(var(--spacing-24) + var(--spacing-6)); /* 120px */
-    padding-bottom: var(--spacing-4);
-    overflow-x: clip;
-  }
-
-  @media (max-width: 640px) {
-    padding-top: calc(var(--spacing-24) + var(--spacing-1)); /* 100px */
   }
 `;
 
-const HeroContent = styled(Container)`
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: var(--spacing-12);
-  align-items: start;
-  z-index: 2;
-  position: relative;
-  width: 100%;
+const StatementBlock = styled(m.div)`
+  padding-bottom: var(--spacing-8);
 
-  @media (min-width: 968px) and (max-width: 1280px) {
-    gap: var(--spacing-8);
-    grid-template-columns: 1.3fr 0.7fr;
-  }
-
-  @media (max-width: 968px) {
-    display: flex;
-    flex-direction: column-reverse;
-    text-align: center;
-    gap: var(--spacing-6);
-    padding-bottom: var(--spacing-8);
-  }
-
-  @media (max-width: 640px) {
-    gap: var(--spacing-4);
+  @media (max-width: 768px) {
     padding-bottom: var(--spacing-6);
   }
 `;
 
-const TextContent = styled(m.div)`
+const Headline = styled.h1`
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 1.25rem + 4vw, 5.15rem);
+  font-weight: var(--font-semibold);
+  font-stretch: 105%;
+  line-height: 0.98;
+  letter-spacing: var(--tracking-tighter);
+  color: var(--text-primary);
+
+  span {
+    display: block;
+    margin-top: var(--spacing-2);
+    font-size: 0.72em;
+    font-weight: var(--font-medium);
+    font-stretch: 94%;
+    color: var(--text-muted);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+`;
+
+/* Lower asymmetric 3-part hero matrix: Brief + Portrait Plate + Spec Ledger */
+const HeroMatrix = styled(m.div)`
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(240px, 0.82fr) minmax(210px, 0.72fr);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const BriefCell = styled.div`
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-8) 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  overflow: hidden;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  min-width: 0;
 
-  @media (max-width: 968px) {
-    align-items: center;
+  @media (max-width: 1024px) {
+    grid-column: 1 / -1;
+    padding: var(--spacing-6) 0;
+    border-bottom: 1px solid var(--border-default);
   }
 `;
 
-const ProfileImageContainer = styled(m.div)`
-  width: 100%;
-  max-width: 460px;
-  aspect-ratio: 1;
-  position: relative;
-  margin: 0 auto;
-  /* Text column top-aligns; centre the portrait against it so it doesn't
-     float against the nav with dead space below. */
-  align-self: center;
-  transform: translateY(-14px);
-
-  /* Accent frame — L-brackets on the top-left + bottom-right corners only.
-     Deliberate asymmetry that echoes the mono micro-label system. */
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    border: 1.5px solid var(--accent-primary);
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  &::before {
-    top: -10px;
-    left: -10px;
-    border-right: none;
-    border-bottom: none;
-    border-top-left-radius: 5px;
-  }
-
-  &::after {
-    bottom: -10px;
-    right: -10px;
-    border-left: none;
-    border-top: none;
-    border-bottom-right-radius: 5px;
-  }
-
-  @media (min-width: 968px) and (max-width: 1280px) {
-    max-width: 340px;
-    transform: translateY(-8px);
-  }
-
-  @media (max-width: 968px) {
-    width: 240px;
-    margin-bottom: var(--spacing-2);
-    transform: none; /* recentre when stacked */
-  }
-
-  @media (max-width: 480px) { width: 200px; }
+const Subheadline = styled.p`
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 48ch;
 `;
 
-/* Mono coordinate ticks that sit against the accent corners. */
-const FrameTag = styled.span`
-  position: absolute;
+const ActionsGroup = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+`;
+
+const CTAContainer = styled.div`
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+  flex-wrap: wrap;
+
+  @media (min-width: 1025px) and (max-width: 1480px) {
+    > a, > div > a {
+      padding-left: var(--spacing-4);
+      padding-right: var(--spacing-4);
+    }
+  }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    gap: var(--spacing-3);
+
+    > a, > button, > div {
+      flex: 1 1 auto;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+`;
+
+const AvailabilityLine = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  opacity: 0.9;
-  pointer-events: none;
-  z-index: 3;
-  white-space: nowrap;
-
-  @media (max-width: 480px) { display: none; }
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 `;
 
-const FrameTagTL = styled(FrameTag)`
-  top: -9px;
-  left: 26px;
+const StatusSquare = styled.span`
+  width: 6px;
+  height: 6px;
+  background: var(--accent-primary);
+  flex-shrink: 0;
 `;
 
-const FrameTagBR = styled(FrameTag)`
-  bottom: -9px;
-  right: 26px;
+/* Integrated Portrait Plate */
+const PortraitCell = styled.figure`
+  margin: 0;
+  padding: var(--spacing-6);
+  border-left: 1px solid var(--border-default);
+  border-right: 1px solid var(--border-default);
+  background: var(--bg-raised);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+
+  @media (max-width: 1024px) {
+    border-left: none;
+    padding: var(--spacing-6) var(--spacing-6) var(--spacing-6) 0;
+    background: transparent;
+  }
+
+  @media (max-width: 640px) {
+    order: -1;
+    border-right: none;
+    border-bottom: 1px solid var(--border-default);
+    padding: var(--spacing-5) 0;
+  }
 `;
 
-const StylizedImage = styled.div`
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+const PortraitViewport = styled.div`
   position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
-    pointer-events: none;
-    z-index: 2;
+  @media (max-width: 640px) {
+    max-width: 240px;
   }
 `;
 
 const ProfileLayer = styled.div<{ $visible: boolean }>`
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: ${props => props.$visible ? 1 : 0};
-  pointer-events: ${props => props.$visible ? 'auto' : 'none'};
-  transition: opacity 0.3s ease;
-  z-index: 1;
+  opacity: ${props => (props.$visible ? 1 : 0)};
+  pointer-events: ${props => (props.$visible ? 'auto' : 'none')};
+  transition: opacity var(--transition-fast);
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  &:hover img { transform: scale(1.04); }
+  &:hover img {
+    transform: scale(1.025);
+  }
 `;
 
 const ResumePreviewLayer = styled.div<{ $visible: boolean }>`
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: ${props => props.$visible ? 1 : 0};
-  pointer-events: ${props => props.$visible ? 'auto' : 'none'};
-  transition: opacity 0.3s ease;
-  z-index: 1;
-`;
-
-const ResumePreviewContainer = styled.div`
-  width: 100%;
-  height: 100%;
+  opacity: ${props => (props.$visible ? 1 : 0)};
+  pointer-events: ${props => (props.$visible ? 'auto' : 'none')};
+  transition: opacity var(--transition-fast);
+  background: var(--bg-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background: var(--bg-overlay);
-  padding: 20px;
+  padding: var(--spacing-4);
 
   img {
     max-width: 100%;
-    max-height: 100%;
+    max-height: 84%;
     object-fit: contain;
-    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
   }
 `;
 
-const ResumeHintText = styled.div`
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+const ResumeHintText = styled.span`
+  margin-top: var(--spacing-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   color: var(--accent-text);
-  font-size: 12px;
-  text-align: center;
-  background: rgba(0, 0, 0, 0.8);
-  padding: 10px 18px;
-  border-radius: var(--radius-lg);
-  z-index: 10;
-  border: 1px solid var(--accent-border);
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  pointer-events: none;
-  white-space: nowrap;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
 `;
 
-const RolePill = styled(m.div)`
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  padding: var(--spacing-2) var(--spacing-5);
-  background: var(--accent-subtle);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-lg);
-  margin-bottom: var(--spacing-4);
-
-  @media (min-width: 968px) and (max-width: 1280px) {
-    margin-bottom: var(--spacing-3);
-  }
-`;
-
-const RoleText = styled.span`
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  color: var(--accent-text);
-  letter-spacing: 0.03em;
-`;
-
-const Headline = styled(m.h1)`
-  font-size: clamp(2rem, 4.5vw, 4.5rem);
-  font-weight: var(--font-extrabold);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  margin-bottom: var(--spacing-5);
-  color: var(--dark-50);
-
-  @media (min-width: 968px) and (max-width: 1280px) {
-    font-size: clamp(2rem, 3.8vw, 3.5rem);
-    margin-bottom: var(--spacing-4);
-  }
-
-  /* Second line uses the neutral hierarchy — dimmed, not gradient-filled.
-     Emphasis comes from weight + color contrast, not a colored gradient. */
-  span {
-    color: var(--dark-400);
-    font-weight: var(--font-bold);
-  }
-`;
-
-const Subheadline = styled(m.p)`
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-  color: var(--dark-400);
-  line-height: 1.7;
-  max-width: 520px;
-  margin-bottom: var(--spacing-8);
-
-  @media (min-width: 968px) and (max-width: 1280px) {
-    font-size: 1rem;
-    line-height: 1.65;
-    margin-bottom: var(--spacing-8);
-    max-width: 480px;
-  }
-
-  @media (max-width: 968px) {
-    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
-    max-width: 100%;
-    margin-bottom: var(--spacing-8);
-    padding: 0 var(--spacing-2);
-  }
-
-  @media (max-width: 480px) {
-    font-size: 0.95rem;
-    margin-bottom: var(--spacing-6);
-    padding: 0;
-  }
-`;
-
-const CTAContainer = styled(m.div)`
+const PortraitCaption = styled.figcaption`
   display: flex;
+  justify-content: space-between;
   gap: var(--spacing-3);
-  align-items: center;
-  flex-wrap: wrap;
-  align-content: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
 
-  @media (max-width: 968px) {
-    justify-content: center;
-    align-content: center;
-  }
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-    width: 100%;
-    gap: var(--spacing-3);
-
-    > a, > button, > div {
-      width: 100%;
-      text-align: center;
-      justify-content: center;
-    }
-  }
+  span:first-child { color: var(--text-primary); }
 `;
 
-const dotPulse = keyframes`
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50%       { transform: scale(2.2); opacity: 0; }
-`;
-
-const StatusDot = styled.span`
-  position: relative;
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--success);
-    border-radius: 50%;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    background: rgba(34, 197, 94, 0.4);
-    border-radius: 50%;
-    animation: ${dotPulse} 2.4s ease-in-out infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &::after { animation: none; }
-  }
-`;
-
-const AvailabilityBadge = styled(m.div)`
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  font-size: var(--text-sm);
-  color: var(--dark-400);
-  font-weight: var(--font-medium);
-  margin-top: var(--spacing-6);
-  overflow: hidden;
-  padding: 2px 0;
-
-  @media (min-width: 968px) and (max-width: 1280px) {
-    margin-top: var(--spacing-6);
-    font-size: var(--text-xs);
-  }
-
-  @media (max-width: 968px) {
-    justify-content: center;
-    margin-top: var(--spacing-6);
-  }
-
-  @media (max-width: 480px) { font-size: var(--text-xs); }
-`;
-
-/* ─── Stats bar ───────────────────────────────────────────────────────────── */
-
-const StatsBar = styled(m.div)`
-  ${glassSurface}
-  border-radius: var(--radius-2xl);
-  position: relative;
-  max-width: 100%;
-  margin: var(--spacing-12) auto 0;
-  padding: var(--spacing-5) var(--spacing-6);
-  z-index: 10;
-
-  @media (max-width: 640px) {
-    margin-top: var(--spacing-10);
-    padding: var(--spacing-4) var(--spacing-3);
-  }
-`;
-
-const StatsContent = styled(Container)`
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  gap: var(--spacing-8);
-
-  @media (max-width: 768px) { gap: var(--spacing-6); }
-
-  @media (max-width: 640px) {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-4);
-    text-align: center;
-  }
-
-  @media (max-width: 480px) { gap: var(--spacing-3); }
-`;
-
-const StatItem = styled.div`
+/* Vertical Specification Ledger (Statistics) */
+const LedgerCell = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-1);
-  min-width: 100px;
+
+  @media (max-width: 1024px) {
+    padding-left: var(--spacing-6);
+  }
 
   @media (max-width: 640px) {
-    min-width: 0;
-    width: 100%;
+    padding-left: 0;
+    border-bottom: 1px solid var(--border-default);
   }
 `;
 
-/* The hero stats are numbers, not section headings — keeping them out of the
-   heading outline stops assistive tech announcing a skipped level. */
-const StatValue = styled.span`
-  font-size: var(--text-4xl);
-  font-weight: var(--font-bold);
-  color: var(--dark-100);
-  line-height: 1;
-  white-space: nowrap;
+const LedgerRow = styled.div`
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding: var(--spacing-5) 0 var(--spacing-5) var(--spacing-6);
 
-  @media (max-width: 768px) { font-size: var(--text-3xl); }
-  @media (max-width: 640px) { font-size: var(--text-2xl); }
+  & + & {
+    border-top: 1px solid var(--border-default);
+  }
+
+  @media (max-width: 1024px) {
+    padding: var(--spacing-5) 0;
+  }
+`;
+
+const StatValue = styled.span`
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-3xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+
+  em {
+    font-style: normal;
+    color: var(--accent-primary);
+  }
 `;
 
 const StatLabel = styled.span`
-  font-size: var(--text-sm);
-  color: var(--dark-400);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-
-  @media (max-width: 768px) { font-size: var(--text-xs); letter-spacing: var(--tracking-wide); }
-  @media (max-width: 640px) { font-size: var(--text-2xs); letter-spacing: var(--tracking-wide); white-space: normal; }
+  letter-spacing: var(--tracking-wider);
+  text-align: right;
 `;
 
-/* ─── Featured projects strip ─────────────────────────────────────────────── */
+/* ─── Selected Work: Variable 3-Tier Modular Grid ─────────────────────────── */
 
 const FeaturedSection = styled.section`
-  padding: var(--spacing-20) 0;
+  padding: var(--section-y) 0;
 
-  @media (max-width: 768px) { padding: var(--spacing-16) 0; }
+  @media (max-width: 768px) { padding: var(--section-y-sm) 0; }
 `;
 
 const SectionLink = styled(Link)`
-  font-size: var(--text-sm);
-  color: var(--dark-400);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-primary);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  padding: var(--spacing-1) 0;
+  min-height: 36px;
   transition: color var(--transition-fast);
 
   &:hover { color: var(--accent-text); }
 `;
 
-const FeaturedGrid = styled.div`
+/* Tier 1: Flagship Project with Pale Blue Blueprint Spec Column */
+const FlagshipCard = styled(Link)`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-4);
+  grid-template-columns: 220px minmax(0, 1fr) 360px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-default);
+  text-decoration: none;
+  margin-bottom: var(--spacing-8);
+  transition: border-color var(--transition-fast);
+
+  &:hover {
+    border-color: var(--text-primary);
+  }
+
+  &:hover .flagship-title { color: var(--accent-text); }
+  &:hover .flagship-arrow { transform: translateX(3px); color: var(--accent-primary); }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
-    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-6);
   }
 `;
 
-const FeaturedCard = styled(Link)`
-  ${glassSurface}
+const FlagshipSpecPane = styled.div`
+  background: var(--bg-blueprint);
+  border-right: 1px solid var(--border-default);
   padding: var(--spacing-6);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-3);
-  transition: border-color 0.25s ease, background 0.25s ease;
-  text-decoration: none;
+  justify-content: space-between;
+  gap: var(--spacing-4);
 
-  &:hover {
-    border-color: var(--accent-border);
-    background: var(--bg-overlay);
+  @media (max-width: 1024px) {
+    grid-column: 1 / -1;
+    border-right: none;
+    border-bottom: 1px solid var(--border-default);
+    flex-direction: row;
+    align-items: center;
+    padding: var(--spacing-4) var(--spacing-6);
+  }
+
+  @media (max-width: 640px) {
+    padding: var(--spacing-4) var(--spacing-5);
   }
 `;
 
-const FeaturedCardHeader = styled.div`
+const FlagshipIndex = styled.span`
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent-text);
+`;
+
+const FlagshipCategory = styled.span`
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+`;
+
+const FlagshipBody = styled.div`
+  padding: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  min-width: 0;
+
+  @media (max-width: 640px) {
+    padding: var(--spacing-5);
+  }
+`;
+
+const FlagshipTitle = styled.h3`
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  transition: color var(--transition-fast);
+`;
+
+const FlagshipDesc = styled.p`
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 52ch;
+`;
+
+const FlagshipMetaRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--hairline);
+`;
+
+const TechLine = styled.span`
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+`;
+
+const ActionCue = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--accent-text);
+
+  .flagship-arrow {
+    display: inline-flex;
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+`;
+
+const FlagshipVisual = styled.div<{ $contain?: boolean }>`
+  border-left: 1px solid var(--border-default);
+  background: ${props => (props.$contain ? 'var(--media-plate-bg)' : 'var(--bg-secondary)')};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: ${props => (props.$contain ? 'var(--spacing-6)' : '0')};
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: ${props => (props.$contain ? 'contain' : 'cover')};
+    mix-blend-mode: ${props => (props.$contain ? 'multiply' : 'normal')};
+  }
+
+  @media (max-width: 768px) {
+    order: -1;
+    border-left: none;
+    border-bottom: 1px solid var(--border-default);
+    aspect-ratio: 16 / 9;
+  }
+`;
+
+/* Tier 2: Paired 2-Column Illustrated Projects */
+const PairGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const PairItem = styled(Link)`
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-8) 0;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+
+  & + & {
+    border-left: 1px solid var(--border-default);
+    padding: var(--spacing-8) 0 var(--spacing-8) var(--spacing-8);
+  }
+
+  &:hover .pair-title { color: var(--accent-text); }
+  &:hover .pair-arrow { color: var(--accent-primary); transform: translateX(3px); }
+
+  @media (max-width: 768px) {
+    padding: var(--spacing-6) 0;
+
+    & + & {
+      border-left: none;
+      border-top: 1px solid var(--border-default);
+      padding: var(--spacing-6) 0;
+    }
+  }
+`;
+
+const PairMedia = styled.div<{ $contain?: boolean }>`
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-default);
+  background: ${props => (props.$contain ? 'var(--media-plate-bg)' : 'var(--bg-raised)')};
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: ${props => (props.$contain ? 'var(--spacing-5)' : '0')};
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: ${props => (props.$contain ? 'contain' : 'cover')};
+    mix-blend-mode: ${props => (props.$contain ? 'multiply' : 'normal')};
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ${PairItem}:hover & img { transform: scale(1.02); }
+`;
+
+const PairHeader = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-3);
-`;
-
-const FeaturedCardMeta = styled.div`
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-`;
-
-const FeaturedCardCategory = styled.span`
-  font-size: 0.7rem;
-  font-weight: var(--font-medium);
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--dark-500);
+  color: var(--text-muted);
+
+  span:first-child { color: var(--accent-text); }
 `;
 
-const FeaturedCardIcon = styled.span`
-  font-size: 1.1rem;
-  line-height: 1;
-`;
-
-const FeaturedCardTitle = styled.h3`
-  font-size: var(--text-lg);
+const PairTitle = styled.h3`
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
   font-weight: var(--font-semibold);
-  color: var(--dark-100);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  transition: color var(--transition-fast);
 `;
 
-const FeaturedCardDescription = styled.p`
+const PairDesc = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-400);
-  line-height: 1.65;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 52ch;
 `;
 
-const FeaturedCardTech = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
-  margin-top: auto;
-`;
+/* Tier 3: Three-Column Typographic Specification Strip */
+const TrioGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-default);
 
-const ArrowIcon = styled.span`
-  font-size: var(--text-lg);
-  color: var(--dark-600);
-  transition: color 0.2s ease, transform 0.2s ease;
-  flex-shrink: 0;
-
-  ${FeaturedCard}:hover & {
-    color: var(--accent-primary);
-    transform: translate(2px, -2px);
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
   }
 `;
 
-/* ─── Blog section ────────────────────────────────────────────────────────── */
+const TrioItem = styled(Link)`
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  padding: var(--spacing-7) var(--spacing-6) var(--spacing-7) 0;
+  text-decoration: none;
 
-const BlogSection = styled.section`
-  padding: var(--spacing-20) 0;
-  position: relative;
+  & + & {
+    border-left: 1px solid var(--border-default);
+    padding: var(--spacing-7) var(--spacing-6);
+  }
 
-  @media (max-width: 1024px) { padding: var(--section-y-sm) 0; }
-  @media (max-width: 640px)  { padding: var(--section-y-sm) 0; }
+  &:last-child {
+    padding-right: 0;
+  }
+
+  &:hover .trio-title { color: var(--accent-text); }
+  &:hover .trio-arrow { color: var(--accent-primary); transform: translateX(3px); }
+
+  @media (max-width: 900px) {
+    padding: var(--spacing-6) 0;
+
+    & + & {
+      border-left: none;
+      border-top: 1px solid var(--border-default);
+      padding: var(--spacing-6) 0;
+    }
+  }
 `;
 
-const BlogSubtitle = styled(m.p)`
+const TrioTop = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+
+  span:first-child { color: var(--accent-text); }
+`;
+
+const TrioTitle = styled.h3`
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  transition: color var(--transition-fast);
+`;
+
+const TrioDesc = styled.p`
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+`;
+
+const TrioBottom = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-2);
+`;
+
+/* ─── Technical Writing Band (Recessed Architectural Stone) ────────────────── */
+
+const BlogSection = styled.section`
+  padding: var(--section-y) 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-default);
+
+  @media (max-width: 768px) { padding: var(--section-y-sm) 0; }
+`;
+
+const BlogSectionHeading = styled(SectionHeading)`
+  margin-bottom: var(--spacing-4);
+`;
+
+const BlogSubtitle = styled.p`
   font-size: var(--text-base);
-  color: var(--dark-400);
-  max-width: 60ch;
-  margin: 0 0 var(--spacing-10);
+  color: var(--text-secondary);
+  max-width: 58ch;
+  margin: 0 0 var(--spacing-8);
+
+  @media (min-width: 769px) {
+    margin-left: calc(200px + var(--spacing-6));
+  }
 `;
 
 const BlogList = styled.div`
   display: flex;
   flex-direction: column;
   margin-bottom: var(--spacing-10);
+  border-top: 1px solid var(--border-default);
 `;
 
-const ViewAllButton = styled(Button)`
-  margin: 0 auto;
-  display: block;
+const BlogActions = styled.div`
+  display: flex;
+  justify-content: flex-start;
 `;
 
 /* ─── Animation variants ──────────────────────────────────────────────────── */
@@ -637,20 +696,29 @@ const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.07, delayChildren: 0.1 }
-  }
+    transition: { staggerChildren: 0.05, delayChildren: 0.04 },
+  },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { type: 'spring', stiffness: 50, damping: 20 }
-  }
+    transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 /* ─── Component ───────────────────────────────────────────────────────────── */
+
+const HOME_FEATURED_SLUGS = [
+  'buildwise-ai',
+  'invisiovault-web',
+  'bar-desktop',
+  'bar-web',
+  'sortify',
+  'netplus',
+] as const;
 
 const Home: React.FC = () => {
   const [showResumePreview, setShowResumePreview] = useState(false);
@@ -662,21 +730,25 @@ const Home: React.FC = () => {
     if (previewing) setHasRequestedPreview(true);
   };
 
-  /* Keep the Home showcase grid symmetrical (6 cards = 3x2); /projects displays all featured work. */
-  const featuredProjects = projectsData.filter((p: Project) => p.featured).slice(0, 6);
+  const featuredProjects = HOME_FEATURED_SLUGS
+    .map(slug => projectsData.find((p: Project) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p));
+  const flagshipProject = featuredProjects[0];
+  const pairProjects = featuredProjects.slice(1, 3);
+  const trioProjects = featuredProjects.slice(3, 6);
+
   const yearsBuilding = new Date().getFullYear() - CODING_START_YEAR;
   const platformCount = PROJECT_CATEGORIES.length - 1;
 
   return (
     <>
       <SEO
-        title="Rolan Lobo — Software, Rust & Security Developer"
-        description="Portfolio of Rolan Lobo — software developer building Rust & Tauri desktop apps, AES-256 privacy tools, and AI-assisted planning systems. Open to remote roles."
+        title="Rolan Lobo — Full-Stack, Systems & Security Developer"
+        description="Full-stack web platforms, Rust & Tauri systems, applied AI tools, and security-first software — local when privacy matters, cloud when scale makes sense."
         image={OG_IMAGE}
         url={`${SITE_URL}/`}
       />
 
-      {/* Preload the LCP hero image on the home route. */}
       <Helmet>
         <link
           rel="preload"
@@ -684,109 +756,106 @@ const Home: React.FC = () => {
           type="image/avif"
           href="/images/Home_dp_450.avif"
           imageSrcSet={`${profileImage150} 150w, ${profileImage300} 300w, ${profileImage450} 450w, ${profileImage600} 600w, ${profileImage900} 900w, ${profileImage} 1673w`}
-          imageSizes="(max-width: 968px) 280px, 450px"
+          imageSizes="(max-width: 640px) 240px, 340px"
           fetchPriority="high"
         />
       </Helmet>
 
       <HeroSection>
-        <HeroContent
-          as={m.div}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <TextContent>
-            <RolePill variants={itemVariants}>
-              <RoleText>Software Developer · Privacy, Systems &amp; AI Tools</RoleText>
-            </RolePill>
+        <Container>
+          <m.div variants={containerVariants} initial="hidden" animate="visible">
+            <RegisterRow variants={itemVariants}>
+              <span>Rolan Lobo</span>
+              <span>Full-Stack · Systems · Security · AI</span>
+              <span>Karnataka, IN</span>
+            </RegisterRow>
 
-            <Headline variants={itemVariants}>
-              I ship secure software.<br />
-              <span>Web · Desktop · Mobile.</span>
-            </Headline>
+            <StatementBlock variants={itemVariants}>
+              <Headline>
+                I ship secure software.
+                <span>Web · Desktop · Mobile.</span>
+              </Headline>
+            </StatementBlock>
 
-            <Subheadline variants={itemVariants}>
-              I build software that doesn't overshare — file encryption tools, zero-knowledge sharing
-              platforms, privacy-first desktop apps, and AI-assisted planning engines like BuildWise
-              AI. Web, Windows and Android, with security at every layer.
-            </Subheadline>
+            <HeroMatrix variants={itemVariants}>
+              <BriefCell>
+                <Subheadline>
+                  I build software engineered for real constraints — full-stack web platforms, Rust &amp;
+                  Tauri desktop systems, applied AI engines like BuildWise AI, and zero-knowledge
+                  privacy tools. Built for ownership, deployed locally or in the cloud.
+                </Subheadline>
 
-            <CTAContainer variants={itemVariants}>
-              <Button as={Link} to={ROUTES.PROJECTS} $variant="primary" $size="md">
-                Explore My Work
-              </Button>
-              <Button as={Link} to={ROUTES.CONTACT} $variant="secondary" $size="md">
-                Start a Conversation
-              </Button>
-              {/* Preview reveals smoothly on hover (mouse) or when the download control
-                  inside receives focus (keyboard). */}
-              <ResumeDownload
-                variant="outline"
-                size="md"
-                showTooltip={false}
-                onPreviewChange={handlePreviewChange}
-              />
-            </CTAContainer>
+                <ActionsGroup>
+                  <CTAContainer>
+                    <Button as={Link} to={ROUTES.PROJECTS} $variant="primary" $size="md">
+                      Explore My Work
+                    </Button>
+                    <Button as={Link} to={ROUTES.CONTACT} $variant="secondary" $size="md">
+                      Start a Conversation
+                    </Button>
+                    <ResumeDownload
+                      variant="outline"
+                      size="md"
+                      showTooltip={false}
+                      onPreviewChange={handlePreviewChange}
+                    />
+                  </CTAContainer>
 
-            <AvailabilityBadge variants={itemVariants}>
-              <StatusDot aria-hidden="true" />
-              <span>Open to new projects · Remote-friendly · Replies within 24h</span>
-            </AvailabilityBadge>
-          </TextContent>
+                  <AvailabilityLine>
+                    <StatusSquare aria-hidden="true" />
+                    <span>Open to new projects · Remote-friendly · Replies within 24h</span>
+                  </AvailabilityLine>
+                </ActionsGroup>
+              </BriefCell>
 
-          <ProfileImageContainer variants={itemVariants}>
-            <FrameTagTL aria-hidden="true">0x00</FrameTagTL>
-            <FrameTagBR aria-hidden="true">EOF</FrameTagBR>
-            <StylizedImage>
-              <ProfileLayer $visible={!showResumePreview}>
-                <img
-                  src={profileImage450}
-                  srcSet={`${profileImage150} 150w, ${profileImage300} 300w, ${profileImage450} 450w, ${profileImage600} 600w, ${profileImage900} 900w, ${profileImage} 1673w`}
-                  sizes="(max-width: 968px) 280px, 450px"
-                  alt="Rolan Lobo — Software Developer"
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="sync"
-                  width={450}
-                  height={450}
-                />
-              </ProfileLayer>
-              <ResumePreviewLayer $visible={showResumePreview} aria-hidden={!showResumePreview}>
-                <ResumePreviewContainer>
-                  {hasRequestedPreview && (
-                    <img src="/Resume_preview.avif" alt="Resume Preview" loading="lazy" decoding="async" />
-                  )}
-                </ResumePreviewContainer>
-                <ResumeHintText>Click button to download full resume</ResumeHintText>
-              </ResumePreviewLayer>
-            </StylizedImage>
-          </ProfileImageContainer>
-        </HeroContent>
+              <PortraitCell>
+                <PortraitViewport>
+                  <ProfileLayer $visible={!showResumePreview}>
+                    <img
+                      src={profileImage450}
+                      srcSet={`${profileImage150} 150w, ${profileImage300} 300w, ${profileImage450} 450w, ${profileImage600} 600w, ${profileImage900} 900w, ${profileImage} 1673w`}
+                      sizes="(max-width: 640px) 240px, 340px"
+                      alt="Rolan Lobo — Software Developer"
+                      fetchPriority="high"
+                      loading="eager"
+                      decoding="sync"
+                      width={450}
+                      height={450}
+                    />
+                  </ProfileLayer>
+                  <ResumePreviewLayer $visible={showResumePreview} aria-hidden={!showResumePreview}>
+                    {hasRequestedPreview && (
+                      <img src="/RolanLobo_Resume.avif" alt="Resume Preview" loading="lazy" decoding="async" />
+                    )}
+                    <ResumeHintText>Click button to download PDF</ResumeHintText>
+                  </ResumePreviewLayer>
+                </PortraitViewport>
+                <PortraitCaption>
+                  <span>{showResumePreview ? 'Resume Preview' : 'Portrait'}</span>
+                  <span>{showResumePreview ? 'PDF · 1 Page' : 'Rolan Lobo'}</span>
+                </PortraitCaption>
+              </PortraitCell>
 
-        <StatsBar
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-        >
-          <StatsContent>
-            <StatItem>
-              <StatValue>{projectsData.length}</StatValue>
-              <StatLabel>Products Shipped</StatLabel>
-            </StatItem>
-            <StatItem>
-              <StatValue>{yearsBuilding}+</StatValue>
-              <StatLabel>Years Building</StatLabel>
-            </StatItem>
-            <StatItem>
-              <StatValue>{platformCount}</StatValue>
-              <StatLabel>Platforms</StatLabel>
-            </StatItem>
-          </StatsContent>
-        </StatsBar>
+              <LedgerCell>
+                <LedgerRow>
+                  <StatValue>{projectsData.length}</StatValue>
+                  <StatLabel>Products Shipped</StatLabel>
+                </LedgerRow>
+                <LedgerRow>
+                  <StatValue>{yearsBuilding}<em>+</em></StatValue>
+                  <StatLabel>Years Building</StatLabel>
+                </LedgerRow>
+                <LedgerRow>
+                  <StatValue>{platformCount}</StatValue>
+                  <StatLabel>Platforms</StatLabel>
+                </LedgerRow>
+              </LedgerCell>
+            </HeroMatrix>
+          </m.div>
+        </Container>
       </HeroSection>
 
-      {/* Featured Projects */}
+      {/* Selected Work — 3-tier asymmetric architectural grid */}
       {featuredProjects.length > 0 && (
         <FeaturedSection>
           <Container>
@@ -796,74 +865,130 @@ const Home: React.FC = () => {
               aside={<SectionLink to={ROUTES.PROJECTS}>View all projects →</SectionLink>}
             />
 
-            <FeaturedGrid>
-              {featuredProjects.map((project: Project, index: number) => (
-                <m.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.08 }}
-                >
-                  <FeaturedCard to={projectPath(project.slug)}>
-                    <FeaturedCardHeader>
-                      <FeaturedCardMeta>
-                        <FeaturedCardIcon aria-hidden="true">
-                        <CategoryIcon category={project.category} />
-                      </FeaturedCardIcon>
-                        <FeaturedCardCategory>{project.category}</FeaturedCardCategory>
-                      </FeaturedCardMeta>
-                      <ArrowIcon aria-hidden="true">
-                        <ArrowUpRightSVG size={18} />
-                      </ArrowIcon>
-                    </FeaturedCardHeader>
+            {flagshipProject && (
+              <FlagshipCard to={projectPath(flagshipProject.slug)}>
+                <FlagshipSpecPane>
+                  <FlagshipIndex>01 / Flagship</FlagshipIndex>
+                  <FlagshipCategory>{flagshipProject.category}</FlagshipCategory>
+                </FlagshipSpecPane>
 
-                    <FeaturedCardTitle>
-                      <DecryptText text={project.title} />
-                    </FeaturedCardTitle>
-                    <FeaturedCardDescription>{project.description}</FeaturedCardDescription>
+                <FlagshipBody>
+                  <div>
+                    <FlagshipTitle className="flagship-title">{flagshipProject.title}</FlagshipTitle>
+                    <FlagshipDesc style={{ marginTop: 'var(--spacing-3)' }}>
+                      {flagshipProject.description}
+                    </FlagshipDesc>
+                  </div>
 
-                    <FeaturedCardTech>
-                      {project.technologies.slice(0, 4).map((tech: string) => (
-                        <TechPill key={tech}>{tech}</TechPill>
-                      ))}
-                    </FeaturedCardTech>
-                  </FeaturedCard>
-                </m.div>
-              ))}
-            </FeaturedGrid>
+                  <FlagshipMetaRow>
+                    <TechLine>{flagshipProject.technologies.slice(0, 4).join(' · ')}</TechLine>
+                    <ActionCue>
+                      Case study
+                      <span className="flagship-arrow" aria-hidden="true">
+                        <ArrowRightSVG size={15} />
+                      </span>
+                    </ActionCue>
+                  </FlagshipMetaRow>
+                </FlagshipBody>
+
+                {flagshipProject.image && (
+                  <FlagshipVisual $contain={flagshipProject.imageFit === 'contain'}>
+                    <img
+                      src={flagshipProject.image}
+                      srcSet={flagshipProject.imageSrcSet}
+                      sizes="(max-width: 768px) 100vw, 360px"
+                      alt={flagshipProject.title}
+                      width={flagshipProject.imageWidth}
+                      height={flagshipProject.imageHeight}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </FlagshipVisual>
+                )}
+              </FlagshipCard>
+            )}
+
+            {pairProjects.length > 0 && (
+              <PairGrid>
+                {pairProjects.map((project, idx) => (
+                  <PairItem key={project.id} to={projectPath(project.slug)}>
+                    {project.image && (
+                      <PairMedia $contain={project.imageFit === 'contain'}>
+                        <img
+                          src={project.image}
+                          srcSet={project.imageSrcSet}
+                          sizes="(max-width: 768px) 100vw, 540px"
+                          alt={project.title}
+                          width={project.imageWidth}
+                          height={project.imageHeight}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </PairMedia>
+                    )}
+                    <PairHeader>
+                      <span>0{idx + 2}</span>
+                      <span>{project.category}</span>
+                    </PairHeader>
+                    <PairTitle className="pair-title">{project.title}</PairTitle>
+                    <PairDesc>{project.description}</PairDesc>
+                    <TrioBottom>
+                      <TechLine>{project.technologies.slice(0, 3).join(' · ')}</TechLine>
+                      <span className="pair-arrow" aria-hidden="true" style={{ display: 'inline-flex' }}>
+                        <ArrowRightSVG size={16} />
+                      </span>
+                    </TrioBottom>
+                  </PairItem>
+                ))}
+              </PairGrid>
+            )}
+
+            {trioProjects.length > 0 && (
+              <TrioGrid>
+                {trioProjects.map((project, idx) => (
+                  <TrioItem key={project.id} to={projectPath(project.slug)}>
+                    <TrioTop>
+                      <span>0{idx + 4}</span>
+                      <span>{project.category}</span>
+                    </TrioTop>
+                    <TrioTitle className="trio-title">{project.title}</TrioTitle>
+                    <TrioDesc>{project.description}</TrioDesc>
+                    <TrioBottom>
+                      <TechLine>{project.technologies.slice(0, 3).join(' · ')}</TechLine>
+                      <span className="trio-arrow" aria-hidden="true" style={{ display: 'inline-flex' }}>
+                        <ArrowRightSVG size={15} />
+                      </span>
+                    </TrioBottom>
+                  </TrioItem>
+                ))}
+              </TrioGrid>
+            )}
           </Container>
         </FeaturedSection>
       )}
 
-      {/* Blog */}
+      {/* Technical Writing */}
       {!loadingBlog && !blogError && blogPosts.length > 0 && (
         <BlogSection>
           <Container>
-            <SectionHeading label="Writing" title="Technical Writing" />
-            <BlogSubtitle
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              {BLOG_INTRO}
-            </BlogSubtitle>
+            <BlogSectionHeading
+              label="Writing"
+              title="Technical Writing"
+              aside={<SectionLink to={ROUTES.BLOG}>All articles →</SectionLink>}
+            />
+            <BlogSubtitle>{BLOG_INTRO}</BlogSubtitle>
 
             <BlogList>
-              {blogPosts.map((post, index) => (
-                <m.div
-                  key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                >
-                  <BlogCard post={post} />
-                </m.div>
+              {blogPosts.map((post) => (
+                <BlogCard key={post.id} post={post} />
               ))}
             </BlogList>
 
-            <ViewAllButton as={Link} to={ROUTES.BLOG} $variant="outline" $size="md">
-              Read My Technical Writing →
-            </ViewAllButton>
+            <BlogActions>
+              <Button as={Link} to={ROUTES.BLOG} $variant="outline" $size="md">
+                Read My Technical Writing →
+              </Button>
+            </BlogActions>
           </Container>
         </BlogSection>
       )}
