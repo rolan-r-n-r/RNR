@@ -31,23 +31,22 @@ const RippleSpinner = styled.div<{ size?: 'sm' | 'md' | 'lg' }>`
 
 const ripple = keyframes`
   0% {
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
+    transform: scale(0);
     opacity: 1;
   }
   100% {
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    transform: scale(1);
     opacity: 0;
   }
 `;
 
 const RippleElement = styled.div<{ $delay: number }>`
   position: absolute;
+  inset: 0;
+  transform: scale(0);
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
   border: 1.5px solid var(--accent-primary);
   border-radius: var(--radius-xs);
   animation: ${ripple} 1.1s cubic-bezier(0, 0.2, 0.8, 1) infinite;
