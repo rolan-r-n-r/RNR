@@ -9,12 +9,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What services does Rolan Lobo offer?',
     answer:
-      'Full-stack web development, desktop application development with Rust and Tauri, Android apps with Flutter, security engineering (AES-256 encryption, zero-knowledge design, steganography), and AI-assisted planning tools.',
+      'Full-stack web platforms and REST/WebSocket APIs (Python, React, Node.js), native desktop systems (Rust and Tauri), Android apps (Flutter), security engineering (AES-256-GCM encryption, zero-knowledge relay design, steganography), and applied AI tools.',
   },
   {
     question: 'What technologies does Rolan specialize in?',
     answer:
-      'React, TypeScript, Python, FastAPI, Flask, Rust, Tauri, Node.js, SQLite, Flutter, and modern web standards. Security work covers AES-256, ECDH key exchange, and offline-first architecture.',
+      'React, TypeScript, Python, FastAPI, Flask, Node.js, Rust, Tauri, SQLite, Flutter, and CI/CD deployment across Vercel, Netlify, and Render. Security work spans AES-256-GCM, ECDH key exchange, PBKDF2, and local-first architecture.',
   },
   {
     question: 'Is Rolan available for freelance projects?',
@@ -29,6 +29,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What sets Rolan's work apart?",
     answer:
-      'Every project starts from a real constraint: files that must vanish, packets that must stay local, or a building site that must be assessed without paid APIs. Case studies on the work page explain the trade-offs, not just the stack.',
+      'Every project starts from a real constraint: local when privacy matters, cloud when scale or collaboration makes sense. Case studies on the work page document the architectural trade-offs, not just the stack.',
   },
 ];

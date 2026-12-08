@@ -28,7 +28,7 @@ const PERSON_LD = JSON.stringify({
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/images/Home_dp_600.avif`,
   sameAs: SOCIAL_PROFILE_URLS,
-  jobTitle: 'Software Developer',
+  jobTitle: 'Full-Stack, Systems & Security Software Developer',
   worksFor: { '@type': 'Organization', name: 'Freelance' },
   address: {
     '@type': 'PostalAddress',
@@ -44,21 +44,29 @@ const PERSON_LD = JSON.stringify({
     'Python',
     'Flask',
     'FastAPI',
+    'REST APIs',
     'Rust',
     'Tauri',
     'SQLite',
     'WebSockets',
+    'Full-Stack Development',
     'Desktop Applications',
     'Web Development',
+    'Cloud Deployment',
+    'CI/CD',
+    'GitHub Actions',
     'Android Development',
     'Flutter',
     'Software Engineering',
+    'Local-First Software',
     'Cybersecurity',
     'Data Encryption',
     'AES-256',
     'ECDH Key Exchange',
+    'PBKDF2',
     'Zero-Knowledge Architecture',
     'Steganography',
+    'Content Security Policy',
     'Network Protocol Analysis',
     'AI-Assisted Planning',
   ],
@@ -68,7 +76,7 @@ const WEBSITE_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
-  name: 'Rolan Lobo — Developer & Builder',
+  name: 'Rolan Lobo — Full-Stack, Systems & Security',
   alternateName: ['Rolan RNR', SITE_NAME, 'RNR'],
   url: `${SITE_URL}/`,
   author: { '@id': PERSON_ID },
@@ -89,7 +97,7 @@ interface SEOProps {
 }
 
 const DEFAULT_KEYWORDS =
-  'Rolan Lobo, Rolan RNR, Software Developer, Security Engineer, Freelance Developer, React Developer, Python Developer, Rust Developer, FastAPI Developer, AES-256 Encryption, Steganography, InvisioVault, BAR, NetPlus, BuildWise AI, Karnataka, India';
+  'Rolan Lobo, Rolan RNR, Full-Stack Developer, Systems Engineer, Security Engineer, Python Developer, React Developer, TypeScript, Rust, Tauri, FastAPI, Flask, Local-First Software, AES-256, BuildWise AI, NetPlus, BAR, InvisioVault, Karnataka, India';
 
 const SEO: React.FC<SEOProps> = ({
   title = SITE_TITLE,
@@ -103,7 +111,7 @@ const SEO: React.FC<SEOProps> = ({
   tags,
   noIndex = false,
 }) => {
-  const siteName = 'Rolan Lobo — Developer & Builder';
+  const siteName = 'Rolan Lobo — Full-Stack, Systems & Security';
 
   return (
     <Helmet>

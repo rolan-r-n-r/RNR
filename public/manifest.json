@@ -1,7 +1,7 @@
 {
   "short_name": "Rolan",
   "name": "Rolan Lobo — Portfolio",
-  "description": "Rolan Lobo — software developer building privacy-first, systems, and AI-assisted planning software.",
+  "description": "Rolan Lobo — Full-Stack, Systems & Security Software Developer building web apps, Rust/Tauri systems, applied AI tools, and privacy-first software.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -22,6 +22,6 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#070809",
-  "background_color": "#070809"
+  "theme_color": "#E9EAE6",
+  "background_color": "#E9EAE6"
 }
