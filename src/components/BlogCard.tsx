@@ -3,23 +3,18 @@ import styled from 'styled-components';
 import { BlogPost, formatPostDate } from '../utils/devto';
 import { ArrowUpRightSVG } from './icons';
 
-
-
 const Article = styled.article`
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
   gap: var(--spacing-6);
   padding: var(--spacing-6) 0;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--border-default);
   cursor: pointer;
-  transition: none;
+  transition: border-color var(--transition-fast);
 
-  &:last-child { border-bottom: none; }
-
-  &:hover .post-title { color: var(--dark-50); }
-  &:hover .post-arrow { color: var(--accent-primary); transform: translate(2px, -2px); }
-  &:hover .post-thumb img { filter: brightness(0.9); }
+  &:hover .post-title { color: var(--accent-text); }
+  &:hover .post-arrow { color: var(--accent-text); transform: translate(2px, -2px); }
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
@@ -30,7 +25,7 @@ const Article = styled.article`
 const PostLeft = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-3);
+  gap: var(--spacing-2);
   min-width: 0;
 `;
 
@@ -42,42 +37,45 @@ const PostMeta = styled.div`
 `;
 
 const PostDate = styled.time`
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   font-family: var(--font-mono);
-  color: var(--dark-500);
+  color: var(--text-muted);
   letter-spacing: var(--tracking-wide);
 `;
 
-const MetaDot = styled.span`
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--dark-600);
+const MetaMark = styled.span`
+  width: 4px;
+  height: 4px;
+  background: var(--border-strong);
   flex-shrink: 0;
 `;
 
 const PostTag = styled.span`
-  font-size: var(--text-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-medium);
-  color: var(--dark-500);
+  color: var(--accent-text);
   letter-spacing: var(--tracking-wide);
 `;
 
 const PostTitle = styled.h3`
-  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
   font-weight: var(--font-semibold);
-  color: var(--dark-100);
-  line-height: 1.35;
+  font-stretch: 98%;
+  color: var(--text-primary);
+  line-height: 1.2;
   letter-spacing: var(--tracking-tight);
-  transition: color 0.18s ease;
+  transition: color var(--transition-fast);
 
-  @media (max-width: 640px) { font-size: var(--text-base); }
+  @media (max-width: 640px) { font-size: var(--text-xl); }
 `;
 
 const PostExcerpt = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-400);
-  line-height: 1.65;
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 64ch;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -95,15 +93,17 @@ const PostRight = styled.div`
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
   }
 `;
 
 const PostThumb = styled.div`
   width: var(--blog-thumb-w);
   height: var(--blog-thumb-h);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
   overflow: hidden;
-  background: var(--dark-900);
+  background: var(--surface-bg);
   flex-shrink: 0;
 
   img {
@@ -111,45 +111,45 @@ const PostThumb = styled.div`
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: brightness(0.95);
-    transition: filter 0.25s ease;
   }
 
-  @media (max-width: 640px) { width: 80px; height: 54px; }
+  @media (max-width: 640px) { width: 124px; height: 52px; }
 `;
 
 const PostArrow = styled.span`
-  font-size: var(--text-base);
-  color: var(--dark-500);
-  transition: color 0.18s ease, transform 0.18s ease;
-  display: block;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-flex;
 `;
-
-/* ─── Component ───────────────────────────────────────────────────────────── */
 
 interface BlogCardProps {
   post: BlogPost;
   headingAs?: 'h2' | 'h3';
+  activeTag?: string | null;
 }
 
-const BlogCard: React.FC<BlogCardProps> = ({ post, headingAs = 'h3' }) => {
+const BlogCard: React.FC<BlogCardProps> = ({ post, headingAs = 'h3', activeTag }) => {
   const formattedDate = formatPostDate(post.publishedAt);
-  const primaryTag = post.tags?.[0];
+  const rawTags = post.tags ?? [];
+  const orderedTags = activeTag
+    ? [
+        ...rawTags.filter(t => t.name === activeTag),
+        ...rawTags.filter(t => t.name !== activeTag),
+      ]
+    : rawTags;
+  const displayTags = orderedTags.slice(0, 2);
 
   return (
-    /* No aria-label here: the card's own text (title, summary, date) is the
-       link's accessible name. A label that omits the visible text fails
-       label-content-name-mismatch. */
     <Article as="a" href={post.url} target="_blank" rel="noopener noreferrer">
       <PostLeft>
         <PostMeta>
           <PostDate dateTime={post.publishedAt}>{formattedDate}</PostDate>
-          {primaryTag && (
-            <>
-              <MetaDot aria-hidden="true" />
-              <PostTag>#{primaryTag.name}</PostTag>
-            </>
-          )}
+          {displayTags.map(tag => (
+            <React.Fragment key={tag.name}>
+              <MetaMark aria-hidden="true" />
+              <PostTag>#{tag.name}</PostTag>
+            </React.Fragment>
+          ))}
         </PostMeta>
 
         <PostTitle as={headingAs} className="post-title">{post.title}</PostTitle>
@@ -163,11 +163,9 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, headingAs = 'h3' }) => {
             <img
               src={post.coverImage.url}
               alt=""
-              width={100}
-              height={68}
-              loading="lazy"
-              decoding="async"
-              crossOrigin="anonymous"
+              width={144}
+              height={60}
+              decoding="sync"
               referrerPolicy="no-referrer"
             />
           </PostThumb>

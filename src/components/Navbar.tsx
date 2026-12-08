@@ -3,127 +3,167 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 import { m, AnimatePresence } from 'framer-motion';
-import { glassPanel } from '../styles/surfaces';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useBackgroundInert } from '../hooks/useBackgroundInert';
 import { NAV } from '../utils/site';
 import { normalizeRoutePath } from '../utils/routes';
+import ThemeSwitcher from './ThemeSwitcher';
 
-const FixedContainer = styled.div`
+const HeaderShell = styled.header<{ $scrolled: boolean }>`
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  /* Raised above MobileMenu (1100) so the toggle child stays tappable over the open menu. */
   z-index: 1200;
-  padding: var(--spacing-4);
-  pointer-events: none;
-  display: flex;
-  justify-content: center;
-
-  @media (max-width: 768px) {
-    padding: 0;
-  }
+  background: ${props => (props.$scrolled ? 'var(--nav-scrolled-bg)' : 'var(--nav-bg)')};
+  border-bottom: 1px solid var(--border-default);
+  transition: background var(--transition-fast);
 `;
 
-const NavbarIsland = styled(m.nav)<{ $scrolled: boolean }>`
-  ${glassPanel}
-  pointer-events: auto;
-  width: 100%;
-  max-width: 1200px;
-  padding: var(--spacing-3) var(--spacing-6);
+const HeaderInner = styled.nav`
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+  height: var(--nav-height);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+
+  @media (min-width: 640px)  { padding: 0 var(--spacing-6); }
+  @media (min-width: 1024px) { padding: 0 var(--spacing-8); }
+`;
+
+const BrandZone = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-
-  @media (min-width: 769px) {
-    margin-top: ${props => props.$scrolled ? 'var(--spacing-2)' : 'var(--spacing-4)'};
-    background: ${props => props.$scrolled ? 'var(--panel-bg-hover)' : 'var(--panel-bg)'};
-    min-width: 600px;
-  }
-
-  @media (max-width: 768px) {
-    border-radius: 0;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    padding: var(--spacing-3) var(--spacing-4);
-  }
+  gap: var(--spacing-4);
+  min-width: 0;
 `;
 
 const Logo = styled(Link)`
-  font-size: var(--text-lg);
-  font-weight: var(--font-extrabold);
-  color: var(--dark-100);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--font-bold);
+  font-stretch: 106%;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
   text-decoration: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
+  min-height: 44px;
   z-index: 10;
-  position: relative;
 
-  span {
-    color: var(--dark-50);
+  &:hover { color: var(--text-primary); }
+`;
+
+const LogoMark = styled.span`
+  width: 7px;
+  height: 7px;
+  background: var(--accent-primary);
+  display: inline-block;
+  flex-shrink: 0;
+`;
+
+const BrandMeta = styled.span`
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-left: var(--spacing-4);
+  border-left: 1px solid var(--border-default);
+  white-space: nowrap;
+
+  @media (max-width: 900px) {
+    display: none;
   }
 `;
 
 const NavLinks = styled.div`
   display: flex;
+  align-items: stretch;
   gap: var(--spacing-1);
-  position: relative;
-  background: var(--hairline-faint);
-  padding: var(--spacing-1);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--divider);
 
   @media (max-width: 768px) {
     display: none;
   }
 `;
 
-const NavItem = styled(Link)<{ $active: boolean }>`
-  position: relative;
-  padding: var(--spacing-2) var(--spacing-4);
-  min-height: 40px;
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  color: ${props => props.$active ? 'var(--accent-text)' : 'var(--dark-400)'};
-  text-decoration: none;
-  transition: color 0.3s ease;
-  z-index: 1;
-  border-radius: var(--radius-md);
+const HeaderControls = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  gap: var(--spacing-4);
 
-  &:hover {
-    color: var(--dark-100);
+  @media (max-width: 768px) {
+    gap: var(--spacing-2);
+    align-items: center;
   }
 `;
 
-const ActivePill = styled(m.div)`
+const NavItemWrap = styled.div`
+  position: relative;
+  display: flex;
+  align-items: stretch;
+`;
+
+const NavItem = styled(Link)<{ $active: boolean }>`
+  position: relative;
+  padding: 0 var(--spacing-3);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: ${props => (props.$active ? 'var(--font-medium)' : 'var(--font-normal)')};
+  color: ${props => (props.$active ? 'var(--text-primary)' : 'var(--text-secondary)')};
+  text-decoration: none;
+  transition: color var(--transition-fast), background var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover {
+    color: var(--text-primary);
+    background: var(--hover-bg);
+  }
+`;
+
+const NavIndex = styled.span<{ $active: boolean }>`
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-wide);
+  color: ${props => (props.$active ? 'var(--accent-text)' : 'var(--text-muted)')};
+`;
+
+const ActiveBar = styled(m.span)`
   position: absolute;
-  inset: 0;
-  border-radius: var(--radius-md);
-  background: var(--hairline-strong);
-  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent-primary);
 `;
 
 const MobileToggle = styled.button`
   display: none;
-  background: none;
-  border: none;
-  color: var(--dark-100);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
   padding: var(--spacing-2);
   min-width: 44px;
   min-height: 44px;
+  align-self: center;
   cursor: pointer;
   z-index: 20;
-  font-size: var(--text-2xl);
   align-items: center;
   justify-content: center;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+
+  &:hover {
+    background: var(--bg-raised);
+    border-color: var(--border-default);
+  }
 
   @media (max-width: 768px) {
     display: inline-flex;
@@ -132,37 +172,92 @@ const MobileToggle = styled.button`
 
 const MobileMenu = styled(m.div)`
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--dark-950);
-  /* Sits above page content but just below the nav island (z:1200) so the
-     logo + toggle stay visible/tappable over the open menu. */
+  inset: 0;
+  background: var(--bg-base);
   z-index: 1100;
-  /* Top pad clears the fixed nav island so the first link isn't hidden. */
-  padding: var(--spacing-20) var(--spacing-6) var(--spacing-6);
+  padding: calc(var(--nav-height) + var(--spacing-8)) var(--spacing-5) var(--spacing-8);
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+`;
+
+const MobileLink = styled(Link)<{ $active: boolean }>`
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: ${props => (props.$active ? 'var(--text-primary)' : 'var(--text-secondary)')};
+  text-decoration: none;
+  padding: var(--spacing-4) 0;
+  border-bottom: 1px solid var(--border-default);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  min-height: 60px;
+  transition: color var(--transition-fast);
+
+  &:hover,
+  &:active {
+    color: var(--accent-text);
+  }
+`;
+
+const MobileLinkLeft = styled.span`
+  display: inline-flex;
+  align-items: baseline;
   gap: var(--spacing-4);
 `;
 
-const MobileLink = styled(Link)`
-  font-size: var(--text-2xl);
-  font-weight: var(--font-bold);
-  color: var(--dark-200);
-  text-decoration: none;
-  padding: var(--spacing-4);
-  border-bottom: 1px solid var(--divider);
+const MobileLinkIndex = styled.span<{ $active: boolean }>`
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: ${props => (props.$active ? 'var(--accent-text)' : 'var(--text-muted)')};
+  letter-spacing: var(--tracking-wide);
+`;
+
+const MobileActiveSquare = styled.span`
+  width: 8px;
+  height: 8px;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+`;
+
+const MobileFooter = styled(m.div)`
+  margin-top: auto;
+  padding-top: var(--spacing-6);
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  &:active {
-    color: var(--accent-primary);
-    background: var(--hairline-faint);
-  }
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 `;
+
+const MenuIcon = ({ open }: { open: boolean }) => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="square"
+    aria-hidden="true"
+  >
+    {open ? (
+      <>
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </>
+    ) : (
+      <>
+        <line x1="3" y1="8" x2="21" y2="8" />
+        <line x1="3" y1="16" x2="21" y2="16" />
+      </>
+    )}
+  </svg>
+);
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -170,11 +265,8 @@ const Navbar: React.FC = () => {
   const location = useLocation();
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Trap focus in the open mobile menu, close on Escape, restore focus to toggle.
   useFocusTrap(mobileMenuOpen, menuRef, () => setMobileMenuOpen(false));
   useScrollLock(mobileMenuOpen);
-
-  // The menu is portaled out of #root, so only the page content behind it is inert.
   useBackgroundInert(mobileMenuOpen, '#main-content, footer');
 
   useEffect(() => {
@@ -182,7 +274,7 @@ const Navbar: React.FC = () => {
 
     const update = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setScrolled(window.scrollY > 20));
+      frame = requestAnimationFrame(() => setScrolled(window.scrollY > 12));
     };
 
     update();
@@ -193,7 +285,6 @@ const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Close the menu when navigation completes.
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
@@ -212,45 +303,46 @@ const Navbar: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation"
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
         >
           {NAV.map((item, index) => {
             const isActive = isRouteActive(item.path);
             return (
               <m.div
                 key={item.path}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.05 }}
+                transition={{ duration: 0.16, delay: index * 0.03 }}
               >
                 <MobileLink
                   to={item.path}
+                  $active={isActive}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  {item.label}
-                  {isActive && (
-                    <m.span
-                      layoutId="mobile-dot"
-                      style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-primary)' }}
-                    />
-                  )}
+                  <MobileLinkLeft>
+                    <MobileLinkIndex $active={isActive} aria-hidden="true">
+                      0{index + 1}
+                    </MobileLinkIndex>
+                    <span>{item.label}</span>
+                  </MobileLinkLeft>
+                  {isActive && <MobileActiveSquare aria-hidden="true" />}
                 </MobileLink>
               </m.div>
             );
           })}
 
-          <m.div
-            style={{ marginTop: 'auto', textAlign: 'center', color: 'var(--dark-500)', fontSize: '0.85rem' }}
+          <MobileFooter
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.18 }}
           >
-            © {new Date().getFullYear()} Rolan Lobo
-          </m.div>
+            <span>RNR // SYS.ENG</span>
+            <span>© {new Date().getFullYear()} Rolan Lobo</span>
+          </MobileFooter>
         </MobileMenu>
       )}
     </AnimatePresence>
@@ -258,51 +350,55 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-      <FixedContainer>
-        <NavbarIsland
-          $scrolled={scrolled}
-          initial={{ y: -50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-        >
-          <Logo to="/" onClick={() => setMobileMenuOpen(false)}>
-            <span>RNR</span>
-          </Logo>
+      <HeaderShell $scrolled={scrolled}>
+        <HeaderInner aria-label="Primary">
+          <BrandZone>
+            <Logo to="/" onClick={() => setMobileMenuOpen(false)}>
+              <LogoMark aria-hidden="true" />
+              <span>RNR</span>
+            </Logo>
+            <BrandMeta>Rolan Lobo · Full-Stack, Systems &amp; Security</BrandMeta>
+          </BrandZone>
 
-          <NavLinks>
-            {NAV.map((item) => {
-              const isActive = isRouteActive(item.path);
-              return (
-                <div key={item.path} style={{ position: 'relative' }}>
-                  <NavItem
-                    to={item.path}
-                    $active={isActive}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    {item.label}
-                    {isActive && (
-                      <ActivePill
-                        layoutId="nav-pill"
-                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                        style={{ inset: 0 }}
-                      />
-                    )}
-                  </NavItem>
-                </div>
-              );
-            })}
-          </NavLinks>
+          <HeaderControls>
+            <NavLinks>
+              {NAV.map((item, index) => {
+                const isActive = isRouteActive(item.path);
+                return (
+                  <NavItemWrap key={item.path}>
+                    <NavItem
+                      to={item.path}
+                      $active={isActive}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      <NavIndex $active={isActive} aria-hidden="true">0{index + 1}</NavIndex>
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <ActiveBar
+                          layoutId="nav-active-bar"
+                          transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                        />
+                      )}
+                    </NavItem>
+                  </NavItemWrap>
+                );
+              })}
+            </NavLinks>
 
-          <MobileToggle
-            onClick={() => setMobileMenuOpen(open => !open)}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            {mobileMenuOpen ? '✕' : '☰'}
-          </MobileToggle>
-        </NavbarIsland>
-      </FixedContainer>
+            <ThemeSwitcher />
+
+            <MobileToggle
+              type="button"
+              onClick={() => setMobileMenuOpen(open => !open)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              <MenuIcon open={mobileMenuOpen} />
+            </MobileToggle>
+          </HeaderControls>
+        </HeaderInner>
+      </HeaderShell>
 
       {createPortal(menu, document.body)}
     </>

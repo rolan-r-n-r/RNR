@@ -1,8 +1,9 @@
 import styled, { css } from 'styled-components';
-import { chipSurface, glassControl, glassControlHover } from '../../styles/surfaces';
+import { m } from 'framer-motion';
+import { chipSurface, controlBox, controlBoxHover } from '../../styles/surfaces';
 
 /*
- * Shared layout primitives (consolidated from the legacy GlobalStyle module).
+ * Shared layout & industrial editorial UI primitives.
  */
 
 export const Container = styled.div`
@@ -14,24 +15,33 @@ export const Container = styled.div`
   @media (min-width: 1024px) { padding: 0 var(--spacing-8); }
 `;
 
-export const Button = styled.button<{ $variant?: 'primary' | 'secondary' | 'outline'; $size?: 'sm' | 'md' | 'lg' }>`
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'tertiary' | 'destructive';
+export type ButtonSize = 'sm' | 'md' | 'lg';
+
+export const buttonStyles = css<{ $variant?: ButtonVariant; $size?: ButtonSize }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
   font-weight: var(--font-medium);
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
   cursor: pointer;
   text-decoration: none;
   border: 1px solid transparent;
 
   ${props => {
     const size = props.$size || 'md';
-    const sizeStyles: Record<string, string> = {
-      sm: 'padding: var(--spacing-2) var(--spacing-4); font-size: var(--text-sm);',
-      md: 'padding: var(--spacing-3) var(--spacing-6); font-size: var(--text-base);',
-      lg: 'padding: var(--spacing-4) var(--spacing-8); font-size: var(--text-lg);'
+    const sizeStyles: Record<ButtonSize, string> = {
+      sm: 'min-height: 36px; padding: var(--spacing-2) var(--spacing-4); font-size: var(--text-sm);',
+      md: 'min-height: 44px; padding: 0.6875rem var(--spacing-5); font-size: var(--text-sm);',
+      lg: 'min-height: 48px; padding: 0.8125rem var(--spacing-6); font-size: var(--text-base);',
     };
     return sizeStyles[size];
   }}
@@ -39,117 +49,215 @@ export const Button = styled.button<{ $variant?: 'primary' | 'secondary' | 'outl
   ${props => {
     const variant = props.$variant || 'primary';
     if (variant === 'primary') {
-      return `
-        background: var(--accent-fill);
-        color: #ffffff;
-        border: 1px solid transparent;
-        box-shadow: var(--shadow-sm), var(--control-highlight);
-
-        &:hover { background: var(--accent-fill-hover); }
-        &:active { background: var(--accent-fill-press); }
-      `;
-    } else if (variant === 'secondary') {
       return css`
-        ${glassControl}
-        ${glassControlHover}
-        color: var(--dark-100);
-      `;
-    } else if (variant === 'outline') {
-      return `
-        background: transparent;
-        color: var(--dark-200);
-        border-color: var(--border-strong);
+        background: var(--cta-primary-bg);
+        color: var(--cta-primary-fg);
+        border-color: var(--cta-primary-bg);
 
-        &:hover {
-          border-color: var(--accent-primary);
-          color: var(--accent-text);
+        &:hover:not(:disabled) {
+          background: var(--cta-primary-hover);
+          border-color: var(--cta-primary-hover);
+          color: var(--cta-primary-fg);
         }
-        &:active { background: var(--accent-subtle); }
+        &:active:not(:disabled) {
+          background: var(--cta-primary-press);
+          border-color: var(--cta-primary-press);
+        }
       `;
     }
+    if (variant === 'secondary') {
+      return css`
+        ${controlBox}
+        ${controlBoxHover}
+        color: var(--text-primary);
+
+        &:hover:not(:disabled) {
+          color: var(--text-primary);
+        }
+      `;
+    }
+    if (variant === 'outline') {
+      return css`
+        background: transparent;
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+
+        &:hover:not(:disabled) {
+          border-color: var(--accent-primary);
+          color: var(--accent-text);
+          background: var(--accent-subtle);
+        }
+        &:active:not(:disabled) {
+          background: var(--accent-subtle-strong);
+        }
+      `;
+    }
+    if (variant === 'tertiary') {
+      return css`
+        background: transparent;
+        color: var(--text-secondary);
+        border-color: transparent;
+
+        &:hover:not(:disabled) {
+          color: var(--text-primary);
+          background: var(--hover-bg);
+        }
+      `;
+    }
+    return css`
+      background: rgba(var(--error-rgb), 0.10);
+      color: var(--error);
+      border-color: rgba(var(--error-rgb), 0.30);
+
+      &:hover:not(:disabled) {
+        background: rgba(var(--error-rgb), 0.18);
+        border-color: var(--error);
+      }
+    `;
   }}
 `;
 
-export const Badge = styled.span<{ $variant?: 'success' | 'warning' | 'error' | 'info' }>`
+export const Button = styled.button<{ $variant?: ButtonVariant; $size?: ButtonSize }>`
+  ${buttonStyles}
+`;
+
+export const Badge = styled.span<{ $variant?: 'success' | 'warning' | 'error' | 'info' | 'neutral' }>`
   display: inline-flex;
   align-items: center;
-  padding: var(--spacing-1) var(--spacing-3);
+  gap: var(--spacing-1);
+  padding: 2px var(--spacing-2);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--font-medium);
-  border-radius: var(--radius-sm);
+  letter-spacing: var(--tracking-wide);
+  border-radius: var(--radius-xs);
   border: 1px solid;
 
   ${props => {
-    const variant = props.$variant || 'info';
+    const variant = props.$variant || 'neutral';
     const variants: Record<string, string> = {
-      success: 'background: rgba(63,185,80,0.10); color: var(--success); border-color: rgba(63,185,80,0.30);',
-      warning: 'background: rgba(210,153,34,0.10); color: var(--warning); border-color: rgba(210,153,34,0.30);',
-      error:   'background: rgba(248,81,73,0.10);  color: var(--error);   border-color: rgba(248,81,73,0.30);',
-      info:    'background: var(--accent-subtle); color: var(--accent-text); border-color: var(--accent-border);'
+      success: 'background: rgba(var(--success-rgb), 0.08); color: var(--success); border-color: rgba(var(--success-rgb), 0.28);',
+      warning: 'background: rgba(var(--warning-rgb), 0.08); color: var(--warning); border-color: rgba(var(--warning-rgb), 0.28);',
+      error:   'background: rgba(var(--error-rgb), 0.08);   color: var(--error);   border-color: rgba(var(--error-rgb), 0.28);',
+      info:    'background: var(--accent-subtle); color: var(--accent-text); border-color: var(--accent-border);',
+      neutral: 'background: var(--bg-blueprint); color: var(--text-secondary); border-color: var(--border-default);',
     };
     return variants[variant];
   }}
 `;
 
-// ── Eyebrow / micro-label ──────────────────────────────────────────────────
 export const MicroLabel = styled.p`
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-weight: var(--font-medium);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-400);
+  color: var(--accent-text);
 `;
 
-// ── Tech / stack pill ───────────────────────────────────────────────────────
-// Shared across Home featured cards and the Projects list. Mono micro-label
-// styling so stack tags read as code, consistent with the eyebrow system.
 export const TechPill = styled.span`
   ${chipSurface}
-  border-radius: var(--radius-sm);
-  font-size: var(--text-2xs);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
   font-family: var(--font-mono);
-  color: var(--dark-400);
+  color: var(--text-secondary);
   padding: 2px 8px;
+  line-height: 1.35;
 `;
 
-// ── Section heading (real <h2>) ─────────────────────────────────────────────
-const SectionHeadRoot = styled.div`
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+/* ── Page Register Bar ────────────────────────────────────────────────────── */
+export const RegisterRow = styled(m.div)<{ $compact?: boolean; $compactMobile?: boolean }>`
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: var(--spacing-4);
+  padding-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: ${props => (props.$compact ? 'var(--spacing-6)' : 'var(--spacing-8)')};
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+
+  span:nth-child(2) {
+    color: var(--text-primary);
+  }
+
+  span:last-child {
+    text-align: right;
+    color: var(--accent-text);
+  }
+
+  @media (max-width: 768px) {
+    ${props => (props.$compactMobile
+      ? `
+        grid-template-columns: 1fr auto;
+        gap: var(--spacing-1) var(--spacing-4);
+        margin-bottom: var(--spacing-6);
+
+        span:nth-child(2) { display: none; }
+        span:last-child { text-align: right; }
+      `
+      : `
+        grid-template-columns: 1fr;
+        gap: var(--spacing-1);
+        margin-bottom: var(--spacing-6);
+
+        span:last-child { text-align: left; }
+      `)}
+  }
+
+  @media (max-width: 480px) {
+    ${props => (props.$compactMobile
+      ? `
+        grid-template-columns: 1fr;
+        span:last-child { text-align: left; }
+      `
+      : '')}
+  }
+`;
+
+/* ── Swiss Architectural Section Heading ───────────────────────────────────── */
+const SectionHeadRoot = styled.div`
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-6);
+  padding-top: var(--spacing-4);
+  border-top: 2px solid var(--text-primary);
   margin-bottom: var(--spacing-10);
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr auto;
+    gap: var(--spacing-2) var(--spacing-4);
     margin-bottom: var(--spacing-7);
   }
 `;
 
-const SectionHeadMain = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
+const SectionLabelWrap = styled.div`
+  @media (max-width: 768px) {
+    grid-column: 1 / -1;
+  }
 `;
 
 const SectionH2 = styled.h2`
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: var(--font-bold);
+  font-weight: var(--font-semibold);
+  font-stretch: 102%;
   letter-spacing: var(--tracking-tight);
-  color: var(--dark-50);
-
-  @media (max-width: 640px) {
-    font-size: var(--text-2xl);
-  }
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
 `;
 
 const SectionAside = styled.div`
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--dark-500);
+  color: var(--text-muted);
 `;
 
 interface SectionHeadingProps {
@@ -162,10 +270,10 @@ interface SectionHeadingProps {
 export function SectionHeading({ label, title, aside, className }: SectionHeadingProps) {
   return (
     <SectionHeadRoot className={className}>
-      <SectionHeadMain>
+      <SectionLabelWrap>
         {label && <MicroLabel>{label}</MicroLabel>}
-        <SectionH2>{title}</SectionH2>
-      </SectionHeadMain>
+      </SectionLabelWrap>
+      <SectionH2>{title}</SectionH2>
       {aside && <SectionAside>{aside}</SectionAside>}
     </SectionHeadRoot>
   );

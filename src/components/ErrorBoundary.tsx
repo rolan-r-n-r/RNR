@@ -1,12 +1,11 @@
 import React, { Component, ReactNode } from 'react';
 import styled from 'styled-components';
-import { glassSurface } from '../styles/surfaces';
+import { surfaceBox } from '../styles/surfaces';
 import { Button } from './layout/primitives';
 import { ShieldSVG } from './icons';
 
 interface Props {
     children: ReactNode;
-    /** Optional custom fallback UI rendered instead of the full-screen overlay. */
     fallback?: ReactNode;
 }
 
@@ -24,39 +23,36 @@ const ErrorFallback = styled.div`
   min-height: 100vh;
   padding: var(--spacing-8);
   background: var(--bg-base);
-  color: var(--dark-100);
+  color: var(--text-primary);
   text-align: center;
 `;
 
 const ErrorContainer = styled.div`
-  ${glassSurface};
-  border-radius: var(--radius-2xl);
-  max-width: 600px;
-  padding: var(--spacing-12);
+  ${surfaceBox};
+  border-top: 2px solid var(--accent-primary);
+  border-radius: var(--radius-xs);
+  max-width: 560px;
+  padding: var(--spacing-10);
 `;
 
 const ErrorIcon = styled.div`
-  font-size: 4rem;
-  margin-bottom: var(--spacing-6);
-  animation: shake 0.5s ease-in-out;
-
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px); }
-    75% { transform: translateX(10px); }
-  }
+  color: var(--accent-text);
+  margin-bottom: var(--spacing-5);
+  display: inline-flex;
 `;
 
 const ErrorTitle = styled.h1`
+  font-family: var(--font-display);
   font-size: var(--text-3xl);
-  margin-bottom: var(--spacing-4);
-  color: var(--dark-50);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--spacing-3);
+  color: var(--text-primary);
 `;
 
 const ErrorMessage = styled.p`
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   margin-bottom: var(--spacing-8);
-  color: var(--dark-400);
+  color: var(--text-secondary);
   line-height: var(--leading-relaxed);
 `;
 
@@ -68,12 +64,13 @@ const PageErrorWrapper = styled.div`
   min-height: 60vh;
   padding: var(--spacing-8);
   text-align: center;
-  color: var(--dark-400);
+  color: var(--text-secondary);
 
   h2 {
+    font-family: var(--font-display);
     font-size: var(--text-2xl);
     margin-bottom: var(--spacing-3);
-    color: var(--dark-50);
+    color: var(--text-primary);
   }
 `;
 
@@ -81,8 +78,6 @@ const PageErrorAction = styled(Button)`
   margin-top: var(--spacing-5);
 `;
 
-/* Inline fallback used by route-level boundaries so a single page can fail
-   without taking the whole shell down. */
 export function PageError({ message }: { message: string }) {
     return (
         <PageErrorWrapper role="alert">
@@ -98,21 +93,21 @@ export function PageError({ message }: { message: string }) {
 const ErrorDetails = styled.details`
   margin-top: var(--spacing-8);
   text-align: left;
-  background: var(--dark-900);
-  border: 1px solid var(--hairline);
+  background: var(--bg-base);
+  border: 1px solid var(--border-default);
   padding: var(--spacing-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--dark-300);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
   max-height: 200px;
   overflow-y: auto;
 
   summary {
     cursor: pointer;
-    font-weight: var(--font-semibold);
+    font-weight: var(--font-medium);
     margin-bottom: var(--spacing-2);
-    color: var(--dark-100);
+    color: var(--text-primary);
   }
 
   pre {
@@ -132,19 +127,16 @@ class ErrorBoundary extends Component<Props, State> {
     }
 
     static getDerivedStateFromError(_error: Error): Partial<State> {
-        // Update state so the next render will show the fallback UI
         return { hasError: true };
     }
 
     componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
-        // Log error details for debugging
         console.error('Error Boundary caught an error:', error, errorInfo);
 
         this.setState({
             error,
             errorInfo
         });
-
     }
 
     handleReload = (): void => {
@@ -153,20 +145,19 @@ class ErrorBoundary extends Component<Props, State> {
 
     render(): ReactNode {
         if (this.state.hasError) {
-            // Use caller-supplied fallback when provided
             if (this.props.fallback) {
                 return this.props.fallback;
             }
             return (
                 <ErrorFallback>
                     <ErrorContainer>
-                        <ErrorIcon>
-                            <ShieldSVG size={56} />
+                        <ErrorIcon aria-hidden="true">
+                            <ShieldSVG size={44} />
                         </ErrorIcon>
-                        <ErrorTitle>Oops! Something went wrong</ErrorTitle>
+                        <ErrorTitle>Something went wrong</ErrorTitle>
                         <ErrorMessage>
-                            We're sorry for the inconvenience. An unexpected error occurred while rendering this page.
-                            Please try reloading the page or contact support if the problem persists.
+                            An unexpected error occurred while rendering this page.
+                            Please try reloading the page or reach out if the problem persists.
                         </ErrorMessage>
                         <Button $variant="primary" $size="md" onClick={this.handleReload}>
                             Reload Page

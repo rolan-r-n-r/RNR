@@ -5,12 +5,12 @@ import { EMAIL, NAV, SOCIALS } from '../utils/site';
 import { ROUTES } from '../utils/routes';
 
 const FooterWrapper = styled.footer`
-  border-top: 1px solid var(--hairline);
-  background: var(--dark-950);
-  padding: var(--spacing-12) 0 var(--spacing-8);
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: var(--spacing-14) 0 var(--spacing-8);
+  border-top: 2px solid var(--footer-border);
 
-  @media (max-width: 768px) { padding: var(--spacing-8) 0 var(--spacing-6); }
-  @media (max-width: 480px) { padding: var(--spacing-6) 0 var(--spacing-5); }
+  @media (max-width: 768px) { padding: var(--spacing-10) 0 var(--spacing-6); }
 `;
 
 const Inner = styled.div`
@@ -26,13 +26,13 @@ const TopRow = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--spacing-8);
-  margin-bottom: var(--spacing-8);
+  gap: var(--spacing-10);
+  margin-bottom: var(--spacing-12);
 
   @media (max-width: 640px) {
     flex-direction: column;
-    gap: var(--spacing-6);
-    margin-bottom: var(--spacing-6);
+    gap: var(--spacing-8);
+    margin-bottom: var(--spacing-8);
   }
 `;
 
@@ -41,53 +41,60 @@ const BrandBlock = styled.div`
   flex-direction: column;
   gap: var(--spacing-2);
   flex-shrink: 0;
-
-  @media (max-width: 640px) { gap: var(--spacing-1); }
 `;
 
 const BrandName = styled(Link)`
   text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+
+  @media (max-width: 640px) {
+    min-height: 44px;
+  }
+`;
+
+const BrandMark = styled.span`
+  width: 7px;
+  height: 7px;
+  background: var(--accent-primary);
+  display: inline-block;
 `;
 
 const BrandFullName = styled.span`
-  font-size: var(--text-base);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   font-weight: var(--font-semibold);
-  color: var(--dark-100);
-  letter-spacing: -0.01em;
-  line-height: 1;
-
-  @media (max-width: 640px) { font-size: var(--text-sm); }
+  color: var(--text-on-dark);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
 `;
 
 const BrandShorthand = styled.span`
-  font-size: var(--text-sm);
-  font-weight: var(--font-extrabold);
-  letter-spacing: -0.02em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-normal);
+  letter-spacing: var(--tracking-wider);
   line-height: 1;
-  color: var(--accent-primary);
+  color: var(--accent-secondary);
 `;
 
 const BrandTagline = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-500);
-  max-width: 260px;
-  line-height: 1.55;
-  margin-top: var(--spacing-2);
-
-  @media (max-width: 640px) { display: none; }
+  color: var(--text-on-dark-muted);
+  max-width: 30ch;
+  line-height: var(--leading-normal);
+  margin-top: var(--spacing-1);
 `;
 
 const LinksBlock = styled.div`
   display: flex;
-  gap: var(--spacing-12);
+  gap: var(--spacing-16);
 
   @media (max-width: 640px) {
     width: 100%;
-    gap: 0;
-    justify-content: space-between;
+    gap: var(--spacing-10);
+    justify-content: flex-start;
   }
 `;
 
@@ -95,52 +102,49 @@ const LinkGroup = styled.div`
   display: flex;
   flex-direction: column;
   gap: var(--spacing-1);
-
-  @media (max-width: 640px) { gap: 2px; }
 `;
 
 const LinkGroupLabel = styled.span`
+  font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  font-weight: var(--font-bold);
-  letter-spacing: var(--tracking-wider);
+  font-weight: var(--font-medium);
+  letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-500);
+  color: var(--accent-secondary);
   margin-bottom: var(--spacing-2);
 `;
 
 const NavLink = styled(Link)`
   font-size: var(--text-sm);
-  color: var(--dark-400);
+  color: var(--text-on-dark-muted);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
+  min-height: 32px;
   padding: 2px 0;
   transition: color var(--transition-fast);
 
-  &:hover { color: var(--accent-text); }
+  &:hover { color: var(--text-on-dark); }
 
   @media (max-width: 640px) {
-    font-size: var(--text-xs);
-    min-height: 36px;
+    min-height: 44px;
   }
 `;
 
 const ExternalLink = styled.a`
   font-size: var(--text-sm);
-  color: var(--dark-400);
+  color: var(--text-on-dark-muted);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
+  min-height: 32px;
   padding: 2px 0;
   transition: color var(--transition-fast);
 
-  &:hover { color: var(--accent-text); }
+  &:hover { color: var(--text-on-dark); }
 
   @media (max-width: 640px) {
-    font-size: var(--text-xs);
-    min-height: 36px;
+    min-height: 44px;
   }
 `;
 
@@ -149,15 +153,9 @@ const BottomRow = styled.div`
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--spacing-2);
-  padding-top: var(--spacing-5);
-  border-top: 1px solid var(--hairline-faint);
-
-  @media (max-width: 640px) {
-    flex-direction: row;
-    justify-content: space-between;
-    padding-top: var(--spacing-4);
-  }
+  gap: var(--spacing-3);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid var(--footer-divider);
 
   @media (max-width: 480px) {
     flex-direction: column;
@@ -167,35 +165,35 @@ const BottomRow = styled.div`
 `;
 
 const Copyright = styled.span`
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--dark-500);
+  color: var(--text-on-dark-muted);
 `;
 
 const AvailabilityNote = styled(Link)`
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--dark-500);
+  color: var(--text-on-dark);
   text-decoration: none;
   transition: color var(--transition-fast);
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
-  gap: 6px;
+  min-height: 32px;
+  gap: var(--spacing-2);
 
   &::before {
     content: '';
     display: inline-block;
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background: var(--success);
-    box-shadow: 0 0 6px rgba(63, 185, 80, 0.6);
+    background: var(--accent-primary);
     flex-shrink: 0;
   }
 
-  &:hover { color: var(--accent-text); }
+  &:hover { color: var(--accent-secondary); }
 
   @media (max-width: 640px) {
-    min-height: 36px;
+    min-height: 44px;
   }
 `;
 
@@ -205,19 +203,18 @@ const CopyEmailButton = styled.button`
   padding: 2px 0;
   cursor: pointer;
   font-size: var(--text-sm);
-  color: var(--dark-400);
+  color: var(--text-on-dark-muted);
   text-align: left;
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
+  min-height: 32px;
   transition: color var(--transition-fast);
   font-family: inherit;
 
-  &:hover { color: var(--accent-text); }
+  &:hover { color: var(--text-on-dark); }
 
   @media (max-width: 640px) {
-    font-size: var(--text-xs);
-    min-height: 36px;
+    min-height: 44px;
   }
 `;
 
@@ -268,7 +265,7 @@ const Footer: React.FC = () => {
     }
   };
 
-  const copyLabel = copyState === 'copied' ? '✓ Copied!' : 'Email';
+  const copyLabel = copyState === 'copied' ? 'Copied email' : 'Email';
   const statusMessage =
     copyState === 'copied'
       ? 'Email address copied to clipboard.'
@@ -282,8 +279,9 @@ const Footer: React.FC = () => {
         <TopRow>
           <BrandBlock>
             <BrandName to="/">
+              <BrandMark aria-hidden="true" />
               <BrandFullName>Rolan Lobo</BrandFullName>
-              <BrandShorthand>RNR</BrandShorthand>
+              <BrandShorthand>// RNR</BrandShorthand>
             </BrandName>
             <BrandTagline>
               Software for people who care about their data.
