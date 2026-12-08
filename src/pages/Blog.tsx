@@ -631,6 +631,8 @@ const Blog: React.FC = () => {
                   </FilterBar>
                 )}
                 <SearchInput
+                  id="blog-search"
+                  name="search"
                   type="search"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
@@ -749,6 +751,7 @@ const Blog: React.FC = () => {
                       height={420}
                       loading="eager"
                       decoding="sync"
+                      crossOrigin="anonymous"
                       referrerPolicy="no-referrer"
                     />
                   </FeaturedCover>

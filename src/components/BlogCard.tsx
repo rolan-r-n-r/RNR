@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { BlogPost, formatPostDate } from '../utils/devto';
+import { BlogPost, formatPostDate, getDevtoCoverUrl } from '../utils/devto';
 import { ArrowUpRightSVG } from './icons';
 
 const Article = styled.article`
@@ -161,11 +161,12 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, headingAs = 'h3', activeTag }
         {post.coverImage?.url && (
           <PostThumb className="post-thumb">
             <img
-              src={post.coverImage.url}
+              src={getDevtoCoverUrl(post.coverImage.url, 288, 120)}
               alt=""
               width={144}
               height={60}
               decoding="sync"
+              crossOrigin="anonymous"
               referrerPolicy="no-referrer"
             />
           </PostThumb>
