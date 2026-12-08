@@ -6,6 +6,7 @@ import { FullScreenLoading } from './components/LoadingSpinner';
 import ScrollToTop from './components/ScrollToTop';
 import Breadcrumb from './components/Breadcrumb';
 import ErrorBoundary, { PageError } from './components/ErrorBoundary';
+import { ThemeProvider } from './styles/theme';
 import { ROUTES, normalizeRoutePath } from './utils/routes';
 
 const loadNavbar = () => import('./components/Navbar');
@@ -52,15 +53,18 @@ const SkipLink = styled.a`
   position: absolute;
   left: -9999px;
   z-index: 9999;
-  padding: 1em;
-  background: var(--accent-fill);
-  color: #ffffff;
-  font-weight: bold;
+  padding: var(--spacing-3) var(--spacing-5);
+  border-radius: var(--radius-sm);
+  background: var(--cta-primary-bg);
+  color: var(--cta-primary-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
 
   &:focus {
     left: 50%;
     transform: translateX(-50%);
-    top: 1em;
+    top: var(--spacing-4);
   }
 `;
 
@@ -106,27 +110,29 @@ function AppRoutes() {
 
 function App() {
   return (
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
-        <Router>
-          <ScrollToTop />
-          <Suspense fallback={null}>
-            <ExitIntentPopup />
-          </Suspense>
-          <Breadcrumb />
-          <SkipLink href="#main-content">Skip to main content</SkipLink>
-          <Suspense fallback={null}>
-            <Navbar />
-          </Suspense>
-          <main id="main-content" role="main" tabIndex={-1} style={{ minHeight: 'calc(100vh - 80px)' }}>
-            <AppRoutes />
-          </main>
-          <Suspense fallback={null}>
-            <Footer />
-          </Suspense>
-        </Router>
-      </MotionConfig>
-    </LazyMotion>
+    <ThemeProvider>
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <Router>
+            <ScrollToTop />
+            <Suspense fallback={null}>
+              <ExitIntentPopup />
+            </Suspense>
+            <Breadcrumb />
+            <SkipLink href="#main-content">Skip to main content</SkipLink>
+            <Suspense fallback={null}>
+              <Navbar />
+            </Suspense>
+            <main id="main-content" role="main" tabIndex={-1} style={{ minHeight: 'calc(100vh - 80px)' }}>
+              <AppRoutes />
+            </main>
+            <Suspense fallback={null}>
+              <Footer />
+            </Suspense>
+          </Router>
+        </MotionConfig>
+      </LazyMotion>
+    </ThemeProvider>
   );
 }
 
