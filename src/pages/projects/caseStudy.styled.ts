@@ -1,13 +1,14 @@
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
-import { glassSurface, glassSurfaceHover, chipSurface } from '../../styles/surfaces';
+import { surfaceBox, surfaceBoxHover, chipSurface } from '../../styles/surfaces';
+import { buttonStyles, ButtonVariant, ButtonSize } from '../../components/layout/primitives';
 
 export const CaseStudyWrapper = styled.div`
-  padding-top: 108px;
+  padding-top: calc(var(--nav-height) + var(--spacing-8));
   padding-bottom: var(--spacing-20);
 
   @media (max-width: 768px) {
-    padding-top: 84px;
+    padding-top: calc(var(--nav-height) + var(--spacing-5));
     padding-bottom: var(--spacing-14);
   }
 `;
@@ -16,19 +17,20 @@ export const BackLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-medium);
-  color: var(--dark-400);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
   min-height: 40px;
-  padding: var(--spacing-1) var(--spacing-2);
-  margin: 0 0 var(--spacing-4) calc(var(--spacing-2) * -1);
-  border-radius: var(--radius-md);
+  padding: var(--spacing-1) 0;
+  margin: 0 0 var(--spacing-4);
   text-decoration: none;
-  transition: color var(--transition-fast), background var(--transition-fast);
+  transition: color var(--transition-fast);
 
   &:hover {
     color: var(--accent-text);
-    background: var(--hairline-faint);
   }
 
   @media (max-width: 640px) {
@@ -42,10 +44,11 @@ export const BackLink = styled(Link)`
 export const HeroSection = styled.header`
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
-  gap: var(--spacing-10);
+  gap: var(--spacing-12);
   align-items: center;
-  padding: var(--spacing-2) 0 var(--spacing-10);
-  border-bottom: 1px solid var(--hairline);
+  padding: var(--spacing-4) 0 var(--spacing-12);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
 
   @media (max-width: 1024px) {
     grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
@@ -67,37 +70,44 @@ export const HeroContent = styled.div`
 `;
 
 export const CategoryBadge = styled.span`
-  ${chipSurface}
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  padding: 5px 12px;
-  border-radius: 99px;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  font-weight: var(--font-medium);
-  letter-spacing: var(--tracking-wide);
+  font-weight: var(--font-semibold);
+  letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
   color: var(--accent-text);
   margin-bottom: var(--spacing-4);
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent-primary);
+    flex-shrink: 0;
+  }
 `;
 
 export const HeroTitle = styled.h1`
-  font-size: clamp(2rem, 1.35rem + 2.5vw, 3.35rem);
-  font-weight: var(--font-extrabold);
-  color: var(--dark-50);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.4rem + 2.9vw, 3.8rem);
+  font-weight: var(--font-semibold);
+  font-stretch: 102%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tighter);
-  line-height: 1.08;
-  margin-bottom: var(--spacing-4);
+  line-height: var(--leading-none);
+  margin-bottom: var(--spacing-5);
   overflow-wrap: break-word;
 `;
 
 export const HeroDescription = styled.p`
-  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
-  line-height: 1.65;
-  color: var(--dark-300);
-  max-width: 58ch;
-  margin-bottom: var(--spacing-6);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  max-width: 56ch;
+  margin-bottom: var(--spacing-7);
 `;
 
 export const HeroActions = styled.div`
@@ -107,34 +117,14 @@ export const HeroActions = styled.div`
   width: 100%;
 `;
 
-export const ActionLink = styled.a<{ $primary?: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-2);
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  text-decoration: none;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+export const ActionLink = styled.a<{ $primary?: boolean; $variant?: ButtonVariant; $size?: ButtonSize }>`
+  ${buttonStyles}
 
   svg {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     flex-shrink: 0;
   }
-
-  ${props => (props.$primary
-    ? `background: var(--accent-fill);
-       color: #ffffff;
-       border: 1px solid transparent;
-       &:hover { background: var(--accent-fill-hover); color: #ffffff; }`
-    : `background: var(--control-bg);
-       color: var(--dark-200);
-       border: 1px solid var(--border-strong);
-       &:hover { border-color: var(--hairline-bright); color: var(--dark-50); background: var(--control-bg-hover); }`)}
 
   @media (max-width: 640px) {
     flex: 1 1 auto;
@@ -146,9 +136,9 @@ export const MetaStrip = styled.dl`
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-4) var(--spacing-6);
   width: 100%;
-  margin-top: var(--spacing-7);
+  margin-top: var(--spacing-8);
   padding-top: var(--spacing-5);
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--border-default);
 
   @media (max-width: 640px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -172,43 +162,46 @@ export const MetaItem = styled.div`
 
 export const MetaTerm = styled.dt`
   font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   font-weight: var(--font-medium);
-  letter-spacing: var(--tracking-wider);
+  letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-500);
+  color: var(--text-muted);
 `;
 
 export const MetaValue = styled.dd`
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  color: var(--dark-100);
+  color: var(--text-primary);
   line-height: 1.4;
   overflow-wrap: break-word;
 `;
 
-export const PreviewStage = styled.figure<{ $lightPlate?: boolean }>`
-  ${glassSurface}
+export const PreviewStage = styled.figure<{ $ratio?: 'square' | 'landscape' | 'banner'; $lightPlate?: boolean }>`
   margin: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: var(--spacing-5);
+  aspect-ratio: ${props =>
+    props.$ratio === 'square'
+      ? '1 / 1'
+      : props.$ratio === 'landscape'
+        ? '3 / 2'
+        : '4 / 3'};
+  ${props => (props.$ratio === 'square' ? 'max-width: 380px; justify-self: end;' : '')}
+  padding: var(--spacing-3);
+  border: 1px solid var(--border-default);
+  border-top: 2px solid var(--text-primary);
+  border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: clip;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.04), transparent 72%),
-    var(--surface-bg);
+  background: var(--surface-bg);
 
   @media (max-width: 768px) {
-    max-width: 560px;
+    max-width: ${props => (props.$ratio === 'square' ? '360px' : '560px')};
+    justify-self: center;
     margin: 0 auto;
-    padding: var(--spacing-4);
-  }
-
-  @media (max-width: 640px) {
-    padding: var(--spacing-3);
+    padding: var(--spacing-2);
   }
 `;
 
@@ -217,53 +210,40 @@ export const PreviewFrame = styled.div<{ $ratio: 'square' | 'landscape' | 'banne
   align-items: center;
   justify-content: center;
   overflow: clip;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: var(--shadow-md);
-  background: ${props => (props.$lightPlate ? '#ffffff' : 'var(--dark-950)')};
+  border-radius: var(--radius-xs);
+  width: 100%;
+  height: 100%;
+  background: ${props => (props.$lightPlate ? 'var(--media-plate-bg)' : 'var(--bg-secondary)')};
 
   ${props => {
-    if (props.$ratio === 'square') {
-      return `
-        height: 100%;
-        width: auto;
-        max-width: 100%;
-        aspect-ratio: 1 / 1;
-      `;
-    }
     if (props.$ratio === 'banner') {
       return `
-        width: 100%;
-        height: 100%;
         padding: var(--spacing-6);
       `;
     }
-    return `
-      width: 100%;
-      max-height: 100%;
-      aspect-ratio: 3 / 2;
-    `;
+    return '';
   }}
 
   img {
     width: 100%;
     height: 100%;
     object-fit: ${props => (props.$ratio === 'banner' ? 'contain' : 'cover')};
+    mix-blend-mode: ${props => (props.$lightPlate ? 'multiply' : 'normal')};
     object-position: center;
     display: block;
   }
 `;
 
 export const SpecStage = styled.aside`
-  ${glassSurface}
+  background: var(--bg-blueprint);
+  border: 1px solid var(--border-default);
+  border-top: 2px solid var(--text-primary);
+  border-radius: var(--radius-xs);
   width: 100%;
   padding: var(--spacing-6);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
-  background:
-    radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.07), transparent 60%),
-    var(--surface-bg);
 
   @media (max-width: 768px) {
     padding: var(--spacing-5);
@@ -276,26 +256,22 @@ export const SpecHeader = styled.div`
   justify-content: space-between;
   gap: var(--spacing-3);
   padding-bottom: var(--spacing-3);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--border-default);
 `;
 
 export const SpecTitle = styled.span`
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-2xs);
   font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-wider);
+  letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-300);
+  color: var(--text-primary);
 `;
 
 export const SpecTag = styled.span`
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   color: var(--accent-text);
-  background: var(--accent-subtle);
-  border: 1px solid var(--accent-border);
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
 `;
 
 export const SpecList = styled.dl`
@@ -311,7 +287,7 @@ export const SpecRow = styled.div`
   align-items: baseline;
   gap: var(--spacing-4);
   padding-bottom: var(--spacing-3);
-  border-bottom: 1px solid var(--hairline-faint);
+  border-bottom: 1px solid var(--hairline);
 
   &:last-child {
     padding-bottom: 0;
@@ -319,8 +295,11 @@ export const SpecRow = styled.div`
   }
 
   dt {
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--dark-400);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-muted);
     flex-shrink: 0;
   }
 
@@ -328,7 +307,7 @@ export const SpecRow = styled.div`
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     font-weight: var(--font-medium);
-    color: var(--dark-100);
+    color: var(--text-primary);
     text-align: right;
   }
 `;
@@ -336,8 +315,8 @@ export const SpecRow = styled.div`
 /* ─── Sections ────────────────────────────────────────────────────────────── */
 
 export const SectionBand = styled.section`
-  padding: var(--spacing-10) 0;
-  border-bottom: 1px solid var(--hairline);
+  padding: var(--spacing-12) 0;
+  border-bottom: 1px solid var(--border-default);
 
   &:last-of-type {
     border-bottom: none;
@@ -349,18 +328,22 @@ export const SectionBand = styled.section`
 `;
 
 export const SectionHeading = styled.h2`
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  font-weight: var(--font-bold);
-  color: var(--dark-50);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  font-stretch: 98%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
-  line-height: 1.2;
-  margin-bottom: var(--spacing-5);
+  line-height: 1.18;
+  margin-bottom: var(--spacing-6);
 `;
 
 export const SectionSubheading = styled.h3`
-  font-size: var(--text-base);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
   font-weight: var(--font-semibold);
-  color: var(--dark-100);
+  font-stretch: 98%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
   line-height: 1.3;
 `;
@@ -370,7 +353,7 @@ export const SectionSubheading = styled.h3`
 export const OverviewGrid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
-  gap: var(--spacing-10);
+  gap: var(--spacing-12);
   align-items: start;
 
   @media (max-width: 768px) {
@@ -387,14 +370,15 @@ export const NarrativeStack = styled.div`
 
   p {
     font-size: var(--text-base);
-    line-height: 1.75;
-    color: var(--dark-300);
-    max-width: 62ch;
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+    max-width: 64ch;
   }
 `;
 
 export const SnapshotList = styled.dl`
-  ${glassSurface}
+  ${surfaceBox}
+  border-top: 2px solid var(--text-primary);
   padding: var(--spacing-6);
   display: flex;
   flex-direction: column;
@@ -421,17 +405,17 @@ export const SnapshotRow = styled.div`
 
   dt {
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     font-weight: var(--font-medium);
-    letter-spacing: var(--tracking-wider);
+    letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
-    color: var(--dark-400);
+    color: var(--text-muted);
   }
 
   dd {
     font-size: var(--text-sm);
     line-height: 1.6;
-    color: var(--dark-200);
+    color: var(--text-primary);
   }
 `;
 
@@ -449,19 +433,15 @@ export const ProblemSolutionGrid = styled.div`
 `;
 
 export const ContrastPanel = styled.article<{ $accent?: boolean }>`
-  ${glassSurface}
+  background: ${props => (props.$accent ? 'var(--surface-bg)' : 'var(--bg-secondary)')};
+  border: 1px solid var(--border-default);
+  border-top: 2px solid ${props => (props.$accent ? 'var(--accent-primary)' : 'var(--text-primary)')};
+  border-radius: var(--radius-xs);
   padding: var(--spacing-7);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
   min-width: 0;
-
-  ${props => props.$accent && `
-    border-color: var(--accent-border);
-    background:
-      radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.06), transparent 60%),
-      var(--surface-bg);
-  `}
 
   @media (max-width: 640px) {
     padding: var(--spacing-5);
@@ -475,60 +455,57 @@ export const PanelHeader = styled.div`
 `;
 
 export const StatusMarker = styled.span<{ $accent?: boolean }>`
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
   flex-shrink: 0;
-  background: ${props => (props.$accent ? 'var(--accent-primary)' : 'var(--dark-500)')};
+  background: ${props => (props.$accent ? 'var(--accent-primary)' : 'var(--text-muted)')};
 `;
 
 export const PanelTitle = styled.h2`
-  font-size: var(--text-lg);
-  font-weight: var(--font-bold);
-  color: var(--dark-50);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  font-stretch: 98%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
 `;
 
 export const PanelBody = styled.p`
   font-size: var(--text-base);
-  line-height: 1.75;
-  color: var(--dark-300);
+  line-height: var(--leading-body);
+  color: var(--text-secondary);
   max-width: 58ch;
 `;
 
-/* ─── Key Highlights ──────────────────────────────────────────────────────── */
+/* ─── Key Highlights (Drafted Spec Cells) ─────────────────────────────────── */
 
 export const HighlightsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-4);
+  gap: var(--spacing-8) var(--spacing-10);
 
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-3);
+    gap: var(--spacing-6);
   }
 `;
 
 export const HighlightCard = styled.article`
-  ${glassSurface}
-  padding: var(--spacing-6);
+  padding-top: var(--spacing-5);
+  border-top: 1px solid var(--border-default);
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-4);
   min-width: 0;
-
-  @media (max-width: 640px) {
-    padding: var(--spacing-5);
-    gap: var(--spacing-3);
-  }
 `;
 
 export const HighlightIconBox = styled.span`
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  background: var(--accent-subtle);
-  border: 1px solid var(--accent-border);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-blueprint);
+  border: 1px solid var(--border-default);
   color: var(--accent-text);
   display: inline-flex;
   align-items: center;
@@ -546,22 +523,21 @@ export const HighlightBody = styled.div`
   p {
     font-size: var(--text-sm);
     line-height: 1.65;
-    color: var(--dark-400);
+    color: var(--text-secondary);
   }
 `;
 
 /* ─── Outcome / Results ───────────────────────────────────────────────────── */
 
 export const OutcomeSurface = styled.div`
-  ${glassSurface}
+  background: var(--bg-blueprint);
+  border: 1px solid var(--border-default);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: var(--radius-xs);
   padding: var(--spacing-8);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-6);
-  border-color: var(--hairline-strong);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.05), transparent 55%),
-    var(--surface-bg);
 
   @media (max-width: 640px) {
     padding: var(--spacing-5);
@@ -574,7 +550,7 @@ export const OutcomeMetricsGrid = styled.div<{ $columns?: number }>`
   grid-template-columns: repeat(${props => Math.min(props.$columns ?? 4, 4)}, minmax(0, 1fr));
   gap: var(--spacing-4) var(--spacing-6);
   padding-bottom: var(--spacing-6);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--border-default);
 
   @media (max-width: 768px) {
     grid-template-columns: repeat(${props => (props.$columns === 3 ? 3 : 2)}, minmax(0, 1fr));
@@ -600,23 +576,29 @@ export const OutcomeMetric = styled.div`
 `;
 
 export const OutcomeValue = styled.span`
-  font-size: clamp(1.15rem, 1rem + 0.65vw, 1.5rem);
-  font-weight: var(--font-bold);
-  color: var(--dark-50);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  font-weight: var(--font-semibold);
+  font-stretch: 96%;
+  color: var(--accent-text);
   letter-spacing: var(--tracking-tight);
-  line-height: 1.2;
+  line-height: 1.15;
 `;
 
 export const OutcomeLabel = styled.span`
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--dark-400);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--text-muted);
   line-height: 1.4;
 `;
 
 export const OutcomeSummary = styled.p`
   font-size: var(--text-base);
-  line-height: 1.75;
-  color: var(--dark-200);
+  line-height: var(--leading-body);
+  color: var(--text-primary);
   max-width: 70ch;
 `;
 
@@ -625,7 +607,7 @@ export const OutcomeSummary = styled.p`
 export const ClosingGrid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: var(--spacing-10);
+  gap: var(--spacing-12);
   align-items: start;
 
   @media (max-width: 768px) {
@@ -639,9 +621,11 @@ export const LearningsBlock = styled.div`
 `;
 
 export const LearningsTitle = styled.h2`
-  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   font-weight: var(--font-semibold);
-  color: var(--dark-200);
+  font-stretch: 98%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
   margin-bottom: var(--spacing-4);
 `;
@@ -658,18 +642,18 @@ export const LearningsList = styled.ul`
     position: relative;
     padding-left: var(--spacing-5);
     font-size: var(--text-sm);
-    line-height: 1.7;
-    color: var(--dark-400);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
     max-width: 60ch;
 
     &::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 0.68em;
+      top: 0.65em;
       width: 6px;
-      height: 1px;
-      background: var(--dark-500);
+      height: 6px;
+      background: var(--accent-primary);
     }
   }
 `;
@@ -682,9 +666,11 @@ export const StackAndLinks = styled.div`
 `;
 
 export const GroupTitle = styled.h2`
-  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   font-weight: var(--font-semibold);
-  color: var(--dark-100);
+  font-stretch: 98%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
   margin-bottom: var(--spacing-4);
 `;
@@ -692,7 +678,6 @@ export const GroupTitle = styled.h2`
 export const TechBadgeList = styled.ul`
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
   gap: var(--spacing-2);
   list-style: none;
   padding: 0;
@@ -703,13 +688,13 @@ export const TechBadge = styled.li`
   ${chipSurface}
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  padding: 5px 12px;
-  border-radius: var(--radius-md);
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
   font-size: var(--text-xs);
   font-family: var(--font-mono);
-  font-weight: var(--font-medium);
-  color: var(--dark-200);
+  font-weight: var(--font-normal);
+  color: var(--text-secondary);
   white-space: nowrap;
 `;
 
@@ -720,20 +705,21 @@ export const ResourceList = styled.div`
 `;
 
 export const ResourceLink = styled.a`
-  ${glassSurface}
-  ${glassSurfaceHover}
+  ${surfaceBox}
+  ${surfaceBoxHover}
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-3);
   min-height: 48px;
   padding: var(--spacing-3) var(--spacing-4);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xs);
   text-decoration: none;
-  color: var(--dark-200);
+  color: var(--text-primary);
 
   &:hover {
     color: var(--accent-text);
+    border-color: var(--text-primary);
   }
 `;
 
@@ -764,8 +750,8 @@ export const ResourceHint = styled.span`
   gap: 6px;
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  color: var(--dark-400);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 
   svg {
     width: 14px;
@@ -781,7 +767,7 @@ export const PrevNextNav = styled.nav`
   gap: var(--spacing-4);
   padding-top: var(--spacing-10);
   margin-top: var(--spacing-4);
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--border-default);
 
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr);
@@ -791,8 +777,8 @@ export const PrevNextNav = styled.nav`
 `;
 
 export const NeighbourCard = styled(Link)<{ $align?: 'right' }>`
-  ${glassSurface}
-  ${glassSurfaceHover}
+  ${surfaceBox}
+  ${surfaceBoxHover}
   display: flex;
   flex-direction: column;
   align-items: ${props => (props.$align === 'right' ? 'flex-end' : 'flex-start')};
@@ -801,6 +787,10 @@ export const NeighbourCard = styled(Link)<{ $align?: 'right' }>`
   padding: var(--spacing-5) var(--spacing-6);
   text-decoration: none;
   min-width: 0;
+
+  &:hover {
+    border-color: var(--text-primary);
+  }
 
   @media (max-width: 640px) {
     align-items: flex-start;
@@ -815,9 +805,9 @@ export const NeighbourDirection = styled.span`
   gap: 6px;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wider);
+  letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-400);
+  color: var(--text-muted);
 
   svg {
     width: 14px;
@@ -827,11 +817,13 @@ export const NeighbourDirection = styled.span`
 `;
 
 export const NeighbourTitle = styled.span`
-  font-size: var(--text-base);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
   font-weight: var(--font-semibold);
-  color: var(--dark-100);
+  font-stretch: 98%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
-  line-height: 1.3;
+  line-height: 1.25;
   transition: color var(--transition-fast);
 
   ${NeighbourCard}:hover & {
@@ -840,6 +832,7 @@ export const NeighbourTitle = styled.span`
 `;
 
 export const NeighbourMeta = styled.span`
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--dark-500);
+  color: var(--text-muted);
 `;

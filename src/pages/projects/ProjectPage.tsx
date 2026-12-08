@@ -223,27 +223,27 @@ const ProjectPage: React.FC = () => {
 
               <HeroActions>
                 {project.liveDemo ? (
-                  <ActionLink $primary href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                  <ActionLink $variant="primary" $size="md" href={project.liveDemo} target="_blank" rel="noopener noreferrer">
                     <ExternalSVG /> Live demo
                   </ActionLink>
                 ) : project.download ? (
-                  <ActionLink $primary href={project.download} target="_blank" rel="noopener noreferrer">
+                  <ActionLink $variant="primary" $size="md" href={project.download} target="_blank" rel="noopener noreferrer">
                     <DownloadSVG /> Download
                   </ActionLink>
                 ) : (
-                  <ActionLink $primary href={project.github} target="_blank" rel="noopener noreferrer">
+                  <ActionLink $variant="primary" $size="md" href={project.github} target="_blank" rel="noopener noreferrer">
                     <GitHubSVG /> Source code
                   </ActionLink>
                 )}
 
                 {(project.liveDemo || project.download) && (
-                  <ActionLink href={project.github} target="_blank" rel="noopener noreferrer">
+                  <ActionLink $variant="secondary" $size="md" href={project.github} target="_blank" rel="noopener noreferrer">
                     <GitHubSVG /> Source code
                   </ActionLink>
                 )}
 
                 {project.liveDemo && project.download && (
-                  <ActionLink href={project.download} target="_blank" rel="noopener noreferrer">
+                  <ActionLink $variant="secondary" $size="md" href={project.download} target="_blank" rel="noopener noreferrer">
                     <DownloadSVG /> Download
                   </ActionLink>
                 )}
@@ -266,7 +266,7 @@ const ProjectPage: React.FC = () => {
             </HeroContent>
 
             {project.image ? (
-              <PreviewStage $lightPlate={previewRatio === 'banner'}>
+              <PreviewStage $ratio={previewRatio} $lightPlate={previewRatio === 'banner'}>
                 <PreviewFrame $ratio={previewRatio} $lightPlate={previewRatio === 'banner'}>
                   <img
                     src={project.image}
