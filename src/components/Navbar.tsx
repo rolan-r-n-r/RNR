@@ -54,6 +54,7 @@ const Logo = styled(Link)`
   align-items: center;
   gap: var(--spacing-2);
   min-height: 44px;
+  flex-shrink: 0;
   z-index: 10;
 
   &:hover { color: var(--text-primary); }
@@ -76,8 +77,10 @@ const BrandMeta = styled.span`
   padding-left: var(--spacing-4);
   border-left: 1px solid var(--border-default);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     display: none;
   }
 `;
@@ -96,6 +99,7 @@ const HeaderControls = styled.div`
   display: flex;
   align-items: stretch;
   gap: var(--spacing-4);
+  flex-shrink: 0;
 
   @media (max-width: 768px) {
     gap: var(--spacing-2);
@@ -121,6 +125,7 @@ const NavItem = styled(Link)<{ $active: boolean }>`
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 
   &:hover {
     color: var(--text-primary);
