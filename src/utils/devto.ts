@@ -196,6 +196,15 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     return getPosts();
 }
 
+const DEVTO_COVER_RE = /^https:\/\/media2\.dev\.to\/dynamic\/image\/width=\d+,height=\d+,/;
+
+/** Resize Dev.to Cloudinary-proxied cover images to match thumbnail slots. */
+export function getDevtoCoverUrl(url: string, width: number, height: number): string {
+    return DEVTO_COVER_RE.test(url)
+        ? url.replace(DEVTO_COVER_RE, `https://media2.dev.to/dynamic/image/width=${width},height=${height},`)
+        : url;
+}
+
 export function formatPostDate(dateString: string): string {
     return new Date(dateString).toLocaleDateString('en-US', {
         year: 'numeric',
