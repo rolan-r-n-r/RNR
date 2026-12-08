@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import styled from 'styled-components';
 import { m, AnimatePresence } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { glassPanel } from '../styles/surfaces';
+import { panelBox } from '../styles/surfaces';
 import { Button } from './layout/primitives';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
@@ -45,8 +45,6 @@ const Overlay = styled(m.div)`
   inset: 0;
   z-index: 9999;
   background: var(--scrim);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,73 +52,78 @@ const Overlay = styled(m.div)`
 `;
 
 const Modal = styled(m.div)`
-  ${glassPanel};
+  ${panelBox};
+  border-top: 2px solid var(--accent-primary);
+  border-radius: var(--radius-xs);
   width: 100%;
   max-width: 420px;
   position: relative;
-  padding: 44px 40px 36px;
+  padding: var(--spacing-10) var(--spacing-8) var(--spacing-8);
   text-align: center;
   overflow: hidden;
 
   > * { position: relative; z-index: 1; }
 
   @media (max-width: 480px) {
-    padding: 36px 28px 28px;
+    padding: var(--spacing-8) var(--spacing-6) var(--spacing-6);
   }
 `;
 
 const CloseButton = styled.button`
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: var(--spacing-3);
+  right: var(--spacing-3);
   z-index: 2;
   background: transparent;
-  border: none;
-  color: var(--dark-500);
+  border: 1px solid transparent;
+  color: var(--text-muted);
   cursor: pointer;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 
   &:hover {
-    background: var(--hairline-strong);
-    color: var(--dark-200);
+    background: var(--hover-bg);
+    border-color: var(--border-default);
+    color: var(--text-primary);
   }
 
   svg { width: 16px; height: 16px; }
 `;
 
 const IconWrapper = styled.div`
-  width: 52px;
-  height: 52px;
-  background: var(--accent-subtle);
-  border-radius: 50%;
-  border: 1px solid var(--accent-border);
+  width: 44px;
+  height: 44px;
+  background: var(--bg-blueprint);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 20px;
+  margin: 0 auto var(--spacing-5);
 `;
 
 const Title = styled.h2`
-  font-size: var(--text-xl);
-  font-weight: var(--font-bold);
-  color: var(--dark-50);
-  margin-bottom: 10px;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  font-stretch: 98%;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-2);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
 `;
 
 const Description = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-400);
+  color: var(--text-secondary);
   line-height: var(--leading-relaxed);
-  max-width: 320px;
-  margin: 0 auto var(--spacing-7);
+  max-width: 34ch;
+  margin: 0 auto var(--spacing-6);
 `;
 
 const ButtonGroup = styled.div`
@@ -137,7 +140,7 @@ const ModalButton = styled(Button)`
 const DismissLink = styled.button`
   background: none;
   border: none;
-  color: var(--dark-500);
+  color: var(--text-muted);
   font-size: var(--text-xs);
   cursor: pointer;
   margin-top: var(--spacing-4);
@@ -147,14 +150,14 @@ const DismissLink = styled.button`
   align-items: center;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 0.2s ease;
+  transition: color var(--transition-fast);
 
-  &:hover { color: var(--dark-300); }
+  &:hover { color: var(--text-primary); }
 `;
 
 const BriefcaseIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="var(--accent-primary)" strokeWidth="1.8"
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="var(--accent-text)" strokeWidth="1.6"
     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
     <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
@@ -191,7 +194,6 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
   const handleOpen = useCallback(() => {
     if (!isActive || readSeen()) return;
 
-    // No exit pitch on the page it points at, or on top of another dialog.
     if (normalizeRoutePath(pathname) === ROUTES.CONTACT) return;
     if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -207,8 +209,6 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
       onPrimaryAction();
     } else if (primaryActionPath) {
       navigate(primaryActionPath);
-    } else {
-      window.open('/Rolan_Lobo_Resume.pdf', '_blank', 'noopener,noreferrer');
     }
     handleClose();
   }, [onPrimaryAction, primaryActionPath, navigate, handleClose]);
@@ -235,17 +235,17 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.18 }}
           onClick={handleClose}
           role="presentation"
         >
           <Modal
             ref={modalRef}
             tabIndex={-1}
-            initial={{ scale: 0.97, opacity: 0, y: 10 }}
+            initial={{ scale: 0.98, opacity: 0, y: 8 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.97, opacity: 0, y: 10 }}
-            transition={{ type: 'spring', damping: 30, stiffness: 340 }}
+            exit={{ scale: 0.98, opacity: 0, y: 8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -268,9 +268,24 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
             <Description id="exit-popup-desc">{description}</Description>
 
             <ButtonGroup>
-              <ModalButton $variant="primary" $size="md" onClick={handlePrimaryClick} id="exit-popup-primary">
-                {primaryActionLabel}
-              </ModalButton>
+              {!onPrimaryAction && !primaryActionPath ? (
+                <ModalButton
+                  as="a"
+                  href="/RolanLobo_Resume.pdf"
+                  download="RolanLobo_Resume.pdf"
+                  $variant="primary"
+                  $size="md"
+                  onClick={handleClose}
+                  id="exit-popup-primary"
+                  aria-label="Download Resume — Rolan Lobo (PDF)"
+                >
+                  {primaryActionLabel}
+                </ModalButton>
+              ) : (
+                <ModalButton $variant="primary" $size="md" onClick={handlePrimaryClick} id="exit-popup-primary">
+                  {primaryActionLabel}
+                </ModalButton>
+              )}
               <ModalButton $variant="secondary" $size="md" onClick={handleSecondaryClick} id="exit-popup-secondary">
                 {secondaryActionLabel}
               </ModalButton>

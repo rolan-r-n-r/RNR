@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { m, AnimatePresence } from 'framer-motion';
-import { Button } from './layout/primitives';
-import { glassSurface, glassControl } from '../styles/surfaces';
+import { Button, ButtonSize } from './layout/primitives';
+import { panelBox, controlBox } from '../styles/surfaces';
 import { DownloadSVG } from './icons';
 
 interface ResumeDownloadProps {
   variant?: 'primary' | 'secondary' | 'outline';
-  size?: 'sm' | 'md' | 'lg';
+  size?: ButtonSize;
   tooltipPosition?: 'top' | 'right' | 'bottom' | 'left';
   showTooltip?: boolean;
   className?: string;
@@ -28,7 +28,7 @@ const ResumeButtonWrapper = styled.div`
   }
 `;
 
-const PreviewTooltip = styled(m.div) <{ $position: 'top' | 'right' | 'bottom' | 'left' }>`
+const PreviewTooltip = styled(m.div)<{ $position: 'top' | 'right' | 'bottom' | 'left' }>`
   position: absolute;
   z-index: 1000;
   pointer-events: none;
@@ -68,32 +68,35 @@ const PreviewTooltip = styled(m.div) <{ $position: 'top' | 'right' | 'bottom' | 
 `;
 
 const PreviewCard = styled.div`
-  ${glassSurface}
-  padding: var(--spacing-4);
-  width: 300px;
+  ${panelBox}
+  border-top: 2px solid var(--accent-primary);
+  border-radius: var(--radius-xs);
+  padding: var(--spacing-3);
+  width: 280px;
 `;
 
 const PreviewImageContainer = styled.div`
-  ${glassControl}
+  ${controlBox}
   width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   overflow: hidden;
-  margin-bottom: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
   position: relative;
 
   img {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: var(--radius-md);
   }
 `;
 
 const HintText = styled.p`
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--dark-400);
+  color: var(--text-muted);
   text-align: center;
   margin: 0;
+  letter-spacing: var(--tracking-wide);
 
   span {
     color: var(--accent-text);
@@ -145,8 +148,8 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
     >
       <Button
         as="a"
-        href="/Rolan_Lobo_Resume.pdf"
-        download="Rolan_Lobo_Resume.pdf"
+        href="/RolanLobo_Resume.pdf"
+        download="RolanLobo_Resume.pdf"
         $variant={variant}
         $size={size}
         aria-label="Download Resume — Rolan Lobo (PDF)"
@@ -159,14 +162,14 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
           <PreviewTooltip
             $position={tooltipPosition}
             aria-hidden="true"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.2 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.16 }}
           >
             <PreviewCard>
               <PreviewImageContainer>
-                <img src="/Resume_preview.avif" alt="" loading="lazy" decoding="async" />
+                <img src="/RolanLobo_Resume.avif" alt="" loading="lazy" decoding="async" />
               </PreviewImageContainer>
               <HintText>
                 <span>Click</span> to download full resume
