@@ -22,6 +22,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, extname, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync, brotliCompressSync } from 'node:zlib';
 import puppeteer from 'puppeteer-core';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -219,6 +220,30 @@ const HELMET_META_NAMES = new Set([
   'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt',
 ]);
 
+const THEME_INIT_SRC = readFileSync(resolve(__dirname, '../public/theme-init.js'), 'utf8')
+  .replace(/\r\n/g, '\n');
+
+/* Inline the built critical stylesheet and small theme-init bootstrap in
+   prerendered HTML so first paint has zero render-blocking network round-trips. */
+function inlineRenderBlockingAssets(html) {
+  let out = html.replace(
+    /<script src="\/theme-init\.js"><\/script>/,
+    () => `<script>${THEME_INIT_SRC}</script>`,
+  );
+
+  out = out.replace(
+    /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+    (match, href) => {
+      const cssFile = join(BUILD_DIR, href.replace(/^\//, ''));
+      if (!existsSync(cssFile)) return match;
+      const css = readFileSync(cssFile, 'utf8');
+      return `<style data-critical="true">${css}</style>`;
+    },
+  );
+
+  return out;
+}
+
 function markHelmetTags(html) {
   const headStart = html.indexOf('<head>');
   const headEnd = html.indexOf('</head>');
@@ -307,7 +332,7 @@ async function renderRoute(browser, route) {
       throw new Error(`Route ${route} rendered without an <h1> — refusing to write an empty page`);
     }
 
-    return { html: markHelmetTags(html), inlinedRules };
+    return { html: inlineRenderBlockingAssets(markHelmetTags(html)), inlinedRules };
   } finally {
     await page.close();
   }
@@ -341,6 +366,8 @@ async function main() {
       }
 
       writeFileSync(outFile, html, 'utf8');
+      if (existsSync(`${outFile}.gz`)) writeFileSync(`${outFile}.gz`, gzipSync(html));
+      if (existsSync(`${outFile}.br`)) writeFileSync(`${outFile}.br`, brotliCompressSync(html));
       console.log(`[prerender] ✓ ${route.padEnd(12)} → ${outFile.replace(BUILD_DIR, 'build')}`);
     }
 

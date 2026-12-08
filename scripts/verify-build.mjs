@@ -10,9 +10,11 @@
  * Run: node scripts/verify-build.mjs   (wired into postbuild)
  */
 
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gunzipSync, brotliDecompressSync } from 'node:zlib';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const BUILD_DIR = resolve(__dirname, '../build');
@@ -53,6 +55,15 @@ const fail = (message) => failures.push(message);
 
 const count = (haystack, pattern) => (haystack.match(pattern) ?? []).length;
 const attr = (html, pattern) => (html.match(pattern) ?? [])[1];
+
+function checkNoRenderBlockingAssets(where, html) {
+  if (/<script\s+src="\/theme-init\.js"/i.test(html)) {
+    fail(`${where}: external /theme-init.js remains render-blocking`);
+  }
+  if (/<link\s[^>]*rel="stylesheet"/i.test(html)) {
+    fail(`${where}: external stylesheet link remains render-blocking`);
+  }
+}
 
 function read(relative) {
   const file = join(BUILD_DIR, relative);
@@ -106,6 +117,7 @@ for (const [route, file, canonicalPath] of PAGES) {
   if (robots?.includes('noindex')) fail(`${where}: robots must not contain noindex`);
 
   if (!/<div id="root">\s*<[a-z]/i.test(html)) fail(`${where}: #root is empty — React render was not captured`);
+  checkNoRenderBlockingAssets(where, html);
 }
 
 /* ── 404 document ────────────────────────────────────────────────────────── */
@@ -130,6 +142,20 @@ if (notFound) {
   }
   if (count(notFound, /type="application\/ld\+json"/g) !== 0) {
     fail('build/404.html: must not emit entity JSON-LD');
+  }
+  checkNoRenderBlockingAssets('build/404.html', notFound);
+}
+
+/* ── Precompressed shell freshness ───────────────────────────────────────── */
+
+const builtIndexPath = join(BUILD_DIR, 'index.html');
+if (existsSync(builtIndexPath)) {
+  const builtIndex = readFileSync(builtIndexPath, 'utf8');
+  if (existsSync(`${builtIndexPath}.gz`) && gunzipSync(readFileSync(`${builtIndexPath}.gz`)).toString('utf8') !== builtIndex) {
+    fail('build/index.html.gz is stale relative to prerendered build/index.html');
+  }
+  if (existsSync(`${builtIndexPath}.br`) && brotliDecompressSync(readFileSync(`${builtIndexPath}.br`)).toString('utf8') !== builtIndex) {
+    fail('build/index.html.br is stale relative to prerendered build/index.html');
   }
 }
 
@@ -156,6 +182,19 @@ if (sitemap) {
 
 if (!existsSync(join(BUILD_DIR, 'Social_card.jpg'))) {
   fail('build/Social_card.jpg is missing — og:image would 404');
+}
+
+/* ── Inline theme-init CSP hash match ────────────────────────────────────── */
+
+const themeInitPath = resolve(__dirname, '../public/theme-init.js');
+const netlifyTomlPath = resolve(__dirname, '../netlify.toml');
+if (existsSync(themeInitPath) && existsSync(netlifyTomlPath)) {
+  const normalized = readFileSync(themeInitPath, 'utf8').replace(/\r\n/g, '\n');
+  const expectedHash = `sha256-${createHash('sha256').update(normalized).digest('base64')}`;
+  const toml = readFileSync(netlifyTomlPath, 'utf8');
+  if (!toml.includes(`'${expectedHash}'`)) {
+    fail(`netlify.toml CSP script-src must include '${expectedHash}' to match public/theme-init.js`);
+  }
 }
 
 /* ── Report ──────────────────────────────────────────────────────────────── */
