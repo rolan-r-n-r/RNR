@@ -112,6 +112,10 @@ export const StatBlock = styled.div`
     text-align: left;
     padding: var(--spacing-3) var(--spacing-4);
   }
+
+  @media (max-width: 420px) {
+    padding: var(--spacing-2) var(--spacing-3);
+  }
 `;
 
 export const StatNumber = styled.span`
@@ -135,6 +139,10 @@ export const StatLabel = styled.span`
   text-transform: uppercase;
   color: var(--text-muted);
   margin-top: 6px;
+
+  @media (max-width: 420px) {
+    font-size: var(--text-2xs);
+  }
 `;
 
 export const StatSeparator = styled.div`
