@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
 import { m, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
@@ -8,6 +8,21 @@ import { DevToSVG, GitHubSVG, InstagramSVG, LinkedInSVG } from '../components/ic
 import { AVAILABILITY, EMAIL, SITE_URL, SOCIALS } from '../utils/site';
 import { ROUTES } from '../utils/routes';
 import { FAQ_ITEMS } from '../data/faq';
+import {
+  CONTACT_FORM_NAME,
+  CONTACT_SUCCESS_MESSAGE,
+  ContactFormErrors,
+  ContactFormField,
+  ContactFormValues,
+  NETLIFY_SUBJECT_TEMPLATE,
+  buildNetlifyPayload,
+  getRemainingCooldownMs,
+  isRecentDuplicateSubmission,
+  recordSuccessfulSubmission,
+  submitContactPayload,
+  validateContactForm,
+  validateField,
+} from '../utils/contactForm';
 
 /* ══════════════════════════════════════════════════════════════════════════
    LAYOUT
@@ -420,6 +435,13 @@ const FieldGroup = styled.div`
   gap: 6px;
 `;
 
+const FieldLabelRow = styled.div`
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+`;
+
 const FieldLabel = styled.label`
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -431,6 +453,13 @@ const FieldLabel = styled.label`
   span {
     color: var(--accent-text);
   }
+`;
+
+const CharCounter = styled.span<{ $nearLimit?: boolean }>`
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: ${p => (p.$nearLimit ? 'var(--accent-text)' : 'var(--text-muted)')};
+  font-variant-numeric: tabular-nums;
 `;
 
 const fieldBase = css`
@@ -455,12 +484,16 @@ const fieldBase = css`
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
+
+  &[readonly] {
+    opacity: 0.78;
+  }
 `;
 
 const FieldInput = styled.input<{ $err?: boolean }>`
   ${fieldBase}
   border: 1px solid ${p => (p.$err ? 'var(--error)' : 'var(--input-border)')};
-  min-height: 46px;
+  min-height: 48px;
 
   &:focus {
     border-color: ${p => (p.$err ? 'var(--error)' : 'var(--accent-primary)')};
@@ -479,6 +512,9 @@ const FieldTextarea = styled.textarea<{ $err?: boolean }>`
 `;
 
 const FieldError = styled(m.p)`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--error);
@@ -527,6 +563,11 @@ const DirectLink = styled.a`
 
 const StatusBanner = styled(m.div)<{ $t: 'success' | 'error' }>`
   box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
   padding: 14px 16px;
   border-radius: var(--radius-xs);
   border: 1px solid ${p => (p.$t === 'success' ? 'rgba(var(--success-rgb), 0.35)' : 'rgba(var(--error-rgb), 0.35)')};
@@ -536,8 +577,47 @@ const StatusBanner = styled(m.div)<{ $t: 'success' | 'error' }>`
   line-height: var(--leading-normal);
 `;
 
+const StatusContent = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 240px;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+`;
+
+const RetryButton = styled.button`
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--error);
+  border: 1px solid rgba(var(--error-rgb), 0.45);
+  background: transparent;
+  padding: 8px 12px;
+  min-height: 36px;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+
+  &:hover:not(:disabled) {
+    background: rgba(var(--error-rgb), 0.12);
+    border-color: var(--error);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+`;
+
 const Spinner = () => (
   <m.span
+    aria-hidden="true"
     animate={{ rotate: 360 }}
     transition={{ repeat: Infinity, duration: 0.9, ease: 'linear' }}
     style={{
@@ -549,6 +629,20 @@ const Spinner = () => (
       borderRadius: '50%',
     }}
   />
+);
+
+const StatusIcon: React.FC<{ kind: 'success' | 'error' }> = ({ kind }) => (
+  kind === 'success' ? (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" />
+      <path d="m5.2 8.2 1.9 1.9 3.7-4" />
+    </svg>
+  ) : (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" />
+      <path d="M8 4.8v3.6M8 11.1h.01" />
+    </svg>
+  )
 );
 
 /* ─── Data ────────────────────────────────────────────────────────────────── */
@@ -567,81 +661,122 @@ const socials = SOCIALS.map(social => ({
 
 /* ─── Types ───────────────────────────────────────────────────────────────── */
 
-interface FD { name: string; email: string; subject: string; message: string; }
-interface FE { name?: string; email?: string; subject?: string; message?: string; }
+interface StatusState {
+  t: 'success' | 'error';
+  msg: string;
+  canRetry?: boolean;
+}
+
+const INITIAL_FORM: ContactFormValues = { name: '', email: '', subject: '', message: '' };
+const FIELD_INPUT_IDS: Record<ContactFormField, string> = {
+  name: 'c-name',
+  email: 'c-email',
+  subject: 'c-subject',
+  message: 'c-message',
+};
 
 /* ══════════════════════════════════════════════════════════════════════════
    COMPONENT
    ══════════════════════════════════════════════════════════════════════════ */
 
 const Contact: React.FC = () => {
-  const [form, setForm]   = useState<FD>({ name: '', email: '', subject: '', message: '' });
-  const [errs, setErrs]   = useState<FE>({});
-  const [busy, setBusy]   = useState(false);
-  const [status, setStatus] = useState<{ t: 'success' | 'error'; msg: string } | null>(null);
+  const [form, setForm] = useState<ContactFormValues>(INITIAL_FORM);
+  const [botField, setBotField] = useState('');
+  const [errs, setErrs] = useState<ContactFormErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<ContactFormField, boolean>>>({});
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<StatusState | null>(null);
+  const inFlightRef = useRef(false);
 
-  const change = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setForm(p => ({ ...p, [name]: value }));
-    if (errs[name as keyof FE]) setErrs(p => ({ ...p, [name]: undefined }));
-  };
+  const submittedFrom =
+    typeof window !== 'undefined'
+      ? `${SITE_URL}${window.location.pathname}`
+      : `${SITE_URL}${ROUTES.CONTACT}`;
 
-  const validateField = (field: keyof FD, value: string): string | undefined => {
-    const trimmed = value.trim();
-    if (field === 'name') return trimmed ? undefined : 'Name is required';
-    if (field === 'email') {
-      if (!trimmed) return 'Email is required';
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed) ? undefined : 'Enter a valid email';
+  const updateField = (field: ContactFormField, value: string) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+    setTouched(prev => (prev[field] ? prev : { ...prev, [field]: true }));
+    if (status?.t === 'success') setStatus(null);
+    if (errs[field]) {
+      const nextErr = validateField(field, value);
+      setErrs(prev => ({ ...prev, [field]: nextErr }));
     }
-    if (field === 'subject') return trimmed ? undefined : 'Subject is required';
-    if (field === 'message') {
-      if (!trimmed) return 'Message is required';
-      return trimmed.length < 10 ? 'At least 10 characters' : undefined;
+  };
+
+  const handleFieldBlur = (field: ContactFormField) => {
+    if (!touched[field] && !form[field].trim()) return;
+    const msg = validateField(field, form[field]);
+    setErrs(prev => ({ ...prev, [field]: msg }));
+  };
+
+  const runSubmission = async () => {
+    if (inFlightRef.current) return;
+
+    const found = validateContactForm(form);
+    setErrs(found);
+    if (Object.keys(found).length > 0) {
+      const order: ContactFormField[] = ['name', 'email', 'subject', 'message'];
+      const firstBad = order.find(k => found[k]);
+      if (firstBad) document.getElementById(FIELD_INPUT_IDS[firstBad])?.focus();
+      return;
     }
-    return undefined;
-  };
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    if (!value.trim()) return;
-    const msg = validateField(name as keyof FD, value);
-    if (msg) setErrs(p => ({ ...p, [name]: msg }));
-  };
+    const storage = typeof window !== 'undefined' ? window.sessionStorage : null;
+    const remainingMs = getRemainingCooldownMs(storage);
+    if (remainingMs > 0 || isRecentDuplicateSubmission(storage, form)) {
+      const waitSeconds = Math.max(1, Math.ceil(remainingMs / 1000));
+      setStatus({
+        t: 'error',
+        msg:
+          remainingMs > 0
+            ? `Your previous message was just sent. Please wait ${waitSeconds}s before sending another.`
+            : 'This exact message was just submitted. Please update your message before sending again.',
+        canRetry: false,
+      });
+      return;
+    }
 
-  const validate = (): FE => {
-    const e: FE = {};
-    (['name', 'email', 'subject', 'message'] as (keyof FD)[]).forEach(k => {
-      const msg = validateField(k, form[k]);
-      if (msg) e[k] = msg;
-    });
-    setErrs(e);
-    return e;
+    inFlightRef.current = true;
+    setBusy(true);
+    setStatus(null);
+
+    try {
+      const payload = buildNetlifyPayload({
+        values: form,
+        botField,
+        submittedFrom,
+      });
+
+      const isLocalPreview =
+        typeof window !== 'undefined' &&
+        ['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+        window.location.port !== '8888';
+
+      const result = await submitContactPayload({
+        payload,
+        simulateLocalSuccess: isLocalPreview,
+        fallbackEmail: EMAIL,
+      });
+
+      if (result.ok) {
+        recordSuccessfulSubmission(storage, form);
+        setStatus({ t: 'success', msg: CONTACT_SUCCESS_MESSAGE, canRetry: false });
+        setForm(INITIAL_FORM);
+        setBotField('');
+        setErrs({});
+        setTouched({});
+      } else {
+        setStatus({ t: 'error', msg: result.message, canRetry: true });
+      }
+    } finally {
+      inFlightRef.current = false;
+      setBusy(false);
+    }
   };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const found = validate();
-    if (Object.keys(found).length) {
-      const order: (keyof FE)[] = ['name', 'email', 'subject', 'message'];
-      const firstBad = order.find(k => found[k]);
-      if (firstBad) document.getElementById(`c-${firstBad}`)?.focus();
-      return;
-    }
-    setBusy(true);
-    setStatus(null);
-    try {
-      const body = new URLSearchParams({ 'form-name': 'contact', ...form });
-      if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-        await new Promise(r => setTimeout(r, 800));
-        setStatus({ t: 'success', msg: "Got it — I'll reply within 24 hours." });
-        setForm({ name: '', email: '', subject: '', message: '' });
-        return;
-      }
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
-      if (res.ok) { setStatus({ t: 'success', msg: "Got it — I'll reply within 24 hours." }); setForm({ name: '', email: '', subject: '', message: '' }); }
-      else throw new Error();
-    } catch { setStatus({ t: 'error', msg: `Something went wrong. Email me directly at ${EMAIL}` }); }
-    finally { setBusy(false); }
+    await runSubmission();
   };
 
   return (
@@ -712,34 +847,55 @@ const Contact: React.FC = () => {
             >
               <FormCard>
                 <CardHead>
-                  <CardTitle>Send a message</CardTitle>
+                  <CardTitle id="contact-form-title">Send a message</CardTitle>
                   <CardSubtitle>
                     Tell me what you're working on — I'll respond with honest thoughts on how I can help.
                   </CardSubtitle>
                 </CardHead>
 
                 <CardBody
-                  name="contact"
+                  name={CONTACT_FORM_NAME}
                   method="POST"
                   data-netlify="true"
                   data-netlify-honeypot="bot-field"
                   onSubmit={submit}
+                  aria-labelledby="contact-form-title"
                   noValidate
                 >
-                  <input type="hidden" name="form-name" value="contact" />
-                  <p hidden><label>Don't fill this: <input name="bot-field" tabIndex={-1} aria-hidden="true" /></label></p>
+                  <input type="hidden" name="form-name" value={CONTACT_FORM_NAME} />
+                  <input type="hidden" name="subject" data-remove-prefix value={NETLIFY_SUBJECT_TEMPLATE} />
+                  <input type="hidden" name="submitted_from" value={submittedFrom} />
+                  <p hidden aria-hidden="true">
+                    <label htmlFor="c-bot-field">
+                      Leave this field empty:
+                      <input
+                        id="c-bot-field"
+                        name="bot-field"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        value={botField}
+                        onChange={e => setBotField(e.target.value)}
+                      />
+                    </label>
+                  </p>
 
                   <FieldRow>
                     <FieldGroup>
                       <FieldLabel htmlFor="c-name">Name <span aria-hidden="true">*</span></FieldLabel>
                       <FieldInput
                         type="text" id="c-name" name="name" required aria-required="true"
-                        aria-invalid={!!errs.name}
+                        aria-invalid={errs.name ? 'true' : 'false'}
                         aria-describedby={errs.name ? 'c-name-err' : undefined}
-                        placeholder="Your name" value={form.name} onChange={change} onBlur={handleBlur} $err={!!errs.name} maxLength={100} autoComplete="name" enterKeyHint="next"
+                        placeholder="Your name" value={form.name}
+                        onChange={e => updateField('name', e.target.value)}
+                        onBlur={() => handleFieldBlur('name')}
+                        readOnly={busy}
+                        $err={!!errs.name} minLength={2} maxLength={100} autoComplete="name" enterKeyHint="next"
                       />
                       <AnimatePresence>
-                        {errs.name && <FieldError id="c-name-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.name}</FieldError>}
+                        {errs.name && <FieldError id="c-name-err" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.name}</FieldError>}
                       </AnimatePresence>
                     </FieldGroup>
 
@@ -747,12 +903,16 @@ const Contact: React.FC = () => {
                       <FieldLabel htmlFor="c-email">Email <span aria-hidden="true">*</span></FieldLabel>
                       <FieldInput
                         type="email" id="c-email" name="email" required aria-required="true"
-                        aria-invalid={!!errs.email}
+                        aria-invalid={errs.email ? 'true' : 'false'}
                         aria-describedby={errs.email ? 'c-email-err' : undefined}
-                        placeholder="you@example.com" value={form.email} onChange={change} onBlur={handleBlur} $err={!!errs.email} maxLength={254} autoComplete="email" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="next"
+                        placeholder="you@example.com" value={form.email}
+                        onChange={e => updateField('email', e.target.value)}
+                        onBlur={() => handleFieldBlur('email')}
+                        readOnly={busy}
+                        $err={!!errs.email} maxLength={254} autoComplete="email" autoCorrect="off" autoCapitalize="none" spellCheck={false} inputMode="email" enterKeyHint="next"
                       />
                       <AnimatePresence>
-                        {errs.email && <FieldError id="c-email-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.email}</FieldError>}
+                        {errs.email && <FieldError id="c-email-err" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.email}</FieldError>}
                       </AnimatePresence>
                     </FieldGroup>
                   </FieldRow>
@@ -760,32 +920,52 @@ const Contact: React.FC = () => {
                   <FieldGroup>
                     <FieldLabel htmlFor="c-subject">Subject <span aria-hidden="true">*</span></FieldLabel>
                     <FieldInput
-                      type="text" id="c-subject" name="subject" required aria-required="true"
-                      aria-invalid={!!errs.subject}
+                      type="text" id="c-subject" name="message_subject" required aria-required="true"
+                      aria-invalid={errs.subject ? 'true' : 'false'}
                       aria-describedby={errs.subject ? 'c-sub-err' : undefined}
-                      placeholder="What's on your mind?" value={form.subject} onChange={change} onBlur={handleBlur} $err={!!errs.subject} maxLength={150} enterKeyHint="next"
+                      placeholder="What's on your mind?" value={form.subject}
+                      onChange={e => updateField('subject', e.target.value)}
+                      onBlur={() => handleFieldBlur('subject')}
+                      readOnly={busy}
+                      $err={!!errs.subject} minLength={3} maxLength={150} enterKeyHint="next"
                     />
                     <AnimatePresence>
-                      {errs.subject && <FieldError id="c-sub-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.subject}</FieldError>}
+                      {errs.subject && <FieldError id="c-sub-err" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.subject}</FieldError>}
                     </AnimatePresence>
                   </FieldGroup>
 
                   <FieldGroup>
-                    <FieldLabel htmlFor="c-message">Message <span aria-hidden="true">*</span></FieldLabel>
+                    <FieldLabelRow>
+                      <FieldLabel htmlFor="c-message">Message <span aria-hidden="true">*</span></FieldLabel>
+                      <CharCounter $nearLimit={form.message.length >= 4500} aria-hidden="true">
+                        {form.message.length} / 5000
+                      </CharCounter>
+                    </FieldLabelRow>
                     <FieldTextarea
                       id="c-message" name="message" required aria-required="true"
-                      aria-invalid={!!errs.message}
+                      aria-invalid={errs.message ? 'true' : 'false'}
                       aria-describedby={errs.message ? 'c-msg-err' : undefined}
                       placeholder="Tell me about the project, what you need, or just say hello…"
-                      value={form.message} onChange={change} onBlur={handleBlur} $err={!!errs.message} maxLength={5000}
+                      value={form.message}
+                      onChange={e => updateField('message', e.target.value)}
+                      onBlur={() => handleFieldBlur('message')}
+                      readOnly={busy}
+                      $err={!!errs.message} minLength={10} maxLength={5000}
                     />
                     <AnimatePresence>
-                      {errs.message && <FieldError id="c-msg-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.message}</FieldError>}
+                      {errs.message && <FieldError id="c-msg-err" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.message}</FieldError>}
                     </AnimatePresence>
                   </FieldGroup>
 
                   <FormActions>
-                    <SubmitBtn type="submit" $variant="primary" $size="md" disabled={busy} whileTap={{ scale: 0.98 }}>
+                    <SubmitBtn
+                      type="submit"
+                      $variant="primary"
+                      $size="md"
+                      disabled={busy}
+                      aria-busy={busy}
+                      whileTap={busy ? undefined : { scale: 0.98 }}
+                    >
                       {busy ? <><Spinner />Sending…</> : 'Send message'}
                     </SubmitBtn>
                     <DirectLink href={`mailto:${EMAIL}`} aria-label="Email Rolan directly">
@@ -798,12 +978,21 @@ const Contact: React.FC = () => {
                       {status && (
                         <StatusBanner
                           $t={status.t}
+                          role={status.t === 'error' ? 'alert' : 'status'}
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.25 }}
                         >
-                          {status.msg}
+                          <StatusContent>
+                            <StatusIcon kind={status.t} />
+                            <span>{status.msg}</span>
+                          </StatusContent>
+                          {status.t === 'error' && status.canRetry && (
+                            <RetryButton type="button" onClick={() => void runSubmission()} disabled={busy}>
+                              Try again
+                            </RetryButton>
+                          )}
                         </StatusBanner>
                       )}
                     </AnimatePresence>
