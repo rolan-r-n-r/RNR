@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components';
 import { m, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
 import FAQSchema from '../components/FAQSchema';
-import { glassSurface, glassControl } from '../styles/surfaces';
+import { Container, RegisterRow, buttonStyles, ButtonVariant, ButtonSize } from '../components/layout/primitives';
 import { DevToSVG, GitHubSVG, InstagramSVG, LinkedInSVG } from '../components/icons';
 import { AVAILABILITY, EMAIL, SITE_URL, SOCIALS } from '../utils/site';
 import { ROUTES } from '../utils/routes';
@@ -13,42 +13,24 @@ import { FAQ_ITEMS } from '../data/faq';
    LAYOUT
    ══════════════════════════════════════════════════════════════════════════ */
 
-/** Page-level wrapper — accounts for fixed navbar height (≈72px) */
 const PageWrapper = styled.div`
   box-sizing: border-box;
   width: 100%;
-  padding-top: 128px;
-  padding-bottom: 96px;
+  padding-top: calc(var(--nav-height) + var(--spacing-8));
+  padding-bottom: var(--spacing-24);
 
-  @media (max-width: 1024px) { padding-top: 108px; padding-bottom: 72px; }
-  @media (max-width: 768px)  { padding-top: 92px;  padding-bottom: 56px; }
+  @media (max-width: 1024px) { padding-top: calc(var(--nav-height) + var(--spacing-6)); padding-bottom: var(--spacing-16); }
+  @media (max-width: 768px)  { padding-top: calc(var(--nav-height) + var(--spacing-6)); padding-bottom: var(--spacing-14); }
 `;
 
-/** Centred max-width container — matches Navbar island (1200px) */
-const Wrap = styled.div`
-  box-sizing: border-box;
-  width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: 0 var(--spacing-12);
-
-  @media (max-width: 1024px) { padding: 0 var(--spacing-8); }
-  @media (max-width: 640px)  { padding: 0 var(--spacing-5); }
-`;
-
-/**
- * Two-column grid.
- * Left  → info panel   (minmax keeps it from shrinking below 320px)
- * Right → form panel   (1fr fills remaining space)
- */
 const Grid = styled.div`
   display: grid;
-  grid-template-columns: minmax(320px, 420px) 1fr;
-  gap: var(--spacing-16);
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: var(--spacing-14);
   align-items: start;
 
   @media (max-width: 1024px) {
-    grid-template-columns: minmax(280px, 380px) 1fr;
+    grid-template-columns: minmax(260px, 360px) 1fr;
     gap: var(--spacing-10);
   }
 
@@ -66,81 +48,83 @@ const InfoPanel = styled.div`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 0;
 `;
 
-/* ─── Intro ─────────────────────────────────────────────────────────────── */
-
 const IntroSection = styled.div`
-  padding-bottom: var(--spacing-10);
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: var(--spacing-10);
+  padding-bottom: var(--spacing-8);
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: var(--spacing-8);
 `;
 
 const PageLabel = styled.p`
-  font-size: var(--text-xs);
-  font-weight: var(--font-bold);
-  letter-spacing: var(--tracking-widest);
-  text-transform: uppercase;
-  color: var(--dark-500);
-  margin: 0 0 var(--spacing-5);
-`;
-
-const Headline = styled.h1`
-  font-size: clamp(1.85rem, 3vw, 2.6rem);
-  font-weight: var(--font-extrabold);
-  color: var(--dark-100);
-  letter-spacing: var(--tracking-tighter);
-  line-height: var(--leading-none);
-  margin: 0 0 var(--spacing-4);
-`;
-
-const Subline = styled.p`
-  font-size: 0.95rem;
-  color: var(--dark-400);
-  line-height: var(--leading-body);
-  margin: 0 0 var(--spacing-6);
-  max-width: 360px;
-`;
-
-const AvailPill = styled.div`
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  padding: 6px 14px;
-  border: 1px solid rgba(var(--success-rgb), 0.22);
-  border-radius: 999px;
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
   font-weight: var(--font-medium);
-  color: var(--success);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 var(--spacing-4);
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent-primary);
+    flex-shrink: 0;
+  }
+`;
+
+const Headline = styled.h1`
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.4rem);
+  font-weight: var(--font-semibold);
+  font-stretch: 104%;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 0.98;
+  margin: 0 0 var(--spacing-5);
+
+  span {
+    display: block;
+    margin-top: var(--spacing-2);
+    font-size: 0.78em;
+    font-weight: var(--font-medium);
+    font-stretch: 94%;
+    color: var(--text-muted);
+    letter-spacing: -0.02em;
+  }
+`;
+
+const Subline = styled.p`
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 var(--spacing-6);
+  max-width: 40ch;
+`;
+
+const AvailStatus = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 6px 10px;
+  background: var(--surface-bg);
+  border: 1px solid var(--border-default);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
   width: fit-content;
 `;
 
-const PulseDot = styled.span`
+const StatusSquare = styled.span`
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--success);
+  background: var(--accent-primary);
   flex-shrink: 0;
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    background: rgba(var(--success-rgb), 0.2);
-    animation: pulse 2s ease-out infinite;
-  }
-
-  @keyframes pulse {
-    0%   { transform: scale(0.8); opacity: 1; }
-    100% { transform: scale(1.9); opacity: 0; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &::after { animation: none; }
-  }
 `;
 
 /* ─── Details table ─────────────────────────────────────────────────────── */
@@ -148,18 +132,20 @@ const PulseDot = styled.span`
 const DetailsSection = styled.div``;
 
 const BlockLabel = styled.p`
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: var(--font-bold);
+  font-weight: var(--font-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-500);
-  margin: 0 0 var(--spacing-5);
+  color: var(--text-muted);
+  margin: 0 0 var(--spacing-4);
 `;
 
 const DetailsTable = styled.dl`
   margin: 0;
   display: flex;
   flex-direction: column;
+  border-top: 1px solid var(--border-default);
 `;
 
 const DetailsRow = styled.div`
@@ -168,23 +154,35 @@ const DetailsRow = styled.div`
   align-items: baseline;
   gap: var(--spacing-4);
   padding: var(--spacing-3) 0;
-  border-bottom: 1px solid var(--hairline-faint);
+  border-bottom: 1px solid var(--border-default);
 
-  &:last-child { border-bottom: none; }
+  @media (max-width: 420px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
 `;
 
 const DetailsKey = styled.dt`
-  font-size: 0.85rem;
-  color: var(--dark-600);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
   font-weight: var(--font-medium);
   flex-shrink: 0;
 `;
 
 const DetailsVal = styled.dd`
-  font-size: 0.85rem;
-  color: var(--dark-200);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
   text-align: right;
   margin: 0;
+
+  @media (max-width: 420px) {
+    text-align: left;
+  }
 `;
 
 /* ─── Social links ──────────────────────────────────────────────────────── */
@@ -192,7 +190,7 @@ const DetailsVal = styled.dd`
 const SocialsSection = styled.section`
   margin-top: var(--spacing-14);
   padding-top: var(--spacing-10);
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--border-default);
 
   @media (max-width: 768px) {
     margin-top: var(--spacing-10);
@@ -200,62 +198,12 @@ const SocialsSection = styled.section`
   }
 `;
 
-/* ─── FAQ ───────────────────────────────────────────────────────────────── */
-
-const FaqSection = styled.section`
-  margin-top: var(--spacing-12);
-  padding-top: var(--spacing-12);
-  border-top: 1px solid var(--hairline);
-`;
-
-const FaqTitle = styled.h2`
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-  font-weight: var(--font-bold);
-  color: var(--dark-100);
-  letter-spacing: var(--tracking-tight);
-  margin-bottom: var(--spacing-6);
-`;
-
-const FaqList = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-6) var(--spacing-8);
-  margin: 0;
-
-  @media (min-width: 769px) {
-    > div:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (max-width: 768px) { grid-template-columns: 1fr; }
-`;
-
-const FaqItem = styled.div`
-  padding: var(--spacing-4) 0;
-  border-top: 1px solid var(--hairline-faint);
-`;
-
-const FaqQuestion = styled.dt`
-  font-size: var(--text-base);
-  font-weight: var(--font-semibold);
-  color: var(--dark-200);
-  margin-bottom: var(--spacing-2);
-`;
-
-const FaqAnswer = styled.dd`
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--dark-400);
-  line-height: var(--leading-body);
-`;
-
 const SocialList = styled.div`
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--spacing-3);
+  gap: var(--spacing-4);
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -271,21 +219,23 @@ const SocialLink = styled.a`
   justify-content: space-between;
   gap: var(--spacing-2);
   padding: 12px 14px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xs);
   background: var(--surface-bg);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border-default);
   text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease;
+  color: var(--text-muted);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   min-height: 52px;
   min-width: 0;
 
   &:hover {
     background: var(--surface-bg-hover);
-    border-color: var(--surface-border-hover);
+    border-color: var(--border-strong);
+    color: var(--accent-text);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 `;
@@ -297,37 +247,31 @@ const SocialLeft = styled.div`
 `;
 
 const SocialIconBox = styled.span`
-  ${glassControl}
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-md);
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--dark-500);
-  transition: color 0.18s ease, border-color 0.18s ease;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
 
   svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     fill: currentColor;
   }
 
   ${SocialLink}:hover & {
-    color: var(--dark-200);
-    border-color: var(--control-border-hover);
+    color: var(--accent-text);
   }
 `;
 
 const SocialName = styled.span`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: var(--font-medium);
-  color: var(--dark-400);
+  color: var(--text-primary);
   white-space: nowrap;
-  transition: color 0.18s ease;
-
-  ${SocialLink}:hover & { color: var(--dark-100); }
 `;
 
 const SocialRight = styled.div`
@@ -340,22 +284,79 @@ const SocialRight = styled.div`
 const SocialHandle = styled.span`
   font-size: var(--text-xs);
   font-family: var(--font-mono);
-  color: var(--dark-500);
+  color: var(--text-muted);
   white-space: nowrap;
 `;
 
 const ArrowSVG = () => (
-  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="var(--dark-700)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M2 9 9 2M4 2h5v5" />
   </svg>
 );
 
+/* ─── FAQ ───────────────────────────────────────────────────────────────── */
+
+const FaqSection = styled.section`
+  margin-top: var(--spacing-12);
+  padding-top: var(--spacing-12);
+  border-top: 1px solid var(--border-default);
+`;
+
+const FaqTitle = styled.h2`
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  font-stretch: 98%;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--spacing-8);
+`;
+
+const FaqList = styled.dl`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6) var(--spacing-10);
+  margin: 0;
+
+  @media (min-width: 769px) {
+    > div:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+`;
+
+const FaqItem = styled.div`
+  padding: var(--spacing-5) 0;
+  border-top: 1px solid var(--border-default);
+`;
+
+const FaqQuestion = styled.dt`
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  font-stretch: 98%;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-2);
+`;
+
+const FaqAnswer = styled.dd`
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+`;
+
 /* ══════════════════════════════════════════════════════════════════════════
-   RIGHT COLUMN — FORM PANEL
+   RIGHT COLUMN — SPECIFICATION FORM SHEET
    ══════════════════════════════════════════════════════════════════════════ */
 
 const FormCard = styled.div`
-  ${glassSurface}
+  background: var(--surface-bg);
+  border: 1px solid var(--border-default);
+  border-top: 2px solid var(--text-primary);
+  border-radius: var(--radius-xs);
   box-sizing: border-box;
   width: 100%;
   height: auto;
@@ -365,24 +366,27 @@ const FormCard = styled.div`
 
 const CardHead = styled.div`
   box-sizing: border-box;
-  padding: var(--spacing-8) var(--spacing-8) var(--spacing-6);
-  border-bottom: 1px solid var(--hairline);
+  padding: var(--spacing-6) var(--spacing-8);
+  background: var(--bg-blueprint);
+  border-bottom: 1px solid var(--border-default);
 
-  @media (max-width: 1024px) { padding: var(--spacing-6) var(--spacing-6) var(--spacing-5); }
-  @media (max-width: 768px)  { padding: var(--spacing-5) var(--spacing-5) var(--spacing-4); }
+  @media (max-width: 1024px) { padding: var(--spacing-6); }
+  @media (max-width: 768px)  { padding: var(--spacing-5); }
 `;
 
 const CardTitle = styled.h2`
-  font-size: 1.2rem;
-  font-weight: var(--font-bold);
-  color: var(--dark-200);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  font-stretch: 98%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
   margin: 0 0 6px;
 `;
 
 const CardSubtitle = styled.p`
-  font-size: 0.85rem;
-  color: var(--dark-600);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
   line-height: var(--leading-relaxed);
   margin: 0;
 `;
@@ -398,14 +402,13 @@ const CardBody = styled.form`
   @media (max-width: 768px)  { padding: var(--spacing-5); }
 `;
 
-/* Name + Email side-by-side */
 const FieldRow = styled.div`
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-4);
 
-  @media (max-width: 580px) {
+  @media (max-width: 640px) {
     grid-template-columns: 1fr;
   }
 `;
@@ -418,133 +421,118 @@ const FieldGroup = styled.div`
 `;
 
 const FieldLabel = styled.label`
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-semibold);
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-600);
+  color: var(--text-secondary);
+
+  span {
+    color: var(--accent-text);
+  }
 `;
 
 const fieldBase = css`
-  ${glassControl}
-  /* Composite the translucent control tint over an opaque dark base so the
-     backdrop-filter no longer samples the page glow — inputs and the taller
-     textarea then read identically regardless of size or position. */
-  background-image: linear-gradient(var(--control-bg), var(--control-bg));
-  background-color: var(--dark-900);
   box-sizing: border-box;
   width: 100%;
   padding: 11px 14px;
-  border-radius: var(--radius-md);
-  color: var(--dark-100);
-  font-size: 0.875rem;
+  border-radius: var(--radius-xs);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: max(1rem, 0.9375rem);
   font-family: inherit;
   line-height: var(--leading-normal);
-  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 
-  &::placeholder { color: var(--dark-500); }
+  &::placeholder { color: var(--text-muted); }
 
   &:focus {
-    outline: none;
-    background-image: linear-gradient(var(--control-bg-hover), var(--control-bg-hover));
-    background-color: var(--dark-900);
+    background: var(--input-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 `;
 
 const FieldInput = styled.input<{ $err?: boolean }>`
   ${fieldBase}
-  border: 1px solid ${p => p.$err ? 'rgba(var(--error-rgb), 0.65)' : 'var(--control-border)'};
-  height: 44px; /* equal height across all inputs */
+  border: 1px solid ${p => (p.$err ? 'var(--error)' : 'var(--input-border)')};
+  min-height: 46px;
 
   &:focus {
-    border-color: ${p => p.$err ? 'var(--error)' : 'var(--accent-primary)'};
-    box-shadow: 0 0 0 2px ${p => p.$err ? 'rgba(var(--error-rgb), 0.18)' : 'var(--accent-subtle)'};
+    border-color: ${p => (p.$err ? 'var(--error)' : 'var(--accent-primary)')};
   }
 `;
 
 const FieldTextarea = styled.textarea<{ $err?: boolean }>`
   ${fieldBase}
-  border: 1px solid ${p => p.$err ? 'rgba(var(--error-rgb), 0.65)' : 'var(--control-border)'};
+  border: 1px solid ${p => (p.$err ? 'var(--error)' : 'var(--input-border)')};
   min-height: 160px;
   resize: vertical;
 
   &:focus {
-    border-color: ${p => p.$err ? 'var(--error)' : 'var(--accent-primary)'};
-    box-shadow: 0 0 0 2px ${p => p.$err ? 'rgba(var(--error-rgb), 0.18)' : 'var(--accent-subtle)'};
+    border-color: ${p => (p.$err ? 'var(--error)' : 'var(--accent-primary)')};
   }
 `;
 
 const FieldError = styled(m.p)`
-  font-size: 0.72rem;
-  color: rgba(var(--error-rgb), 0.85);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--error);
   margin: 0;
   line-height: var(--leading-snug);
 `;
 
-/* Submit row — button left, email link right */
 const FormActions = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-4);
   flex-wrap: wrap;
-  padding-top: var(--spacing-1); /* +spacing-1 on top of the parent's spacing-5 gap ≈ spacing-6 from the last field */
+  padding-top: var(--spacing-2);
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     flex-direction: column;
     align-items: stretch;
   }
 `;
 
-const SubmitBtn = styled(m.button)`
-  box-sizing: border-box;
-  padding: 11px 28px;
-  background: var(--accent-fill);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  font-weight: var(--font-bold);
-  font-size: 0.875rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-2);
+const SubmitBtn = styled(m.button)<{ $variant?: ButtonVariant; $size?: ButtonSize }>`
+  ${buttonStyles}
   white-space: nowrap;
-  min-height: 44px;
-  transition: background 0.18s ease, opacity 0.18s ease;
 
-  &:hover:not(:disabled) { background: var(--accent-fill-hover); }
-  &:active:not(:disabled) { background: var(--accent-fill-press); }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-  &:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-  @media (max-width: 480px) { width: 100%; }
+  @media (max-width: 640px) { width: 100%; }
 `;
 
 const DirectLink = styled.a`
-  font-size: 0.85rem;
-  color: var(--dark-500);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
   text-decoration: none;
-  transition: color 0.18s ease;
+  transition: color var(--transition-fast);
   min-height: 44px;
   display: flex;
   align-items: center;
 
   &:hover { color: var(--accent-text); }
-  &:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; border-radius: 2px; }
+  &:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
 
-  @media (max-width: 480px) { justify-content: center; }
+  @media (max-width: 640px) { justify-content: center; }
 `;
 
 const StatusBanner = styled(m.div)<{ $t: 'success' | 'error' }>`
   box-sizing: border-box;
   padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid ${p => p.$t === 'success' ? 'rgba(var(--success-rgb), 0.2)' : 'rgba(var(--error-rgb), 0.2)'};
-  background: ${p => p.$t === 'success' ? 'rgba(var(--success-rgb), 0.05)' : 'rgba(var(--error-rgb), 0.05)'};
-  color: ${p => p.$t === 'success' ? 'var(--success)' : 'rgba(var(--error-rgb), 0.9)'};
-  font-size: 0.875rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid ${p => (p.$t === 'success' ? 'rgba(var(--success-rgb), 0.35)' : 'rgba(var(--error-rgb), 0.35)')};
+  background: ${p => (p.$t === 'success' ? 'rgba(var(--success-rgb), 0.08)' : 'rgba(var(--error-rgb), 0.08)')};
+  color: ${p => (p.$t === 'success' ? 'var(--success)' : 'var(--error)')};
+  font-size: var(--text-sm);
   line-height: var(--leading-normal);
 `;
 
@@ -552,7 +540,14 @@ const Spinner = () => (
   <m.span
     animate={{ rotate: 360 }}
     transition={{ repeat: Infinity, duration: 0.9, ease: 'linear' }}
-    style={{ display: 'inline-block', width: 13, height: 13, border: '2px solid rgba(255,255,255,0.35)', borderTopColor: '#ffffff', borderRadius: '50%' }}
+    style={{
+      display: 'inline-block',
+      width: 13,
+      height: 13,
+      border: '2px solid rgba(128, 128, 128, 0.35)',
+      borderTopColor: 'var(--cta-primary-fg)',
+      borderRadius: '50%',
+    }}
   />
 );
 
@@ -627,7 +622,6 @@ const Contact: React.FC = () => {
     e.preventDefault();
     const found = validate();
     if (Object.keys(found).length) {
-      // Move focus to the first invalid field so keyboard/SR users land on it.
       const order: (keyof FE)[] = ['name', 'email', 'subject', 'message'];
       const firstBad = order.find(k => found[k]);
       if (firstBad) document.getElementById(`c-${firstBad}`)?.focus();
@@ -661,30 +655,39 @@ const Contact: React.FC = () => {
       <FAQSchema />
 
       <PageWrapper>
-        <Wrap>
+        <Container>
+          <RegisterRow
+            $compactMobile
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <span>05 / CONTACT</span>
+            <span>DIRECT INQUIRY TERMINAL</span>
+            <span>IST · UTC +5:30</span>
+          </RegisterRow>
+
           <Grid>
-
-            {/* ══ LEFT — INFO PANEL ══════════════════════════════════════ */}
             <InfoPanel>
-
-              {/* Intro */}
               <IntroSection>
-                <PageLabel>Contact</PageLabel>
-                <Headline>Let's build<br />something good.</Headline>
+                <PageLabel>Contact // Inquiry</PageLabel>
+                <Headline>
+                  Let's build
+                  <span>something solid.</span>
+                </Headline>
                 <Subline>
                   Open to freelance projects, contracts, and collaborations.
                   I read every message and reply within 24 hours with honest
                   thoughts on how I can help.
                 </Subline>
-                <AvailPill>
-                  <PulseDot aria-hidden="true" />
+                <AvailStatus>
+                  <StatusSquare aria-hidden="true" />
                   {AVAILABILITY}
-                </AvailPill>
+                </AvailStatus>
               </IntroSection>
 
-              {/* Details */}
               <DetailsSection>
-                <BlockLabel>Details</BlockLabel>
+                <BlockLabel>SPEC // Operational Parameters</BlockLabel>
                 <DetailsTable>
                   {[
                     ['Location',    'Karnataka, India'],
@@ -700,14 +703,12 @@ const Contact: React.FC = () => {
                   ))}
                 </DetailsTable>
               </DetailsSection>
-
             </InfoPanel>
 
-            {/* ══ RIGHT — FORM CARD ═════════════════════════════════════ */}
             <m.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.42, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
               <FormCard>
                 <CardHead>
@@ -726,9 +727,8 @@ const Contact: React.FC = () => {
                   noValidate
                 >
                   <input type="hidden" name="form-name" value="contact" />
-                  <p hidden><label>Don't fill this: <input name="bot-field" /></label></p>
+                  <p hidden><label>Don't fill this: <input name="bot-field" tabIndex={-1} aria-hidden="true" /></label></p>
 
-                  {/* Name + Email */}
                   <FieldRow>
                     <FieldGroup>
                       <FieldLabel htmlFor="c-name">Name <span aria-hidden="true">*</span></FieldLabel>
@@ -736,7 +736,7 @@ const Contact: React.FC = () => {
                         type="text" id="c-name" name="name" required aria-required="true"
                         aria-invalid={!!errs.name}
                         aria-describedby={errs.name ? 'c-name-err' : undefined}
-                        placeholder="Your name" value={form.name} onChange={change} onBlur={handleBlur} $err={!!errs.name} maxLength={100} autoComplete="name"
+                        placeholder="Your name" value={form.name} onChange={change} onBlur={handleBlur} $err={!!errs.name} maxLength={100} autoComplete="name" enterKeyHint="next"
                       />
                       <AnimatePresence>
                         {errs.name && <FieldError id="c-name-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.name}</FieldError>}
@@ -749,7 +749,7 @@ const Contact: React.FC = () => {
                         type="email" id="c-email" name="email" required aria-required="true"
                         aria-invalid={!!errs.email}
                         aria-describedby={errs.email ? 'c-email-err' : undefined}
-                        placeholder="you@example.com" value={form.email} onChange={change} onBlur={handleBlur} $err={!!errs.email} maxLength={254} autoComplete="email"
+                        placeholder="you@example.com" value={form.email} onChange={change} onBlur={handleBlur} $err={!!errs.email} maxLength={254} autoComplete="email" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="next"
                       />
                       <AnimatePresence>
                         {errs.email && <FieldError id="c-email-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.email}</FieldError>}
@@ -757,21 +757,19 @@ const Contact: React.FC = () => {
                     </FieldGroup>
                   </FieldRow>
 
-                  {/* Subject */}
                   <FieldGroup>
                     <FieldLabel htmlFor="c-subject">Subject <span aria-hidden="true">*</span></FieldLabel>
                     <FieldInput
                       type="text" id="c-subject" name="subject" required aria-required="true"
                       aria-invalid={!!errs.subject}
                       aria-describedby={errs.subject ? 'c-sub-err' : undefined}
-                      placeholder="What's on your mind?" value={form.subject} onChange={change} onBlur={handleBlur} $err={!!errs.subject} maxLength={150}
+                      placeholder="What's on your mind?" value={form.subject} onChange={change} onBlur={handleBlur} $err={!!errs.subject} maxLength={150} enterKeyHint="next"
                     />
                     <AnimatePresence>
                       {errs.subject && <FieldError id="c-sub-err" role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{errs.subject}</FieldError>}
                     </AnimatePresence>
                   </FieldGroup>
 
-                  {/* Message */}
                   <FieldGroup>
                     <FieldLabel htmlFor="c-message">Message <span aria-hidden="true">*</span></FieldLabel>
                     <FieldTextarea
@@ -786,17 +784,15 @@ const Contact: React.FC = () => {
                     </AnimatePresence>
                   </FieldGroup>
 
-                  {/* Actions */}
                   <FormActions>
-                    <SubmitBtn type="submit" disabled={busy} whileTap={{ scale: 0.97 }}>
+                    <SubmitBtn type="submit" $variant="primary" $size="md" disabled={busy} whileTap={{ scale: 0.98 }}>
                       {busy ? <><Spinner />Sending…</> : 'Send message'}
                     </SubmitBtn>
                     <DirectLink href={`mailto:${EMAIL}`} aria-label="Email Rolan directly">
-                      or email directly
+                      or email directly →
                     </DirectLink>
                   </FormActions>
 
-                  {/* Status banner */}
                   <div aria-live="polite" aria-atomic="true">
                     <AnimatePresence>
                       {status && (
@@ -805,7 +801,7 @@ const Contact: React.FC = () => {
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0 }}
-                          transition={{ duration: 0.28 }}
+                          transition={{ duration: 0.25 }}
                         >
                           {status.msg}
                         </StatusBanner>
@@ -819,7 +815,7 @@ const Contact: React.FC = () => {
           </Grid>
 
           <SocialsSection aria-labelledby="contact-socials-title">
-            <BlockLabel id="contact-socials-title">Find me on</BlockLabel>
+            <BlockLabel id="contact-socials-title">External // Network Endpoints</BlockLabel>
             <SocialList>
               {socials.map(({ name, handle, href, Icon }) => (
                 <SocialLink key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} — @${handle}`}>
@@ -847,7 +843,7 @@ const Contact: React.FC = () => {
               ))}
             </FaqList>
           </FaqSection>
-        </Wrap>
+        </Container>
       </PageWrapper>
     </>
   );

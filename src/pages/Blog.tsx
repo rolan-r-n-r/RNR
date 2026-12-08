@@ -2,8 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { m } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Container } from '../components/layout/primitives';
-import { glassSurface, glassSurfaceHover, glassControl, chipSurface } from '../styles/surfaces';
+import { Container, Button, RegisterRow } from '../components/layout/primitives';
+import { surfaceBoxHover } from '../styles/surfaces';
 import SEO from '../components/SEO';
 import { formatPostDate, type BlogPost } from '../utils/devto';
 import { useDevtoPosts } from '../hooks/useDevtoPosts';
@@ -15,12 +15,12 @@ import BlogCard from '../components/BlogCard';
 /* ─── Layout ──────────────────────────────────────────────────────────────── */
 
 const PageWrapper = styled.div`
-  padding-top: 100px;
+  padding-top: calc(var(--nav-height) + var(--spacing-8));
   padding-bottom: var(--spacing-20);
   min-height: 100vh;
 
   @media (max-width: 768px) {
-    padding-top: 90px;
+    padding-top: calc(var(--nav-height) + var(--spacing-6));
     padding-bottom: var(--spacing-16);
   }
 `;
@@ -30,68 +30,73 @@ const HeroRow = styled.div`
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--spacing-8);
-  padding: var(--spacing-12) 0 var(--spacing-10);
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: var(--spacing-10);
+  padding: var(--spacing-4) 0 var(--spacing-10);
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: var(--spacing-6);
 
   @media (max-width: 768px) {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-4);
-    padding: var(--spacing-8) 0 var(--spacing-8);
-    margin-bottom: var(--spacing-8);
+    padding: var(--spacing-2) 0 var(--spacing-8);
   }
 `;
 
-const HeroLeft = styled(m.div)``;
+const HeroLeft = styled(m.div)`
+  min-width: 0;
+`;
 
 const PageLabel = styled.p`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  font-weight: var(--font-bold);
+  font-weight: var(--font-medium);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-600);
+  color: var(--accent-text);
   margin-bottom: var(--spacing-3);
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent-primary);
+    flex-shrink: 0;
+  }
 `;
 
 const PageTitle = styled(m.h1)`
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: var(--font-extrabold);
-  color: var(--dark-50);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem);
+  font-weight: var(--font-semibold);
+  font-stretch: 104%;
+  color: var(--text-primary);
   letter-spacing: var(--tracking-tighter);
-  line-height: 1.05;
+  line-height: var(--leading-none);
   margin-bottom: var(--spacing-4);
 `;
 
 const PageSubtitle = styled(m.p)`
-  font-size: var(--text-base);
-  color: var(--dark-500);
-  max-width: 480px;
-  line-height: 1.65;
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 52ch;
+  line-height: var(--leading-relaxed);
+
+  @media (max-width: 640px) {
+    font-size: var(--text-base);
+  }
 `;
 
 const HeroRight = styled(m.div)`
   flex-shrink: 0;
 `;
 
-const DevToLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: var(--spacing-1) 0;
-  gap: var(--spacing-2);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  color: var(--dark-400);
-  text-decoration: none;
-  transition: color 0.18s ease;
+const DevToLink = styled(Button)`
+  svg { width: 14px; height: 14px; opacity: 0.8; transition: opacity var(--transition-fast); }
 
-  svg { width: 14px; height: 14px; opacity: 0.7; transition: opacity 0.18s ease; }
-
-  &:hover {
-    color: var(--accent-text);
-    svg { opacity: 1; }
-  }
+  &:hover svg { opacity: 1; }
 `;
 
 /* ─── Filter & search bar ─────────────────────────────────────────────────── */
@@ -101,15 +106,17 @@ const FilterRow = styled(m.div)`
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--spacing-3);
-  margin-bottom: var(--spacing-8);
+  gap: var(--spacing-4);
+  padding-bottom: var(--spacing-6);
+  margin-bottom: var(--spacing-10);
+  border-bottom: 1px solid var(--border-default);
   max-width: 100%;
 `;
 
 const FilterControls = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: var(--spacing-6);
   flex-wrap: wrap;
   flex: 1 1 auto;
   min-width: 0;
@@ -119,74 +126,69 @@ const FilterControls = styled.div`
     width: 100%;
     flex-direction: column;
     align-items: stretch;
+    gap: var(--spacing-3);
   }
 `;
 
 const FilterBar = styled.div`
-  ${glassSurface}
   display: flex;
   align-items: center;
-  gap: 2px;
-  border-radius: var(--radius-lg);
-  padding: 4px;
+  flex-wrap: wrap;
+  gap: var(--spacing-1) var(--spacing-3);
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  &::-webkit-scrollbar { display: none; }
 
   @media (max-width: 640px) {
     width: 100%;
+    gap: var(--spacing-1) var(--spacing-2);
   }
 `;
 
 const FilterTab = styled.button<{ $active: boolean }>`
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  min-height: 36px;
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  justify-content: center;
+  padding: var(--spacing-2) var(--spacing-2);
+  min-width: 44px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  font-weight: ${props => (props.$active ? 'var(--font-semibold)' : 'var(--font-normal)')};
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.18s ease, color 0.18s ease;
+  background: transparent;
   border: none;
-  font-family: inherit;
+  border-bottom: 2px solid ${props => (props.$active ? 'var(--accent-primary)' : 'transparent')};
+  color: ${props => (props.$active ? 'var(--text-primary)' : 'var(--text-muted)')};
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 
-  @media (max-width: 640px) {
-    min-height: 44px;
+  &:hover {
+    color: var(--text-primary);
   }
-
-  ${props => props.$active ? `
-    background: var(--hairline-strong);
-    color: var(--dark-100);
-  ` : `
-    background: transparent;
-    color: var(--dark-400);
-    &:hover { background: var(--hairline-faint); color: var(--dark-200); }
-  `}
 `;
 
 const SearchInput = styled.input`
-  ${glassControl}
-  height: 44px;
+  min-height: 42px;
   min-width: 220px;
   flex: 1 1 220px;
-  max-width: 300px;
-  padding: 0 var(--spacing-4);
-  border-radius: var(--radius-lg);
-  font-size: var(--text-sm);
-  color: var(--dark-100);
+  max-width: 280px;
+  padding: 0 var(--spacing-3);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  font-size: max(1rem, 0.875rem);
+  color: var(--text-primary);
 
-  &::placeholder { color: var(--dark-500); }
+  &::placeholder { color: var(--text-muted); }
 
   &:focus {
-    outline: none;
     border-color: var(--accent-primary);
-    box-shadow: 0 0 0 2px var(--accent-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 
   @media (max-width: 768px) {
@@ -197,44 +199,54 @@ const SearchInput = styled.input`
 `;
 
 const PostCount = styled.p`
-  font-size: var(--text-sm);
-  color: var(--dark-500);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 `;
 
 /* ─── Featured editorial article ──────────────────────────────────────────── */
 
 const SectionLabelHeading = styled.h2`
-  font-size: var(--text-xs);
-  font-weight: var(--font-bold);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--font-semibold);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: var(--dark-400);
+  color: var(--text-muted);
   margin-bottom: var(--spacing-4);
 `;
 
 const FeaturedSection = styled.section`
-  margin-bottom: var(--spacing-10);
+  margin-bottom: var(--spacing-12);
 `;
 
 const FeaturedArticleCard = styled.a`
-  ${glassSurface}
-  ${glassSurfaceHover}
+  background: var(--surface-bg);
+  border: 1px solid var(--border-default);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: var(--radius-xs);
+  ${surfaceBoxHover}
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: var(--spacing-8);
   padding: var(--spacing-8);
   text-decoration: none;
   align-items: center;
 
-  &:hover .featured-title { color: var(--dark-50); }
+  &:hover {
+    border-color: var(--text-primary);
+    border-top-color: var(--accent-primary);
+  }
+
+  &:hover .featured-title { color: var(--accent-text); }
   &:hover .featured-arrow { color: var(--accent-text); transform: translate(2px, -2px); }
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
     gap: var(--spacing-5);
-    padding: var(--spacing-6);
+    padding: var(--spacing-5);
   }
 `;
 
@@ -249,24 +261,23 @@ const FeaturedMeta = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--spacing-2);
+  gap: var(--spacing-3);
   font-size: var(--text-xs);
   font-family: var(--font-mono);
-  color: var(--dark-400);
+  color: var(--text-muted);
 `;
 
 const FeaturedTag = styled.span`
-  ${chipSurface}
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
   font-size: var(--text-2xs);
-  color: var(--dark-400);
+  color: var(--accent-text);
 `;
 
 const FeaturedArticleTitle = styled.h2`
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-  font-weight: var(--font-bold);
-  color: var(--dark-100);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.15rem);
+  font-weight: var(--font-semibold);
+  font-stretch: 98%;
+  color: var(--text-primary);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   transition: color var(--transition-fast);
@@ -274,16 +285,19 @@ const FeaturedArticleTitle = styled.h2`
 
 const FeaturedArticleExcerpt = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-300);
+  color: var(--text-secondary);
   line-height: var(--leading-relaxed);
-  max-width: 65ch;
+  max-width: 60ch;
 `;
 
 const FeaturedReadMore = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
   font-weight: var(--font-semibold);
   color: var(--accent-text);
   margin-top: var(--spacing-2);
@@ -295,11 +309,11 @@ const FeaturedReadMore = styled.span`
 
 const FeaturedCover = styled.div`
   width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-lg);
+  aspect-ratio: 21 / 9;
+  border-radius: var(--radius-xs);
   overflow: hidden;
-  background: var(--dark-900);
-  border: 1px solid var(--hairline);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
 
   img {
     width: 100%;
@@ -322,15 +336,14 @@ const postListFadeIn = keyframes`
 
 const PostList = styled.div`
   min-height: 240px;
-  animation: ${postListFadeIn} 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-  /* BlogCard rows handle their own borders — no wrapper border needed */
+  border-top: 1px solid var(--border-default);
+  animation: ${postListFadeIn} 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 `;
 
-/* One shimmer keyframe, shared by every skeleton element. */
 const shimmer = keyframes`
-  0%   { opacity: 0.4; }
-  50%  { opacity: 0.7; }
-  100% { opacity: 0.4; }
+  0%   { opacity: 0.45; }
+  50%  { opacity: 0.85; }
+  100% { opacity: 0.45; }
 `;
 
 const SkeletonRow = styled.div`
@@ -338,7 +351,7 @@ const SkeletonRow = styled.div`
   grid-template-columns: 1fr var(--blog-thumb-w);
   gap: var(--spacing-6);
   padding: var(--spacing-6) 0;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--border-default);
 
   @media (max-width: 640px) { grid-template-columns: 1fr; }
 `;
@@ -352,23 +365,21 @@ const SkeletonLines = styled.div`
 const SkeletonLine = styled.div<{ $w?: string; $h?: string }>`
   height: ${p => p.$h ?? '14px'};
   width: ${p => p.$w ?? '100%'};
-  background: var(--hairline-faint);
-  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-xs);
   animation: ${shimmer} 1.6s ease-in-out infinite;
 `;
 
 const SkeletonThumb = styled.div`
   width: var(--blog-thumb-w);
   height: var(--blog-thumb-h);
-  border-radius: var(--radius-md);
-  background: var(--hairline-faint);
+  border-radius: var(--radius-xs);
+  background: var(--bg-secondary);
   animation: ${shimmer} 1.6s ease-in-out infinite;
 
   @media (max-width: 640px) { display: none; }
 `;
 
-/* Single skeleton row — reused by the loading list and each card's Suspense
-   fallback so the two can never drift out of sync. */
 function SkeletonRowBlock() {
   return (
     <SkeletonRow>
@@ -391,55 +402,59 @@ const StateBox = styled(m.div)`
 `;
 
 const StateTitle = styled.p`
-  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
   font-weight: var(--font-semibold);
-  color: var(--dark-300);
-  margin-bottom: var(--spacing-3);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-2);
 `;
 
 const StateBody = styled.p`
   font-size: var(--text-sm);
-  color: var(--dark-600);
+  color: var(--text-secondary);
   margin-bottom: var(--spacing-6);
 `;
 
 const StateLink = styled.a`
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--accent-text);
   text-decoration: none;
-  transition: opacity 0.18s ease;
-  /* Reset so the same component renders cleanly as <button> (filter reset). */
+  transition: opacity var(--transition-fast);
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
-  font-family: inherit;
-  &:hover { opacity: 0.75; }
+  &:hover { text-decoration: underline; }
 `;
 
 /* ─── Footer strip ────────────────────────────────────────────────────────── */
 
 const FooterStrip = styled.div`
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: var(--spacing-12);
-  border-top: 1px solid var(--divider);
+  gap: var(--spacing-6);
+  padding-top: var(--spacing-10);
   margin-top: var(--spacing-4);
 `;
 
 const FooterStripLink = styled.a`
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: var(--spacing-1) 0;
+  min-height: 40px;
+  padding: var(--spacing-1) var(--spacing-2);
   gap: var(--spacing-2);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: var(--font-medium);
-  color: var(--dark-400);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
   text-decoration: none;
-  transition: color 0.18s ease;
+  transition: color var(--transition-fast);
 
   svg { width: 13px; height: 13px; }
   &:hover { color: var(--accent-text); }
@@ -447,9 +462,9 @@ const FooterStripLink = styled.a`
 
 /* ─── Constants ───────────────────────────────────────────────────────────── */
 
+const INITIAL_ARCHIVE_COUNT = 11;
 const SKELETON_COUNT = 6;
 
-// Most frequently used tags across all posts (used for topic filtering)
 function collectTags(posts: BlogPost[]): string[] {
   const counts = new Map<string, number>();
   for (const post of posts) {
@@ -469,9 +484,8 @@ const Blog: React.FC = () => {
   const { posts, loading, error } = useDevtoPosts();
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
 
-  // If a re-fetch drops the tag the user had selected, clear the filter so the
-  // list falls back to all posts instead of silently emptying.
   useEffect(() => {
     if (activeTag && !posts.some(p => p.tags?.some(t => t.name === activeTag))) {
       setActiveTag(null);
@@ -497,6 +511,9 @@ const Blog: React.FC = () => {
 
   const featuredPost = !isFiltered && visiblePosts.length > 0 ? visiblePosts[0] : null;
   const archivePosts = featuredPost ? visiblePosts.slice(1) : visiblePosts;
+  const hasMoreArchive = !isFiltered && archivePosts.length > INITIAL_ARCHIVE_COUNT;
+  const displayedArchivePosts =
+    hasMoreArchive && !showAll ? archivePosts.slice(0, INITIAL_ARCHIVE_COUNT) : archivePosts;
 
   return (
     <>
@@ -508,7 +525,6 @@ const Blog: React.FC = () => {
         type="website"
       />
 
-      {/* JSON-LD — CollectionPage for Google */}
       <Helmet>
         <script type="application/ld+json">
           {JSON.stringify({
@@ -541,14 +557,25 @@ const Blog: React.FC = () => {
       <PageWrapper data-blog-state={loading ? 'loading' : error ? 'error' : 'ready'}>
         <Container>
 
-          {/* ── Hero ── */}
+          <RegisterRow
+            $compact
+            $compactMobile
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <span>04 / WRITING</span>
+            <span>ENGINEERING DISPATCHES</span>
+            <span>DEV.TO SYNDICATION</span>
+          </RegisterRow>
+
           <HeroRow>
             <HeroLeft
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.42 }}
             >
-              <PageLabel>Writing</PageLabel>
+              <PageLabel>Writing // Dev.to</PageLabel>
               <PageTitle>Technical Writing</PageTitle>
               <PageSubtitle>
                 {BLOG_INTRO}
@@ -558,9 +585,12 @@ const Blog: React.FC = () => {
             <HeroRight
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.42, delay: 0.14 }}
             >
               <DevToLink
+                as="a"
+                $variant="secondary"
+                $size="md"
                 href="https://dev.to/rolan_r_n_r"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -570,17 +600,17 @@ const Blog: React.FC = () => {
             </HeroRight>
           </HeroRow>
 
-          {/* ── Filters + search + count ── */}
           {!loading && !error && posts.length > 0 && (
             <FilterRow
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.3 }}
+              transition={{ duration: 0.35, delay: 0.18 }}
             >
               <FilterControls>
                 {tags.length > 0 && (
                   <FilterBar role="group" aria-label="Filter by topic">
                     <FilterTab
+                      type="button"
                       $active={activeTag === null}
                       onClick={() => setActiveTag(null)}
                       aria-pressed={activeTag === null}
@@ -589,6 +619,7 @@ const Blog: React.FC = () => {
                     </FilterTab>
                     {tags.map(tag => (
                       <FilterTab
+                        type="button"
                         key={tag}
                         $active={activeTag === tag}
                         onClick={() => setActiveTag(activeTag === tag ? null : tag)}
@@ -605,6 +636,9 @@ const Blog: React.FC = () => {
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search articles…"
                   aria-label="Search technical writing"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
                 />
               </FilterControls>
               <PostCount>
@@ -613,7 +647,6 @@ const Blog: React.FC = () => {
             </FilterRow>
           )}
 
-          {/* ── Loading skeletons ── */}
           {loading && (
             <div>
               {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
@@ -622,12 +655,11 @@ const Blog: React.FC = () => {
             </div>
           )}
 
-          {/* ── Error ── */}
           {!loading && error && (
             <StateBox
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.35 }}
             >
               <StateTitle>Couldn't load articles</StateTitle>
               <StateBody>The Dev.to API may be temporarily unavailable.</StateBody>
@@ -641,12 +673,11 @@ const Blog: React.FC = () => {
             </StateBox>
           )}
 
-          {/* ── Empty ── */}
           {!loading && !error && posts.length === 0 && (
             <StateBox
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.35 }}
             >
               <StateTitle>No articles yet</StateTitle>
               <StateBody>Check back soon — I publish regularly on Dev.to.</StateBody>
@@ -660,12 +691,11 @@ const Blog: React.FC = () => {
             </StateBox>
           )}
 
-          {/* ── Filtered to nothing ── */}
           {!loading && !error && posts.length > 0 && visiblePosts.length === 0 && (
             <StateBox
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.35 }}
             >
               <StateTitle>No matching articles</StateTitle>
               <StateBody>Try clearing the topic filter or search query.</StateBody>
@@ -679,10 +709,9 @@ const Blog: React.FC = () => {
             </StateBox>
           )}
 
-          {/* ── Featured lead article (unfiltered) ── */}
           {!loading && !error && featuredPost && (
             <FeaturedSection aria-label="Featured article">
-              <SectionLabelHeading>Latest Article</SectionLabelHeading>
+              <SectionLabelHeading>SPEC // Latest Dispatch</SectionLabelHeading>
               <FeaturedArticleCard
                 href={featuredPost.url}
                 target="_blank"
@@ -719,8 +748,7 @@ const Blog: React.FC = () => {
                       width={1000}
                       height={420}
                       loading="eager"
-                      decoding="async"
-                      crossOrigin="anonymous"
+                      decoding="sync"
                       referrerPolicy="no-referrer"
                     />
                   </FeaturedCover>
@@ -729,21 +757,34 @@ const Blog: React.FC = () => {
             </FeaturedSection>
           )}
 
-          {/* ── Post list ── */}
           {!loading && !error && archivePosts.length > 0 && (
             <section>
               <SectionLabelHeading>
-                {featuredPost ? 'More Articles' : activeTag ? `#${activeTag}` : 'Matching Articles'}
+                {featuredPost ? 'Index // Archive' : activeTag ? `#${activeTag}` : 'Matching Articles'}
               </SectionLabelHeading>
               <PostList key={`${activeTag ?? 'all'}-${normalizedQuery}`}>
-                {archivePosts.map((post) => (
-                  <BlogCard key={post.id} post={post} headingAs="h3" />
+                {displayedArchivePosts.map((post) => (
+                  <BlogCard key={post.id} post={post} headingAs="h3" activeTag={activeTag} />
                 ))}
               </PostList>
+              {hasMoreArchive && (
+                <div style={{ display: 'flex', justifyContent: 'center', marginTop: 'var(--spacing-8)' }}>
+                  <Button
+                    type="button"
+                    $variant="outline"
+                    $size="md"
+                    aria-expanded={showAll}
+                    onClick={() => setShowAll(prev => !prev)}
+                  >
+                    {showAll
+                      ? 'Show fewer articles'
+                      : `Show all ${archivePosts.length} archived articles`}
+                  </Button>
+                </div>
+              )}
             </section>
           )}
 
-          {/* ── Footer strip ── */}
           {!loading && !error && posts.length > 0 && (
             <FooterStrip>
               <FooterStripLink
@@ -756,9 +797,8 @@ const Blog: React.FC = () => {
             </FooterStrip>
           )}
 
-          {/* Static fallback for crawlers */}
           <noscript>
-            <p style={{ color: 'var(--dark-400)', marginTop: '2rem', fontSize: '0.875rem' }}>
+            <p style={{ color: 'var(--text-secondary)', marginTop: '2rem', fontSize: '0.875rem' }}>
               Articles are loaded from Dev.to.{' '}
               <a href="https://dev.to/rolan_r_n_r" rel="noopener noreferrer">
                 Read all articles by Rolan Lobo on Dev.to →
