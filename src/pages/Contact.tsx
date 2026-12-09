@@ -4,7 +4,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
 import FAQSchema from '../components/FAQSchema';
 import { Container, RegisterRow, buttonStyles, ButtonVariant, ButtonSize } from '../components/layout/primitives';
-import { DevToSVG, GitHubSVG, InstagramSVG, LinkedInSVG } from '../components/icons';
+import { DevToSVG, GitHubSVG, InstagramSVG, LinkedInSVG, XSVG } from '../components/icons';
 import { AVAILABILITY, EMAIL, SITE_URL, SOCIALS } from '../utils/site';
 import { ROUTES } from '../utils/routes';
 import { FAQ_ITEMS } from '../data/faq';
@@ -650,6 +650,7 @@ const StatusIcon: React.FC<{ kind: 'success' | 'error' }> = ({ kind }) => (
 const SOCIAL_ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
   GitHub: GitHubSVG,
   LinkedIn: LinkedInSVG,
+  X: XSVG,
   Instagram: InstagramSVG,
   'Dev.to': DevToSVG,
 };
@@ -1009,7 +1010,7 @@ const Contact: React.FC = () => {
               {socials.map(({ name, handle, href, Icon }) => (
                 <SocialLink key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} — @${handle}`}>
                   <SocialLeft>
-                    <SocialIconBox><Icon /></SocialIconBox>
+                    {Icon && <SocialIconBox><Icon /></SocialIconBox>}
                     <SocialName>{name}</SocialName>
                   </SocialLeft>
                   <SocialRight>

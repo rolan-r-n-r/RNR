@@ -29,7 +29,7 @@ const PERSON_LD = JSON.stringify({
   image: `${SITE_URL}/images/Home_dp_600.avif`,
   sameAs: SOCIAL_PROFILE_URLS,
   jobTitle: 'Full-Stack, Systems & Security Software Developer',
-  worksFor: { '@type': 'Organization', name: 'Freelance' },
+  description: SITE_DESCRIPTION,
   address: {
     '@type': 'PostalAddress',
     addressRegion: 'Karnataka',
@@ -59,7 +59,7 @@ const PERSON_LD = JSON.stringify({
     'Flutter',
     'Software Engineering',
     'Local-First Software',
-    'Cybersecurity',
+    'Application Security',
     'Data Encryption',
     'AES-256',
     'ECDH Key Exchange',

@@ -744,7 +744,6 @@ const Home: React.FC = () => {
     <>
       <SEO
         title="Rolan Lobo — Full-Stack, Systems & Security Developer"
-        description="Full-stack web platforms, Rust & Tauri systems, applied AI tools, and security-first software — local when privacy matters, cloud when scale makes sense."
         image={OG_IMAGE}
         url={`${SITE_URL}/`}
       />
