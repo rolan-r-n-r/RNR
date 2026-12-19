@@ -195,7 +195,7 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
     if (!isActive || readSeen()) return;
 
     if (normalizeRoutePath(pathname) === ROUTES.CONTACT) return;
-    if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+    if (document.querySelector('[role="dialog"][aria-modal="true"], dialog[open]')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     setIsVisible(true);
