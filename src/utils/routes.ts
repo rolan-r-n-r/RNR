@@ -3,6 +3,7 @@ export const ROUTES = {
   ABOUT: '/about/',
   PROJECTS: '/projects/',
   BLOG: '/blog/',
+  CERTIFICATIONS: '/certifications/',
   CONTACT: '/contact/',
 } as const;
 

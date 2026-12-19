@@ -32,6 +32,7 @@ export const NAV = [
   { path: ROUTES.ABOUT, label: 'About' },
   { path: ROUTES.PROJECTS, label: 'Work' },
   { path: ROUTES.BLOG, label: 'Blog' },
+  { path: ROUTES.CERTIFICATIONS, label: 'Certifications' },
   { path: ROUTES.CONTACT, label: 'Contact' },
 ] as const;
 

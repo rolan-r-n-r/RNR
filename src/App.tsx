@@ -19,6 +19,7 @@ const loadProjects = () => import('./pages/Projects');
 const loadProjectPage = () => import('./pages/projects/ProjectPage');
 const loadContact = () => import('./pages/Contact');
 const loadBlog = () => import('./pages/Blog');
+const loadCertifications = () => import('./pages/Certifications');
 const loadNotFound = () => import('./pages/NotFound');
 
 const Navbar = lazy(loadNavbar);
@@ -31,6 +32,7 @@ const Projects = lazy(loadProjects);
 const ProjectPage = lazy(loadProjectPage);
 const Contact = lazy(loadContact);
 const Blog = lazy(loadBlog);
+const Certifications = lazy(loadCertifications);
 const NotFound = lazy(loadNotFound);
 
 /** Preload shell and active route chunks before first React render so
@@ -44,6 +46,7 @@ export async function preloadInitialRoute(pathname: string): Promise<void> {
   else if (normalized === ROUTES.PROJECTS) routeLoader = loadProjects;
   else if (normalized.startsWith(ROUTES.PROJECTS)) routeLoader = loadProjectPage;
   else if (normalized === ROUTES.BLOG) routeLoader = loadBlog;
+  else if (normalized === ROUTES.CERTIFICATIONS) routeLoader = loadCertifications;
   else if (normalized === ROUTES.CONTACT) routeLoader = loadContact;
 
   await Promise.all([loadNavbar(), loadFooter(), routeLoader()]);
@@ -95,6 +98,11 @@ function AppRoutes() {
         <Route path={ROUTES.BLOG} element={
           <ErrorBoundary fallback={<PageError message="Blog page failed to load" />}>
             <Blog />
+          </ErrorBoundary>
+        } />
+        <Route path={ROUTES.CERTIFICATIONS} element={
+          <ErrorBoundary fallback={<PageError message="Certifications page failed to load" />}>
+            <Certifications />
           </ErrorBoundary>
         } />
         <Route path={ROUTES.CONTACT} element={
