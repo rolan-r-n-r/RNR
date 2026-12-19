@@ -798,7 +798,7 @@ const Contact: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
           >
-            <span>05 / CONTACT</span>
+            <span>06 / CONTACT</span>
             <span>DIRECT INQUIRY TERMINAL</span>
             <span>IST · UTC +5:30</span>
           </RegisterRow>
