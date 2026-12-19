@@ -42,6 +42,7 @@ const PAGES = [
   ['/about/', 'about/index.html', '/about/'],
   ['/projects/', 'projects/index.html', '/projects/'],
   ['/blog/', 'blog/index.html', '/blog/'],
+  ['/certifications/', 'certifications/index.html', '/certifications/'],
   ['/contact/', 'contact/index.html', '/contact/'],
   ...PROJECT_SLUGS.map((slug) => [
     `/projects/${slug}/`,

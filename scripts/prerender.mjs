@@ -62,6 +62,7 @@ const ROUTES = [
   '/about/',
   '/projects/',
   '/blog/',
+  '/certifications/',
   '/contact/',
   ...PROJECT_SLUGS.map((slug) => `/projects/${slug}/`),
   '/404',
