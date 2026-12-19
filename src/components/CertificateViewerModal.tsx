@@ -14,13 +14,16 @@ interface CertificateViewerModalProps {
   onClose: () => void;
 }
 
-const NativeDialog = styled.dialog`
+const NativeDialog = styled.dialog<{ $zoomed: boolean }>`
   ${panelBox}
   border-top: 2px solid var(--accent-primary);
   border-radius: var(--radius-xs);
   color: var(--text-primary);
-  width: min(960px, calc(100vw - 2rem));
-  max-width: 960px;
+  width: ${props =>
+    props.$zoomed
+      ? 'min(1320px, calc(100vw - 2rem))'
+      : 'min(960px, calc(100vw - 2rem))'};
+  max-width: calc(100vw - 2rem);
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
@@ -44,6 +47,7 @@ const NativeDialog = styled.dialog`
 
   @media (max-width: 640px) {
     width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
     max-height: calc(100dvh - 1rem);
   }
 `;
@@ -79,6 +83,16 @@ const IssuerLine = styled.div`
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--text-muted);
+
+  @media (max-width: 640px) {
+    gap: var(--spacing-1) var(--spacing-2);
+  }
+`;
+
+const MetaSeparator = styled.span`
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
 
 const IssuerEmblem = styled.span`
@@ -145,6 +159,11 @@ const ControlButton = styled.button<{ $active?: boolean }>`
   align-items: center;
   justify-content: center;
   gap: 6px;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
 `;
 
 const CloseButton = styled.button`
@@ -165,35 +184,51 @@ const CloseButton = styled.button`
   }
 `;
 
-const DocumentViewport = styled.div<{ $zoomed: boolean }>`
+const DocumentViewport = styled.div`
   flex: 1 1 auto;
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--bg-secondary);
+  min-height: 220px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+`;
+
+const DocumentCanvas = styled.div<{ $zoomed: boolean }>`
+  min-width: 100%;
+  min-height: 100%;
+  width: ${props => (props.$zoomed ? 'max-content' : '100%')};
   padding: var(--spacing-5);
   display: flex;
   align-items: ${props => (props.$zoomed ? 'flex-start' : 'center')};
-  justify-content: ${props => (props.$zoomed ? 'flex-start' : 'center')};
-  min-height: 220px;
+  justify-content: center;
+  box-sizing: border-box;
 
   @media (max-width: 640px) {
     padding: var(--spacing-3);
   }
 `;
 
-const DocumentPlate = styled.div<{ $zoomed: boolean }>`
+const DocumentPlate = styled.button<{ $zoomed: boolean }>`
+  display: block;
+  appearance: none;
   background: var(--media-plate-bg);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xs);
   padding: var(--spacing-2);
-  margin: ${props => (props.$zoomed ? '0 auto' : '0')};
   max-width: ${props => (props.$zoomed ? 'none' : '100%')};
+  cursor: ${props => (props.$zoomed ? 'zoom-out' : 'zoom-in')};
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 
   img {
     display: block;
-    width: ${props => (props.$zoomed ? 'min(1280px, 185vw)' : 'auto')};
+    width: ${props => (props.$zoomed ? 'clamp(900px, 118vw, 1260px)' : 'auto')};
     max-width: ${props => (props.$zoomed ? 'none' : '100%')};
-    max-height: ${props => (props.$zoomed ? 'none' : 'calc(100dvh - 280px)')};
+    max-height: ${props => (props.$zoomed ? 'none' : 'max(180px, calc(100dvh - 280px))')};
     height: auto;
     object-fit: contain;
   }
@@ -289,8 +324,29 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
   const [zoomed, setZoomed] = useState(false);
   const [imageError, setImageError] = useState(false);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const frame = requestAnimationFrame(() => {
+      if (zoomed) {
+        viewport.scrollLeft = Math.max(0, (viewport.scrollWidth - viewport.clientWidth) / 2);
+        viewport.scrollTop = 0;
+      } else {
+        viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [zoomed]);
 
   useEffect(() => {
     setZoomed(false);
@@ -298,14 +354,19 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
+    let focusFrame = 0;
     if (certificate) {
       if (!dialog.open) {
         dialog.showModal();
-        requestAnimationFrame(() => closeButtonRef.current?.focus());
+        focusFrame = requestAnimationFrame(() => closeButtonRef.current?.focus());
       }
     } else if (dialog.open) {
       dialog.close();
     }
+
+    return () => {
+      if (focusFrame) cancelAnimationFrame(focusFrame);
+    };
   }, [certificate]);
 
   useEffect(() => {
@@ -313,7 +374,7 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
     if (!dialog) return;
 
     const handleClose = () => {
-      onClose();
+      onCloseRef.current();
     };
 
     dialog.addEventListener('close', handleClose);
@@ -331,15 +392,19 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (!dialog.open) return;
+      if (!dialog.open || e.button !== 0) return;
       pressedOutside = isOutsideDialog(e);
     };
 
     const handlePointerUp = (e: PointerEvent) => {
-      if (!dialog.open) return;
+      if (!dialog.open || e.button !== 0) return;
       if (pressedOutside && isOutsideDialog(e)) {
         dialog.close();
       }
+      pressedOutside = false;
+    };
+
+    const handlePointerCancel = () => {
       pressedOutside = false;
     };
 
@@ -350,6 +415,7 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
     if (needsLightDismissFallback) {
       dialog.addEventListener('pointerdown', handlePointerDown);
       dialog.addEventListener('pointerup', handlePointerUp);
+      dialog.addEventListener('pointercancel', handlePointerCancel);
     }
 
     return () => {
@@ -357,14 +423,17 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
       if (needsLightDismissFallback) {
         dialog.removeEventListener('pointerdown', handlePointerDown);
         dialog.removeEventListener('pointerup', handlePointerUp);
+        dialog.removeEventListener('pointercancel', handlePointerCancel);
       }
     };
-  }, [onClose]);
+  }, []);
 
   const approvedPreview =
     certificate && isApprovedCertificateAsset(certificate.previewUrl)
       ? certificate.previewUrl
       : null;
+  const canZoom = Boolean(approvedPreview && !imageError);
+  const effectiveZoom = zoomed && canZoom;
   const safeVerifyUrl =
     certificate && isSafeVerificationUrl(certificate.verificationUrl)
       ? certificate.verificationUrl
@@ -373,6 +442,7 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
   return (
     <NativeDialog
       ref={dialogRef}
+      $zoomed={effectiveZoom}
       aria-labelledby={certificate ? 'cert-viewer-title' : undefined}
       aria-describedby={certificate ? 'cert-viewer-desc' : undefined}
       {...({ closedby: 'any' } as Record<string, string>)}
@@ -388,14 +458,14 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
                 <IssuerName>{certificate.issuer}</IssuerName>
                 {certificate.issuerNote && (
                   <>
-                    <span aria-hidden="true">·</span>
+                    <MetaSeparator aria-hidden="true">·</MetaSeparator>
                     <span>{certificate.issuerNote}</span>
                   </>
                 )}
                 <TypeChip>{certificate.achievementType}</TypeChip>
                 {certificate.date && (
                   <>
-                    <span aria-hidden="true">·</span>
+                    <MetaSeparator aria-hidden="true">·</MetaSeparator>
                     <span>{certificate.date}</span>
                   </>
                 )}
@@ -406,12 +476,13 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
             <HeaderControls>
               <ControlButton
                 type="button"
-                $active={zoomed}
+                $active={effectiveZoom}
+                disabled={!canZoom}
                 onClick={() => setZoomed(prev => !prev)}
-                aria-pressed={zoomed}
-                aria-label={zoomed ? 'Fit certificate to screen' : 'Zoom certificate to full size'}
+                aria-pressed={effectiveZoom}
+                aria-label={effectiveZoom ? 'Fit certificate to screen' : 'Zoom in on certificate'}
               >
-                {zoomed ? 'Fit' : 'Zoom'}
+                {effectiveZoom ? 'Fit' : 'Zoom'}
               </ControlButton>
               <CloseButton
                 ref={closeButtonRef}
@@ -435,23 +506,33 @@ const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
             </HeaderControls>
           </ModalHeader>
 
-          <DocumentViewport $zoomed={zoomed}>
-            {approvedPreview && !imageError ? (
-              <DocumentPlate $zoomed={zoomed}>
-                <img
-                  src={approvedPreview}
-                  alt={`${certificate.issuer} — ${certificate.title} certificate`}
-                  width={certificate.width}
-                  height={certificate.height}
-                  decoding="async"
-                  onError={() => setImageError(true)}
-                />
-              </DocumentPlate>
-            ) : (
-              <ImageFallback role="status">
-                Certificate preview unavailable.
-              </ImageFallback>
-            )}
+          <DocumentViewport ref={viewportRef}>
+            <DocumentCanvas $zoomed={effectiveZoom}>
+              {approvedPreview && !imageError ? (
+                <DocumentPlate
+                  type="button"
+                  $zoomed={effectiveZoom}
+                  onClick={() => setZoomed(prev => !prev)}
+                  aria-label={effectiveZoom ? 'Fit certificate to screen' : 'Zoom in on certificate'}
+                >
+                  <img
+                    src={approvedPreview}
+                    alt={`${certificate.issuer} — ${certificate.title} certificate`}
+                    width={certificate.width}
+                    height={certificate.height}
+                    decoding="async"
+                    onError={() => {
+                      setImageError(true);
+                      setZoomed(false);
+                    }}
+                  />
+                </DocumentPlate>
+              ) : (
+                <ImageFallback role="status">
+                  Certificate preview unavailable.
+                </ImageFallback>
+              )}
+            </DocumentCanvas>
           </DocumentViewport>
 
           <ModalFooter>
