@@ -77,3 +77,8 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
     Content-Disposition = "inline"
+
+[[headers]]
+  for = "/certificates/*.avif"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
