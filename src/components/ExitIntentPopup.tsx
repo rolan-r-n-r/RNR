@@ -168,7 +168,7 @@ const BriefcaseIcon = () => (
 const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
   headline = "Before you go —",
   description = "Grab my resume for a one-page summary of everything I've shipped, or head to the contact page to talk directly.",
-  primaryActionLabel = "Download Resume",
+  primaryActionLabel = "Download Resume (PDF)",
   onPrimaryAction,
   primaryActionPath,
   secondaryActionLabel = "Start a Conversation →",
@@ -272,12 +272,11 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
                 <ModalButton
                   as="a"
                   href="/RolanLobo_Resume.pdf"
-                  download="RolanLobo_Resume.pdf"
+                  download="Rolan_Lobo_Resume.pdf"
                   $variant="primary"
                   $size="md"
                   onClick={handleClose}
                   id="exit-popup-primary"
-                  aria-label="Download Resume — Rolan Lobo (PDF)"
                 >
                   {primaryActionLabel}
                 </ModalButton>

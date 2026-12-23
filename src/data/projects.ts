@@ -172,7 +172,7 @@ export const projectsData: Project[] = [
       { value: '236', label: 'Backend suite tests' },
       { value: '145', label: 'Placement regression tests' },
       { value: '9 viewports', label: 'Puppeteer UI audit' },
-      { value: '$0', label: 'Paid APIs required' },
+      { value: '6 sources', label: 'Geospatial data pipeline' },
     ],
     learningsList: [
       'Topological invariants (door adjacency, wet-zone grouping, daylight access) must be hard constraints rather than heuristics for livable layouts.',

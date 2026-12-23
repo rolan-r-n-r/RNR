@@ -87,7 +87,7 @@ const ProjectCardImage: React.FC<{ project: Project; eager: boolean }> = ({ proj
         src={project.image}
         srcSet={project.imageSrcSet}
         sizes="(max-width: 768px) 100vw, 420px"
-        alt={project.title}
+        alt=""
         width={project.imageWidth}
         height={project.imageHeight}
         loading={eager ? 'eager' : 'lazy'}
@@ -273,6 +273,7 @@ const Projects: React.FC = () => {
                                   href={project.github}
                                   target="_blank"
                                   rel="noopener noreferrer"
+                                  aria-label={`${project.title} — Code (GitHub)`}
                                   title="Source code"
                                 >
                                   <GitHubSVG /> Code
@@ -282,6 +283,7 @@ const Projects: React.FC = () => {
                                     href={project.liveDemo}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label={`${project.title} — Live Demo`}
                                     title="Live demo"
                                   >
                                     <ExternalSVG /> Demo
@@ -292,6 +294,7 @@ const Projects: React.FC = () => {
                                     href={project.download}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label={`Download ${project.title}`}
                                     title="Download"
                                   >
                                     <DownloadSVG /> Download

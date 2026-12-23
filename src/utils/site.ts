@@ -24,9 +24,6 @@ export const AVAILABILITY = brand.availability;
 export const BLOG_INTRO =
   "From encryption architecture to accessibility trade-offs — things I've shipped, broken, and rebuilt.";
 
-/* The year the first line of code was written (see the About timeline). */
-export const CODING_START_YEAR = 2019;
-
 export const NAV = [
   { path: ROUTES.HOME, label: 'Home' },
   { path: ROUTES.ABOUT, label: 'About' },

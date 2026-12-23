@@ -149,12 +149,11 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
       <Button
         as="a"
         href="/RolanLobo_Resume.pdf"
-        download="RolanLobo_Resume.pdf"
+        download="Rolan_Lobo_Resume.pdf"
         $variant={variant}
         $size={size}
-        aria-label="Download Resume — Rolan Lobo (PDF)"
       >
-        <DownloadSVG /> Download Resume
+        <DownloadSVG /> Download Resume (PDF)
       </Button>
 
       <AnimatePresence>

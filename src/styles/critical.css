@@ -99,7 +99,7 @@
   --text-2xs:     0.6875rem;
   --text-xs:      0.75rem;
   --text-sm:      0.875rem;
-  --text-base:    clamp(0.95rem, 0.92rem + 0.14vw, 1.02rem);
+  --text-base:    clamp(1rem, 0.92rem + 0.14vw, 1.02rem);
   --text-lg:      clamp(1.0625rem, 1.01rem + 0.22vw, 1.1875rem);
   --text-xl:      clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
   --text-2xl:     clamp(1.425rem, 1.2rem + 0.8vw, 1.85rem);

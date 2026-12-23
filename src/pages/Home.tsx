@@ -7,9 +7,10 @@ import { Container, Button, SectionHeading, RegisterRow } from '../components/la
 import SEO from '../components/SEO';
 import { projectsData, PROJECT_CATEGORIES, projectPath } from '../data/projects';
 import type { Project } from '../data/projects';
-import { ArrowRightSVG } from '../components/icons';
+import { ArrowRightSVG, DownloadSVG, ExternalSVG, GitHubSVG } from '../components/icons';
+import { InlineLink } from './projects/styled';
 import { useDevtoPosts } from '../hooks/useDevtoPosts';
-import { BLOG_INTRO, CODING_START_YEAR, OG_IMAGE, SITE_URL } from '../utils/site';
+import { BLOG_INTRO, OG_IMAGE, SITE_URL } from '../utils/site';
 import { ROUTES } from '../utils/routes';
 import BlogCard from '../components/BlogCard';
 import ResumeDownload from '../components/ResumeDownload';
@@ -167,7 +168,6 @@ const PortraitCell = styled.figure`
   }
 
   @media (max-width: 640px) {
-    order: -1;
     border-right: none;
     border-bottom: 1px solid var(--border-default);
     padding: var(--spacing-5) 0;
@@ -222,19 +222,10 @@ const ResumePreviewLayer = styled.div<{ $visible: boolean }>`
 
   img {
     max-width: 100%;
-    max-height: 84%;
+    max-height: 100%;
     object-fit: contain;
     border: 1px solid var(--border-default);
   }
-`;
-
-const ResumeHintText = styled.span`
-  margin-top: var(--spacing-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--accent-text);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
 `;
 
 const PortraitCaption = styled.figcaption`
@@ -328,12 +319,12 @@ const SectionLink = styled(Link)`
 `;
 
 /* Tier 1: Flagship Project with Pale Blue Blueprint Spec Column */
-const FlagshipCard = styled(Link)`
+const FlagshipCard = styled.article`
+  position: relative;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) 360px;
   background: var(--bg-raised);
   border: 1px solid var(--border-default);
-  text-decoration: none;
   margin-bottom: var(--spacing-8);
   transition: border-color var(--transition-fast);
 
@@ -342,7 +333,11 @@ const FlagshipCard = styled(Link)`
   }
 
   &:hover .flagship-title { color: var(--accent-text); }
-  &:hover .flagship-arrow { transform: translateX(3px); color: var(--accent-primary); }
+  &:hover .card-arrow { transform: translateX(3px); color: var(--accent-primary); }
+  &:hover .product-mark img,
+  &:focus-within .product-mark img {
+    transform: scale(1.02);
+  }
 
   @media (max-width: 1024px) {
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -424,14 +419,50 @@ const FlagshipDesc = styled.p`
   max-width: 52ch;
 `;
 
-const FlagshipMetaRow = styled.div`
+const CardTitleLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+`;
+
+const CardFooter = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-top: auto;
+`;
+
+const CardLinksRow = styled.div`
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-4);
   flex-wrap: wrap;
-  padding-top: var(--spacing-4);
+  padding-top: var(--spacing-3);
   border-top: 1px solid var(--hairline);
+`;
+
+const ExternalActions = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+
+  a {
+    pointer-events: auto;
+  }
 `;
 
 const TechLine = styled.span`
@@ -449,37 +480,118 @@ const ActionCue = styled.span`
   font-weight: var(--font-medium);
   color: var(--accent-text);
 
-  .flagship-arrow {
+  .card-arrow {
     display: inline-flex;
     transition: transform var(--transition-fast), color var(--transition-fast);
   }
 `;
 
-const FlagshipVisual = styled.div<{ $contain?: boolean }>`
+const FlagshipVisual = styled.div`
   border-left: 1px solid var(--border-default);
-  background: ${props => (props.$contain ? 'var(--media-plate-bg)' : 'var(--bg-secondary)')};
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+
+  @media (max-width: 768px) {
+    border-left: none;
+    border-top: 1px solid var(--border-default);
+  }
+`;
+
+const FlagshipBrandBar = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: ${props => (props.$contain ? 'var(--spacing-6)' : '0')};
+  padding: var(--spacing-3) var(--spacing-5);
+  background: var(--media-plate-bg);
+  border-bottom: 1px solid var(--border-default);
+  isolation: isolate;
+
+  img {
+    height: 76px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: contrast(1.05);
+    transition: transform var(--transition-normal);
+  }
+`;
+
+const FlagshipOutcomesGrid = styled.div`
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+`;
+
+const FlagshipOutcomeCell = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-4) var(--spacing-5);
+
+  &:nth-child(even) {
+    border-left: 1px solid var(--border-default);
+  }
+
+  &:nth-child(n + 3) {
+    border-top: 1px solid var(--border-default);
+  }
+`;
+
+const OutcomeValue = styled.span`
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+`;
+
+const OutcomeLabel = styled.span`
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  line-height: 1.35;
+`;
+
+const TitleRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-width: 0;
+`;
+
+const ProductMark = styled.div<{ $bg: string; $fit: 'cover' | 'contain'; $pad?: boolean }>`
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background: ${props => props.$bg};
+  padding: ${props => (props.$pad ? '3px' : '0')};
   overflow: hidden;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: ${props => (props.$contain ? 'contain' : 'cover')};
-    mix-blend-mode: ${props => (props.$contain ? 'multiply' : 'normal')};
-  }
-
-  @media (max-width: 768px) {
-    order: -1;
-    border-left: none;
-    border-bottom: 1px solid var(--border-default);
-    aspect-ratio: 16 / 9;
+    object-fit: ${props => props.$fit};
+    filter: grayscale(1);
+    opacity: 0.78;
+    transition: filter var(--transition-normal), opacity var(--transition-normal);
   }
 `;
 
-/* Tier 2: Paired 2-Column Illustrated Projects */
+/* Tier 2: Paired 2-Column Projects */
 const PairGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -491,12 +603,12 @@ const PairGrid = styled.div`
   }
 `;
 
-const PairItem = styled(Link)`
+const PairItem = styled.article`
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
   padding: var(--spacing-8) var(--spacing-8) var(--spacing-8) 0;
-  text-decoration: none;
   transition: background var(--transition-fast);
 
   & + & {
@@ -505,7 +617,12 @@ const PairItem = styled(Link)`
   }
 
   &:hover .pair-title { color: var(--accent-text); }
-  &:hover .pair-arrow { color: var(--accent-primary); transform: translateX(3px); }
+  &:hover .card-arrow { color: var(--accent-primary); transform: translateX(3px); }
+  &:hover .product-mark img,
+  &:focus-within .product-mark img {
+    filter: grayscale(0);
+    opacity: 1;
+  }
 
   @media (max-width: 768px) {
     padding: var(--spacing-6) 0;
@@ -516,27 +633,6 @@ const PairItem = styled(Link)`
       padding: var(--spacing-6) 0;
     }
   }
-`;
-
-const PairMedia = styled.div<{ $contain?: boolean }>`
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--border-default);
-  background: ${props => (props.$contain ? 'var(--media-plate-bg)' : 'var(--bg-raised)')};
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: ${props => (props.$contain ? 'var(--spacing-5)' : '0')};
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: ${props => (props.$contain ? 'contain' : 'cover')};
-    mix-blend-mode: ${props => (props.$contain ? 'multiply' : 'normal')};
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  ${PairItem}:hover & img { transform: scale(1.02); }
 `;
 
 const PairHeader = styled.div`
@@ -581,12 +677,12 @@ const TrioGrid = styled.div`
   }
 `;
 
-const TrioItem = styled(Link)`
+const TrioItem = styled.article`
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-3);
   padding: var(--spacing-7) var(--spacing-6) var(--spacing-7) 0;
-  text-decoration: none;
 
   & + & {
     border-left: 1px solid var(--border-default);
@@ -598,7 +694,12 @@ const TrioItem = styled(Link)`
   }
 
   &:hover .trio-title { color: var(--accent-text); }
-  &:hover .trio-arrow { color: var(--accent-primary); transform: translateX(3px); }
+  &:hover .card-arrow { color: var(--accent-primary); transform: translateX(3px); }
+  &:hover .product-mark img,
+  &:focus-within .product-mark img {
+    filter: grayscale(0);
+    opacity: 1;
+  }
 
   @media (max-width: 900px) {
     padding: var(--spacing-6) 0;
@@ -643,14 +744,6 @@ const TrioDesc = styled.p`
   -webkit-box-orient: vertical;
   overflow: hidden;
   flex: 1;
-`;
-
-const TrioBottom = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-3);
-  margin-top: var(--spacing-2);
 `;
 
 /* ─── Technical Writing Band (Recessed Architectural Stone) ────────────────── */
@@ -720,10 +813,71 @@ const HOME_FEATURED_SLUGS = [
   'netplus',
 ] as const;
 
+const PROJECT_MARK_STYLES: Partial<Record<string, { bg: string; fit: 'cover' | 'contain'; pad?: boolean }>> = {
+  'invisiovault-web': { bg: '#000000', fit: 'contain' },
+  'bar-desktop': { bg: '#000000', fit: 'contain' },
+  'bar-web': { bg: 'var(--media-plate-bg)', fit: 'contain', pad: true },
+  sortify: { bg: '#D8D4CE', fit: 'cover' },
+  netplus: { bg: 'var(--media-plate-bg)', fit: 'contain', pad: true },
+};
+
+const ProjectLogoMark: React.FC<{ project: Project }> = ({ project }) => {
+  if (!project.image) return null;
+  const style = PROJECT_MARK_STYLES[project.slug] ?? { bg: 'var(--media-plate-bg)', fit: 'contain' as const };
+  return (
+    <ProductMark className="product-mark" $bg={style.bg} $fit={style.fit} $pad={style.pad} aria-hidden="true">
+      <img
+        src={project.image}
+        srcSet={project.imageSrcSet}
+        sizes="40px"
+        alt=""
+        width={40}
+        height={40}
+        loading="lazy"
+        decoding="async"
+      />
+    </ProductMark>
+  );
+};
+
+const ProjectExternalLinks: React.FC<{ project: Project }> = ({ project }) => (
+  <ExternalActions>
+    <InlineLink
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${project.title} — Code (GitHub)`}
+    >
+      <GitHubSVG /> Code
+    </InlineLink>
+    {project.liveDemo && (
+      <InlineLink
+        href={project.liveDemo}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title} — Live Demo`}
+      >
+        <ExternalSVG /> Demo
+      </InlineLink>
+    )}
+    {project.download && !project.liveDemo && (
+      <InlineLink
+        href={project.download}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Download ${project.title}`}
+      >
+        <DownloadSVG /> Download
+      </InlineLink>
+    )}
+  </ExternalActions>
+);
+
 const Home: React.FC = () => {
   const [showResumePreview, setShowResumePreview] = useState(false);
   const [hasRequestedPreview, setHasRequestedPreview] = useState(false);
-  const { posts: blogPosts, loading: loadingBlog, error: blogError } = useDevtoPosts(3);
+  const { posts: allBlogPosts, loading: loadingBlog, error: blogError } = useDevtoPosts();
+  const blogPosts = allBlogPosts.slice(0, 3);
 
   const handlePreviewChange = (previewing: boolean) => {
     setShowResumePreview(previewing);
@@ -737,7 +891,6 @@ const Home: React.FC = () => {
   const pairProjects = featuredProjects.slice(1, 3);
   const trioProjects = featuredProjects.slice(3, 6);
 
-  const yearsBuilding = new Date().getFullYear() - CODING_START_YEAR;
   const platformCount = PROJECT_CATEGORIES.length - 1;
 
   return (
@@ -824,9 +977,8 @@ const Home: React.FC = () => {
                   </ProfileLayer>
                   <ResumePreviewLayer $visible={showResumePreview} aria-hidden={!showResumePreview}>
                     {hasRequestedPreview && (
-                      <img src="/RolanLobo_Resume.avif" alt="Resume Preview" loading="lazy" decoding="async" />
+                      <img src="/RolanLobo_Resume.avif" alt="" loading="lazy" decoding="async" />
                     )}
-                    <ResumeHintText>Click button to download PDF</ResumeHintText>
                   </ResumePreviewLayer>
                 </PortraitViewport>
                 <PortraitCaption>
@@ -841,8 +993,8 @@ const Home: React.FC = () => {
                   <StatLabel>Products Shipped</StatLabel>
                 </LedgerRow>
                 <LedgerRow>
-                  <StatValue>{yearsBuilding}<em>+</em></StatValue>
-                  <StatLabel>Years Building</StatLabel>
+                  <StatValue>{allBlogPosts.length}</StatValue>
+                  <StatLabel>Technical Articles</StatLabel>
                 </LedgerRow>
                 <LedgerRow>
                   <StatValue>{platformCount}</StatValue>
@@ -865,7 +1017,7 @@ const Home: React.FC = () => {
             />
 
             {flagshipProject && (
-              <FlagshipCard to={projectPath(flagshipProject.slug)}>
+              <FlagshipCard>
                 <FlagshipSpecPane>
                   <FlagshipIndex>01 / Flagship</FlagshipIndex>
                   <FlagshipCategory>{flagshipProject.category}</FlagshipCategory>
@@ -873,70 +1025,88 @@ const Home: React.FC = () => {
 
                 <FlagshipBody>
                   <div>
-                    <FlagshipTitle className="flagship-title">{flagshipProject.title}</FlagshipTitle>
+                    <FlagshipTitle className="flagship-title">
+                      <CardTitleLink to={projectPath(flagshipProject.slug)}>
+                        {flagshipProject.title}
+                      </CardTitleLink>
+                    </FlagshipTitle>
                     <FlagshipDesc style={{ marginTop: 'var(--spacing-3)' }}>
                       {flagshipProject.description}
                     </FlagshipDesc>
                   </div>
 
-                  <FlagshipMetaRow>
+                  <CardFooter>
                     <TechLine>{flagshipProject.technologies.slice(0, 4).join(' · ')}</TechLine>
-                    <ActionCue>
-                      Case study
-                      <span className="flagship-arrow" aria-hidden="true">
-                        <ArrowRightSVG size={15} />
-                      </span>
-                    </ActionCue>
-                  </FlagshipMetaRow>
+                    <CardLinksRow>
+                      <ProjectExternalLinks project={flagshipProject} />
+                      <ActionCue>
+                        Case study
+                        <span className="card-arrow" aria-hidden="true">
+                          <ArrowRightSVG size={15} />
+                        </span>
+                      </ActionCue>
+                    </CardLinksRow>
+                  </CardFooter>
                 </FlagshipBody>
 
-                {flagshipProject.image && (
-                  <FlagshipVisual $contain={flagshipProject.imageFit === 'contain'}>
-                    <img
-                      src={flagshipProject.image}
-                      srcSet={flagshipProject.imageSrcSet}
-                      sizes="(max-width: 768px) 100vw, 360px"
-                      alt={flagshipProject.title}
-                      width={flagshipProject.imageWidth}
-                      height={flagshipProject.imageHeight}
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </FlagshipVisual>
-                )}
+                <FlagshipVisual>
+                  {flagshipProject.image && (
+                    <FlagshipBrandBar className="product-mark" aria-hidden="true">
+                      <img
+                        src={flagshipProject.image}
+                        srcSet={flagshipProject.imageSrcSet}
+                        sizes="240px"
+                        alt=""
+                        width={flagshipProject.imageWidth}
+                        height={flagshipProject.imageHeight}
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </FlagshipBrandBar>
+                  )}
+                  {flagshipProject.outcomes && flagshipProject.outcomes.length > 0 && (
+                    <FlagshipOutcomesGrid>
+                      {flagshipProject.outcomes.slice(0, 4).map(outcome => (
+                        <FlagshipOutcomeCell key={outcome.label}>
+                          <OutcomeValue>{outcome.value}</OutcomeValue>
+                          <OutcomeLabel>{outcome.label}</OutcomeLabel>
+                        </FlagshipOutcomeCell>
+                      ))}
+                    </FlagshipOutcomesGrid>
+                  )}
+                </FlagshipVisual>
               </FlagshipCard>
             )}
 
             {pairProjects.length > 0 && (
               <PairGrid>
                 {pairProjects.map((project, idx) => (
-                  <PairItem key={project.id} to={projectPath(project.slug)}>
-                    {project.image && (
-                      <PairMedia $contain={project.imageFit === 'contain'}>
-                        <img
-                          src={project.image}
-                          srcSet={project.imageSrcSet}
-                          sizes="(max-width: 768px) 100vw, 540px"
-                          alt={project.title}
-                          width={project.imageWidth}
-                          height={project.imageHeight}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </PairMedia>
-                    )}
+                  <PairItem key={project.id}>
                     <PairHeader>
                       <span>0{idx + 2}</span>
                       <span>{project.category}</span>
                     </PairHeader>
-                    <PairTitle className="pair-title">{project.title}</PairTitle>
+                    <TitleRow>
+                      <ProjectLogoMark project={project} />
+                      <PairTitle className="pair-title">
+                        <CardTitleLink to={projectPath(project.slug)}>
+                          {project.title}
+                        </CardTitleLink>
+                      </PairTitle>
+                    </TitleRow>
                     <PairDesc>{project.description}</PairDesc>
-                    <TrioBottom>
+                    <CardFooter>
                       <TechLine>{project.technologies.slice(0, 3).join(' · ')}</TechLine>
-                      <span className="pair-arrow" aria-hidden="true" style={{ display: 'inline-flex' }}>
-                        <ArrowRightSVG size={16} />
-                      </span>
-                    </TrioBottom>
+                      <CardLinksRow>
+                        <ProjectExternalLinks project={project} />
+                        <ActionCue>
+                          Case study
+                          <span className="card-arrow" aria-hidden="true">
+                            <ArrowRightSVG size={15} />
+                          </span>
+                        </ActionCue>
+                      </CardLinksRow>
+                    </CardFooter>
                   </PairItem>
                 ))}
               </PairGrid>
@@ -945,19 +1115,31 @@ const Home: React.FC = () => {
             {trioProjects.length > 0 && (
               <TrioGrid>
                 {trioProjects.map((project, idx) => (
-                  <TrioItem key={project.id} to={projectPath(project.slug)}>
+                  <TrioItem key={project.id}>
                     <TrioTop>
                       <span>0{idx + 4}</span>
                       <span>{project.category}</span>
                     </TrioTop>
-                    <TrioTitle className="trio-title">{project.title}</TrioTitle>
+                    <TitleRow>
+                      <ProjectLogoMark project={project} />
+                      <TrioTitle className="trio-title">
+                        <CardTitleLink to={projectPath(project.slug)}>
+                          {project.title}
+                        </CardTitleLink>
+                      </TrioTitle>
+                    </TitleRow>
                     <TrioDesc>{project.description}</TrioDesc>
-                    <TrioBottom>
+                    <CardFooter>
                       <TechLine>{project.technologies.slice(0, 3).join(' · ')}</TechLine>
-                      <span className="trio-arrow" aria-hidden="true" style={{ display: 'inline-flex' }}>
-                        <ArrowRightSVG size={15} />
-                      </span>
-                    </TrioBottom>
+                      <CardLinksRow>
+                        <ProjectExternalLinks project={project} />
+                        <ActionCue aria-hidden="true">
+                          <span className="card-arrow">
+                            <ArrowRightSVG size={15} />
+                          </span>
+                        </ActionCue>
+                      </CardLinksRow>
+                    </CardFooter>
                   </TrioItem>
                 ))}
               </TrioGrid>
