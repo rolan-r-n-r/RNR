@@ -148,7 +148,7 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
     >
       <Button
         as="a"
-        href="/RolanLobo_Resume.pdf"
+        href="/Rolan_Lobo_Resume.pdf"
         download="Rolan_Lobo_Resume.pdf"
         $variant={variant}
         $size={size}
@@ -168,7 +168,7 @@ const ResumeDownload: React.FC<ResumeDownloadProps> = ({
           >
             <PreviewCard>
               <PreviewImageContainer>
-                <img src="/RolanLobo_Resume.avif" alt="" loading="lazy" decoding="async" />
+                <img src="/Rolan_Lobo_Resume.avif" alt="" loading="lazy" decoding="async" />
               </PreviewImageContainer>
               <HintText>
                 <span>Click</span> to download full resume

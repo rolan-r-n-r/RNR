@@ -271,7 +271,7 @@ const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
               {!onPrimaryAction && !primaryActionPath ? (
                 <ModalButton
                   as="a"
-                  href="/RolanLobo_Resume.pdf"
+                  href="/Rolan_Lobo_Resume.pdf"
                   download="Rolan_Lobo_Resume.pdf"
                   $variant="primary"
                   $size="md"

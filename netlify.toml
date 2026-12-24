@@ -11,12 +11,12 @@
 # Legacy resume path redirects
 [[redirects]]
   from = "/resume_rolan_lobo.pdf"
-  to = "/RolanLobo_Resume.pdf"
+  to = "/Rolan_Lobo_Resume.pdf"
   status = 301
 
 [[redirects]]
-  from = "/Rolan_Lobo_Resume.pdf"
-  to = "/RolanLobo_Resume.pdf"
+  from = "/RolanLobo_Resume.pdf"
+  to = "/Rolan_Lobo_Resume.pdf"
   status = 301
 
 # Retired project redirect

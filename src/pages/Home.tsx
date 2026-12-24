@@ -977,7 +977,7 @@ const Home: React.FC = () => {
                   </ProfileLayer>
                   <ResumePreviewLayer $visible={showResumePreview} aria-hidden={!showResumePreview}>
                     {hasRequestedPreview && (
-                      <img src="/RolanLobo_Resume.avif" alt="" loading="lazy" decoding="async" />
+                      <img src="/Rolan_Lobo_Resume.avif" alt="" loading="lazy" decoding="async" />
                     )}
                   </ResumePreviewLayer>
                 </PortraitViewport>
